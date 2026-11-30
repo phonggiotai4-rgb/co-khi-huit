@@ -11,7 +11,7 @@
      • tiêu đề (thẻ <title> + thanh tiêu đề)
      • dòng mô tả bài thi (số câu trong ngân hàng + cấu trúc chương)
      • dòng "Mã thi"
-     • ngân hàng câu hỏi: đọc CK.PART_QUIZ["marketing-can-ban"] từ assets/quiz-bank.js
+     • ngân hàng câu hỏi: đọc CK.PART_QUIZ["marketing-can-ban"] từ assets/quiz-bank/marketing-can-ban.js
        thay vì nhúng sẵn (luôn khớp với ngân hàng dùng cho luyện tập/đề cương)
      • nhãn "Nguồn: đề N" -> "Nguồn: chương N"
      • khoá localStorage nhớ câu đã gặp: qpan1_rng_v1 -> mcb_rng_v1
@@ -71,7 +71,7 @@ rep("var LETTERS = ['A','B','C','D'];", "var LETTERS = ['A','B','C','D','E','F']
 
 /* 8) Ngân hàng câu hỏi — đọc CK.PART_QUIZ["marketing-can-ban"] lúc chạy */
 const bankBlock = `/* ============================================================
-   NGÂN HÀNG CÂU HỎI — nạp từ assets/quiz-bank.js (CK.PART_QUIZ["marketing-can-ban"])
+   NGÂN HÀNG CÂU HỎI — nạp từ assets/quiz-bank/marketing-can-ban.js (CK.PART_QUIZ["marketing-can-ban"])
    531 câu / 9 chương. Mỗi câu trong ngân hàng: { q, o:[4–5 phương án], a: chỉ số đáp án đúng }
    -> đổi sang dạng của trang này: { t: nội dung, o: [phương án], c: đáp án đúng, s: số chương }
    ============================================================ */
@@ -95,9 +95,9 @@ const bankLineEnd = s.indexOf('\n', s.indexOf('var BANK = ['));
 if (bankStart === -1 || bankLineEnd === -1) throw new Error('Không tìm thấy khối BANK trong bản mẫu');
 s = s.slice(0, bankStart) + bankBlock + s.slice(bankLineEnd + 1);
 
-/* 9) Nạp quiz-bank.js (CK.PART_QUIZ) trước history.js */
+/* 9) Nạp quiz-bank/marketing-can-ban.js (CK.PART_QUIZ) trước history.js */
 rep('<script src="../assets/history.js"></script>',
-    '<script src="../assets/quiz-bank.js"></script>\n<script src="../assets/history.js"></script>', 1);
+    '<script src="../assets/quiz-bank/core.js"></script>\n<script src="../assets/quiz-bank/marketing-can-ban.js"></script>\n<script src="../assets/history.js"></script>', 1);
 
 /* 10) Ghi lịch sử làm bài: khai rõ môn + nhóm môn (trang này không nằm trong qp-an-*) */
 rep(`  CK.recordHistory({

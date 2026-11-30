@@ -123,7 +123,7 @@
 
   /* Môn chia thành nhiều bài thi (mỗi bài là một "đề" riêng).
      Thêm môn mới chỉ cần thêm 1 dòng ở đây; câu hỏi của từng đề khai báo ở
-     CK.PART_QUIZ trong assets/quiz-bank.js. `label` là cách gọi chung ("Đề",
+     CK.PART_QUIZ trong assets/quiz-bank/<slug-mon>.js. `label` là cách gọi chung ("Đề",
      "Chương"...), `names` là danh sách tên bài thi theo thứ tự. */
   var PARTS = {
     "GDQP-AN": { label: "Đề", names: ["Đề 1", "Đề 2", "Đề 3", "Đề 4", "Đề 5", "Đề 6", "Đề 7", "Đề 8", "Đề 9", "Đề 10"] }

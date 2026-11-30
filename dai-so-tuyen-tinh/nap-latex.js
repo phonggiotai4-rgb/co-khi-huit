@@ -1,13 +1,13 @@
 /* NẠP LATEX VÀO NGÂN HÀNG CÂU HỎI — ĐẠI SỐ TUYẾN TÍNH
-   Đọc ../assets/quiz-bank.js, chuyển các trường q / o[] / e của
+   Đọc ../assets/quiz-bank/dai-so-tuyen-tinh.js, chuyển các trường q / o[] / e của
    CK.PART_QUIZ["dai-so-tuyen-tinh"] sang LaTeX (\( ... \)) bằng latex-convert.js,
    rồi ghi lại đúng khối đó (các môn khác giữ nguyên từng byte).
    Không đổi số câu, thứ tự câu, thứ tự phương án hay chỉ số đáp án a.
-   Chạy từ thư mục dai-so-tuyen-tinh/:  node nap-latex.js [đường-dẫn-quiz-bank.js]
+   Chạy từ thư mục dai-so-tuyen-tinh/:  node nap-latex.js [đường-dẫn-file-mon.js]
    Chỉ chạy MỘT lần trên bản gốc: nếu khối đã có LaTeX thì script dừng. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { toLatex, validate } = require('./latex-convert.js');
-const FILE = path.resolve(process.argv[2] || path.join(__dirname, '..', 'assets', 'quiz-bank.js'));
+const FILE = path.resolve(process.argv[2] || path.join(__dirname, '..', 'assets', 'quiz-bank', 'dai-so-tuyen-tinh.js'));
 const SLUG = 'dai-so-tuyen-tinh';
 const src = fs.readFileSync(FILE, 'utf8');
 const eol = src.includes('\r\n') ? '\r\n' : '\n';
@@ -39,18 +39,15 @@ ids.forEach((pid) => {
 });
 if (problems.length) { console.error(problems.slice(0, 30).join('\n')); throw new Error(problems.length + ' lỗi cú pháp LaTeX — không ghi file'); }
 
-const lines = ids.map((pid) => '      ' + JSON.stringify(pid) + ': [\n' + out[pid].map((q) =>
-  '        { q: ' + JSON.stringify(q.q) + ', o: [' + q.o.map((x) => JSON.stringify(x)).join(', ') + '], a: ' + q.a +
-  (q.e != null ? ', e: ' + JSON.stringify(q.e) : '') + ' }').join(',\n') + '\n      ]').join(',\n');
-const block = '    "' + SLUG + '": {\n' + lines + '\n    },';
+const serialize = (v) => JSON.stringify(v).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
-const start = text.indexOf('    "' + SLUG + '": {');
-const endMark = '\n    },\n  };';
-const end = text.indexOf(endMark, start);
-if (start < 0 || end < 0) throw new Error('Không xác định được ranh giới khối ' + SLUG + ' (phải là khối cuối của PART_QUIZ)');
-let res = text.slice(0, start) + block + text.slice(end + '\n    },'.length);
-res = res.replace('(2 câu 33 và 2 câu 144) vì nội dung khác nhau. */',
-  '(2 câu 33 và 2 câu 144) vì nội dung khác nhau.\n       Công thức viết bằng LaTeX trong \\( … \\) (hiển thị bằng MathJax) — sinh bởi\n       dai-so-tuyen-tinh/nap-latex.js từ ký pháp tuyến tính của bản gốc. */');
+/* File mon da tach chi gom 1 dong gan: g.CK.PART_QUIZ["slug"] = {...}; */
+const marker = '  g.CK.PART_QUIZ["' + SLUG + '"] = ';
+const start = text.indexOf(marker);
+if (start < 0) throw new Error('Không xác định được khối ' + SLUG + ' trong ' + FILE);
+const end = text.indexOf(';\n})(window);', start);
+if (end < 0) throw new Error('Không xác định được cuối khối ' + SLUG + ' trong ' + FILE);
+const res = text.slice(0, start + marker.length) + serialize(out) + text.slice(end);
 fs.writeFileSync(FILE, res.replace(/\n/g, eol), 'utf8');
 
 /* kiểm tra lại: nạp lại file mới, số câu và đáp án phải y nguyên */

@@ -13,7 +13,7 @@
      • ky-nang-so/luyen-tap.html                     — luyện tập theo mô đun
      • ky-nang-so/thi-chung-chi-ky-nang-so-ngau-nhien.html — thi thử 40 câu / 60 phút
 
-   Nạp SAU assets/quiz-bank.js (file này tự tạo CK.PART_QUIZ nếu chưa có).
+   Nạp độc lập (file này tự tạo CK.QUIZ / CK.PART_QUIZ nếu chưa có).
    ========================================================================= */
 (function (g) {
   "use strict";

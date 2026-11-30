@@ -71,20 +71,6 @@
   .hero-scrim{background:linear-gradient(180deg,rgba(2,58,128,.88),rgba(3,78,162,.80))}
 }
 
-/* ── THỐNG KÊ NHANH ───────────────────────────────────── */
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:var(--gutter)}
-.kpi{padding:16px 18px;border-radius:var(--r-lg);box-shadow:var(--sh-sm),inset 0 1px 0 var(--hi);
-  display:flex;gap:12px;align-items:center}
-.kpi .ico{
-  width:40px;height:40px;flex:none;border-radius:var(--r-md);
-  background:var(--grad-brand-soft);color:var(--text-strong);display:grid;place-items:center;
-}
-.kpi .ico svg{width:19px;height:19px}
-.kpi .l{margin:0;font:600 11px/1.3 var(--font-display);letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)}
-.kpi .v{margin:1px 0 0;font:700 24px/1.15 var(--font-mono);color:var(--text-strong);letter-spacing:-.02em}
-.kpi .v small{font:500 12px/1 var(--font-display);color:var(--text-muted);letter-spacing:0}
-@media (max-width:960px){.kpis{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:420px){.kpis{grid-template-columns:1fr}}
 /* ── KHOI THOI GIAN BIEU ────────────────────────────────────
    Khối này gộp trực tiếp từ công cụ cũ; toàn bộ style nằm ở
    assets/timetable.css và đã được khoang dưới #tgb để không lấn
@@ -198,6 +184,96 @@
 .nlm-row .nlm-go { flex: none; color: var(--text-muted); }
 .nlm-row:hover .nlm-go { color: var(--text-strong); transform: translateX(3px); }
 .nlm-row .nlm-go svg { width: 15px; height: 15px; transition: transform var(--dur-fast) var(--ease-out); }
+/* ── Popup VẼ CƠ KHÍ — xem video hướng dẫn vẽ ─────────────── */
+.vck-wrap { text-align: left; }
+.vck-player {
+  margin-top: 18px; border-radius: var(--r-lg); overflow: hidden;
+  border: 1px solid var(--brand-25); background: #0b1220; box-shadow: var(--sh-sm);
+}
+.vck-frame { position: relative; aspect-ratio: 16 / 9; background: #0b1220; }
+.vck-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Khi mở trang trực tiếp bằng file:// (không có HTTP referrer) YouTube chặn nhúng:
+   thay player bằng ảnh bìa + nút mở YouTube. */
+.vck-fallback {
+  position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+  overflow: hidden; color: #fff; text-decoration: none; text-align: center;
+}
+.vck-fallback img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .78; }
+.vck-fallback::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(2,10,24,.06), rgba(2,10,24,.62));
+}
+.vck-fallback .vck-bigplay {
+  position: relative; z-index: 1; width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(255,255,255,.94); color: #c4302b;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+.vck-fallback .vck-bigplay svg { width: 24px; height: 24px; margin-left: 3px; }
+.vck-fallback .vck-fb-tx {
+  position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 10px;
+  font: 600 11.5px/1.4 var(--font-display); color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.55);
+}
+.vck-frame.no-embed iframe { display: none; }
+.vck-frame.no-embed .vck-fallback { display: flex; }
+.vck-now {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 12px; background: var(--glass-3-bg);
+}
+.vck-now b { flex: 1; min-width: 0; font: 600 12.5px/1.45 var(--font-display); color: var(--text-strong); }
+.vck-now a {
+  flex: none; font: 600 11.5px/1.4 var(--font-display); color: var(--brand);
+  text-decoration: none; white-space: nowrap;
+}
+.vck-now a:hover { text-decoration: underline; }
+.vck-note { margin: 9px 2px 0; font: 400 11.5px/1.5 var(--font-display); color: var(--text-muted); }
+.vck-group { margin-top: 18px; }
+.vck-group h4 {
+  margin: 0 0 8px; font: 700 11px/1 var(--font-display);
+  letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted);
+}
+.vck-list { display: flex; flex-direction: column; gap: 6px; }
+.vck-item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 9px 11px; cursor: pointer; text-align: left;
+  border: 1px solid var(--brand-06); border-radius: var(--r-md);
+  background: var(--glass-1-bg); box-shadow: var(--sh-xs);
+  transition: transform var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out);
+}
+.vck-item:hover { background: var(--glass-3-bg); transform: translateY(-1px); box-shadow: var(--sh-sm); }
+.vck-item:active { transform: scale(.985); }
+.vck-item[aria-current="true"] { background: var(--grad-brand-soft); border-color: var(--brand-25); }
+.vck-num {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--brand-06); color: var(--text-muted);
+  font: 700 10.5px/1 var(--font-mono);
+}
+.vck-item[aria-current="true"] .vck-num { background: var(--grad-brand); color: var(--text-invert); }
+.vck-tx { flex: 1; min-width: 0; }
+.vck-tx b { display: block; font: 600 12.5px/1.4 var(--font-display); color: var(--text); }
+.vck-item[aria-current="true"] .vck-tx b { color: var(--text-strong); }
+.vck-tx span { display: block; margin-top: 1px; font: 400 11px/1.35 var(--font-display); color: var(--text-muted); }
+.vck-play {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--brand-06); color: var(--brand);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.vck-play svg { width: 12px; height: 12px; }
+.vck-item:hover .vck-play { background: var(--grad-brand); color: var(--text-invert); }
+.vck-full {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  margin-top: 14px; padding: 10px 14px; border-radius: var(--r-full);
+  border: 1px dashed var(--brand-25); color: var(--text);
+  font: 600 12px/1.3 var(--font-display); text-decoration: none;
+}
+.vck-full:hover { background: var(--glass-3-bg); color: var(--text-strong); }
+.vck-full svg { width: 15px; height: 15px; }
+@media (max-width: 560px) {
+  .vck-now { flex-direction: column; gap: 6px; }
+  .vck-now a { align-self: flex-start; }
+}
 </style>
 </head>
 <body data-depth="0">
@@ -229,8 +305,6 @@
       </div>
     </div>
   </section>
-
-  <section class="kpis" id="kpis" aria-label="Thống kê nhanh"></section>
 
   <section class="tt" id="tgb" aria-label="Thời gian biểu">
 
@@ -265,16 +339,6 @@
     </div>
 
     <div class="grid" id="grid" aria-live="polite"></div>
-
-    <section class="glass g1 card tool" aria-label="Tính thời lượng nhiều tiết">
-      <h2>Tính giờ theo số tiết</h2>
-      <p>Chọn tiết bắt đầu và tiết kết thúc của lớp để xem giờ vào lớp và giờ tan lớp.</p>
-      <div class="tool-row">
-        <div class="field"><label for="from">Từ tiết</label><select id="from"></select></div>
-        <div class="field"><label for="to">Đến tiết</label><select id="to"></select></div>
-        <div class="result" id="result" aria-live="polite"></div>
-      </div>
-    </section>
 
     <div class="toast" id="toast" role="status"></div>
   </section>
@@ -316,34 +380,21 @@
 <script src="assets/app.js?v=20261017d"></script>
 <script src="assets/timetable.js"></script>
 <script src="assets/data.js"></script>
-<script src="assets/quiz-bank.js"></script>
-<script src="assets/quiz-bank-ky-nang-so.js"></script>
+<script src="assets/quiz-bank/core.js"></script>
+<script src="assets/quiz-bank/counts.js"></script>
 <script src="assets/exam-card.js"></script>
 <script>
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
 
-  /* ───────── 1. THỐNG KÊ NHANH ───────── */
+  /* ───────── 1. DỮ LIỆU LỊCH SỬ ───────── */
   var hist = CK.history.all();
   var done = {};
   hist.forEach(function (e) { if (e.subject) done[e.subject] = (done[e.subject] || 0) + 1; });
 
-  var KPIS = [
-    { i: "M4.5 5.5h15v13h-15zM8 3.5v4M16 3.5v4M4.5 10h15", l: "Môn học ôn tập", v: CK.SUBJECTS.length, u: "môn" },
-    { i: "M12 7v5l3.2 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z", l: "Công cụ tính toán", v: 7, u: "công cụ" },
-    { i: "M5 12.5 10 17.5 19 7", l: "Phiên đã làm", v: hist.length, u: "phiên" },
-    { i: "M12 3.2 4.5 7.4v9.2L12 20.8l7.5-4.2V7.4z", l: "Chuỗi ngày ôn", v: CK.history.streak(), u: "ngày" }
-  ];
-  $("kpis").innerHTML = KPIS.map(function (k) {
-    return '<div class="kpi glass g1">' +
-      '<span class="ico">' + CK.svg(k.i) + '</span>' +
-      '<div><p class="l">' + k.l + '</p><p class="v">' + k.v + ' <small>' + k.u + '</small></p></div>' +
-    '</div>';
-  }).join("");
-
 /* ============================================================
-   THOI GIAN BIEU — gộp trực tiếp vào trang này, không dùng iframe.
+   2. THOI GIAN BIEU — gộp trực tiếp vào trang này, không dùng iframe.
    Bọc trong IIFE riêng để không đụng biến $ của phần trang chủ phía trên.
    ============================================================ */
 (function () {
@@ -396,7 +447,7 @@ function buildTabs(){
 function selectSet(i, focus){
   state.set = i;
   try { localStorage.setItem("huit-set", i); } catch(e){}
-  buildTabs(); renderGrid(); renderRuler(); renderTool(); tick();
+  buildTabs(); renderGrid(); renderRuler(); tick();
   if (focus) $("tabs").children[i].focus();
 }
 
@@ -453,29 +504,6 @@ function renderRuler(){
     s.textContent = pad(h) + "h";
     ticks.appendChild(s);
   }
-}
-
-function renderTool(){
-  const set = SETS[state.set];
-  ["from", "to"].forEach(id => {
-    const sel = $(id), old = sel.value;
-    sel.innerHTML = set.periods.map(p => `<option value="${p.n}">Tiết ${p.n} (${show(p.s)})</option>`).join("");
-    if (old) sel.value = old;
-  });
-  if (!$("from").value) $("from").value = 1;
-  if (!$("to").value || +$("to").value < +$("from").value) $("to").value = $("from").value;
-  calc();
-}
-function calc(){
-  const set = SETS[state.set];
-  let a = +$("from").value, b = +$("to").value;
-  if (b < a) { b = a; $("to").value = a; }
-  const pa = set.periods.find(p => p.n === a), pb = set.periods.find(p => p.n === b);
-  const span = toMin(pb.e) - toMin(pa.s);
-  const study = set.periods.filter(p => p.n >= a && p.n <= b).reduce((t, p) => t + toMin(p.e) - toMin(p.s), 0);
-  const count = b - a + 1;
-  const cross = sessionOf(a) !== sessionOf(b);
-  $("result").innerHTML = `<b>${show(pa.s)} – ${show(pb.e)}</b><span>${count} tiết, ${study} phút học${span > study ? `, ${span - study} phút nghỉ` : ""}${cross ? ". Trải dài qua nhiều buổi" : ""}</span>`;
 }
 
 /* ---------- Cập nhật theo thời gian ---------- */
@@ -548,9 +576,6 @@ function tick(){
 }
 
 /* ---------- Sự kiện ---------- */
-$("from").addEventListener("change", () => { if (+$("to").value < +$("from").value) $("to").value = $("from").value; calc(); });
-$("to").addEventListener("change", calc);
-
 $("simTime").addEventListener("input", e => {
   if (!e.target.value) return;
   state.sim = toMin(e.target.value);
@@ -583,7 +608,7 @@ $("copyBtn").addEventListener("click", async () => {
 });
 
   /* ---------- Kh?i d?ng ---------- */
-  buildTabs(); renderGrid(); renderRuler(); renderTool(); tick();
+  buildTabs(); renderGrid(); renderRuler(); tick();
   setInterval(tick, 1000);
 })();
 
@@ -1185,6 +1210,135 @@ $("copyBtn").addEventListener("click", async () => {
   }
 
 
+  /* Popup riêng cho môn VẼ CƠ KHÍ: xem video hướng dẫn vẽ ngay trong popup.
+     Danh sách chia theo nhóm kiến thức; bấm một bài là đổi video trong player,
+     vẫn có link "Mở trên YouTube" cho trường hợp video chặn nhúng. */
+  function showCustomVeCoKhi(s) {
+    var closeSvg = CK.svg("M6 6l12 12M18 6 6 18");
+    var playSvg = CK.svg("M8 5.5v13l10-6.5z");
+    var groups = [
+      { title: "Nền tảng & tiêu chuẩn bản vẽ", items: [
+        { id: "robhDkIz1wA", t: "Chương 1: Tiêu chuẩn trình bày bản vẽ – khái niệm môn học", ch: "GIANG NGUYEN" },
+        { id: "qU6tZCBJV-s", t: "Bài 1: Một số tiêu chuẩn trình bày bản vẽ kỹ thuật", ch: "Thầy giáo Nắng" },
+        { id: "9Q3dKW2qiHA", t: "Chương 2: Vẽ hình học – dựng đa giác", ch: "GIANG NGUYEN" },
+        { id: "esO72ln0Wtk", t: "Chương 2: Vẽ nối tiếp – cung tròn nối tiếp cung tròn", ch: "GIANG NGUYEN" },
+        { id: "DCemrN_gfso", t: "Chương 4: Giao tuyến (phần 1)", ch: "GIANG NGUYEN" }
+      ]},
+      { title: "Hình chiếu vuông góc", items: [
+        { id: "s-8FFoEaNw8", t: "Bài 4: Hình chiếu của vật thể – cách vẽ các hình chiếu", ch: "Góc học tập UTC" },
+        { id: "ztUM16Vna-I", t: "Chương 3: Hình chiếu vuông góc – định nghĩa", ch: "GIANG NGUYEN" },
+        { id: "UNEglGEmik0", t: "Vẽ ba hình chiếu – bản đầy đủ chi tiết", ch: "Thương Nguyễn Văn" },
+        { id: "yWua4S3Zsoc", t: "Bài tập 2: Dựng hình chiếu cạnh", ch: "Trung Tiên Sinh" }
+      ]},
+      { title: "Hình cắt – mặt cắt", items: [
+        { id: "jfCZfhrVphs", t: "Cách vẽ hình cắt, mặt cắt – sửa bài tập 8", ch: "Nguyễn Thiện Tài" },
+        { id: "THjzPwfbIh0", t: "Bản vẽ lỗ tròn và mặt cắt", ch: "Hải Cơ Khí" }
+      ]},
+      { title: "Hình chiếu trục đo", items: [
+        { id: "PSnHDZe97pI", t: "Bài 5: Hình chiếu trục đo", ch: "Góc học tập UTC" },
+        { id: "MB-q_nM7MxY", t: "AutoCAD – vẽ hình chiếu trục đo", ch: "Nguyễn Thiện Tài" }
+      ]},
+      { title: "Kích thước & dung sai", items: [
+        { id: "Sga35c9JHus", t: "Cách ghi kích thước và chữ trong AutoCAD", ch: "Anh Mê CAD" },
+        { id: "gPy-WDGutD4", t: "Giải bài tập dung sai lắp ghép – kích thước, sai lệch giới hạn", ch: "Nguyễn Thành Thu" },
+        { id: "MLFUWCU8Urw", t: "Tổng hợp kiến thức dung sai lắp ghép", ch: "VaquHu" }
+      ]},
+      { title: "Bản vẽ chi tiết – bản vẽ lắp", items: [
+        { id: "y1bnx9sr92U", t: "Các mối ghép: bulông, đai ốc, vít cấy, vít", ch: "Ngô Đức Chinh" },
+        { id: "M8fAF0xMxBs", t: "The Basics of Reading Engineering Drawings (tiếng Anh)", ch: "Infinity MFG" }
+      ]}
+    ];
+    var videos = [];
+    groups.forEach(function (g) { g.items.forEach(function (v) { videos.push(v); }); });
+
+    mbody.innerHTML =
+      '<section class="exam glass g2 vck-wrap" data-exam-custom data-slug="' + s.slug + '">' +
+        '<button class="exam-close ck-icon-btn" type="button" data-exam-close aria-label="Đóng">' + closeSvg + '</button>' +
+        '<h3 class="exam-title" id="examTitle">' + s.name + '</h3>' +
+        '<p class="exam-lead">' + videos.length + ' video hướng dẫn vẽ, chia theo nhóm kiến thức. Bấm một bài để xem video.</p>' +
+        '<div class="vck-player">' +
+          '<div class="vck-frame">' +
+            '<iframe data-vck-frame title="Video hướng dẫn vẽ cơ khí" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
+            '<a class="vck-fallback" data-vck-fallback href="#" target="_blank" rel="noopener">' +
+              '<img data-vck-thumb alt="">' +
+              '<span class="vck-bigplay">' + playSvg + '</span>' +
+              '<span class="vck-fb-tx">Mở video trên YouTube</span>' +
+            '</a>' +
+          '</div>' +
+          '<div class="vck-now">' +
+            '<b data-vck-now></b>' +
+            '<a data-vck-yt href="#" target="_blank" rel="noopener">Mở trên YouTube ↗</a>' +
+          '</div>' +
+        '</div>' +
+        '<p class="vck-note" data-vck-note></p>' +
+        groups.map(function (g) {
+          return '<div class="vck-group">' +
+            '<h4>' + g.title + '</h4>' +
+            '<div class="vck-list">' +
+              g.items.map(function (v) {
+                var idx = videos.indexOf(v);
+                return '<button class="vck-item" type="button" data-vck-i="' + idx + '">' +
+                  '<span class="vck-num">' + (idx + 1) + '</span>' +
+                  '<span class="vck-tx"><b>' + v.t + '</b><span>' + v.ch + '</span></span>' +
+                  '<span class="vck-play">' + playSvg + '</span>' +
+                '</button>';
+              }).join("") +
+            '</div>' +
+          '</div>';
+        }).join("") +
+        '<a class="vck-full" href="https://www.youtube.com/playlist?list=PL256z5LbVRuDDbpd2i9KL3KldWXgBapqD" target="_blank" rel="noopener">' +
+          playSvg + ' Playlist Vẽ kỹ thuật cơ khí trên YouTube' +
+        '</a>' +
+      '</section>' +
+      '<div class="exam-below"><a class="ck-btn ghost" href="' + CK.url("lich-su-lam-bai.html") + '">Xem lịch sử làm bài</a></div>';
+
+    var frame = mbody.querySelector("[data-vck-frame]");
+    var frameBox = mbody.querySelector(".vck-frame");
+    var fallback = mbody.querySelector("[data-vck-fallback]");
+    var thumb = mbody.querySelector("[data-vck-thumb]");
+    var now = mbody.querySelector("[data-vck-now]");
+    var yt = mbody.querySelector("[data-vck-yt]");
+    var note = mbody.querySelector("[data-vck-note]");
+    var items = [].slice.call(mbody.querySelectorAll("[data-vck-i]"));
+    /* file:// không gửi được HTTP referrer nên YouTube trả lỗi 153 khi nhúng. */
+    var canEmbed = /^https?:$/.test(location.protocol);
+
+    if (!canEmbed) frameBox.classList.add("no-embed");
+    note.textContent = canEmbed
+      ? "Nếu video không phát được trong popup (chủ video chặn nhúng), bấm “Mở trên YouTube”."
+      : "Trang đang mở trực tiếp từ file nên video sẽ mở trên YouTube. Khi chạy trên web, video phát ngay trong popup.";
+
+    function play(i, autoplay) {
+      var v = videos[i];
+      if (!v) return;
+      var watch = "https://www.youtube.com/watch?v=" + v.id;
+      if (canEmbed) {
+        frame.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0" + (autoplay ? "&autoplay=1" : "");
+        frame.title = v.t;
+      } else {
+        fallback.href = watch;
+        thumb.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg";
+        thumb.alt = "Ảnh bìa: " + v.t;
+      }
+      now.textContent = v.t;
+      yt.href = watch;
+      items.forEach(function (b) {
+        b.setAttribute("aria-current", +b.dataset.vckI === i ? "true" : "false");
+      });
+      if (autoplay) dlg.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    var x = mbody.querySelector("[data-exam-close]");
+    if (x) x.addEventListener("click", closeExam);
+    items.forEach(function (b) {
+      b.addEventListener("click", function () { play(+b.dataset.vckI, true); });
+    });
+
+    play(0, false);
+    showModal();
+    focusFirst("[data-exam-close]");
+  }
+
     function showPicker(s) {
     if (!CK.partsOf(s).length) { showCard(s); return; }
     CK.exam.renderPicker(mbody, s, {
@@ -1317,6 +1471,7 @@ $("copyBtn").addEventListener("click", async () => {
     if (s.slug === "nguyen-ly-may") { showCustomNguyenLyMay(s); return; }
     if (s.slug === "ky-thuat-dien-tu") { showCustomKyThuatDienTu(s); return; }
     if (s.slug === "ly-thuyet-dieu-khien-tu-dong") { showCustomLyThuyetDieuKhienTuDong(s); return; }
+    if (s.slug === "ve-co-khi") { showCustomVeCoKhi(s); return; }
     if (s.slug === "dai-so-tuyen-tinh") { showPicker(s); return; }
     showPicker(s);
   });
@@ -1333,6 +1488,7 @@ $("copyBtn").addEventListener("click", async () => {
     if (s.slug === "nguyen-ly-may") { showCustomNguyenLyMay(s); }
     else if (s.slug === "ky-thuat-dien-tu") { showCustomKyThuatDienTu(s); }
     else if (s.slug === "ly-thuyet-dieu-khien-tu-dong") { showCustomLyThuyetDieuKhienTuDong(s); }
+    else if (s.slug === "ve-co-khi") { showCustomVeCoKhi(s); }
     else if (s.slug === "dai-so-tuyen-tinh" && !p) { showPicker(s); }
     else if (p) showCard(s, p, mode);
     else if (CK.partsOf(s).length) showParts(s, mode);

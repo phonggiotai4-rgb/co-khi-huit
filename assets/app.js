@@ -112,6 +112,9 @@
       icon: "M12 2 4 7v10l8 5 8-5V7l-8-5zM4 7l8 5 8-5M12 12v10" },
     { id: "huit-schedule", href: "https://pttp-huitsched.site/", label: "HUIT schedule",
       desc: "Lịch học HUIT",
+      icon: "M12 2 4 7v10l8 5 8-5V7l-8-5zM4 7l8 5 8-5M12 12v10" },
+    { id: "cong-dang-ky-hoc-phan", href: "https://dkhp.huit.edu.vn/Account/Login", label: "CỔNG ĐĂNG KÝ HỌC PHẦN SINH VIÊN",
+      desc: "Cổng đăng ký học phần sinh viên HUIT",
       icon: "M12 2 4 7v10l8 5 8-5V7l-8-5zM4 7l8 5 8-5M12 12v10" }
   ];
 
@@ -151,6 +154,15 @@
 
   /* Những thứ hay ho — mở ở tab mới */
   CK.COOL_TOOLS = [
+    { id: "robotics-lab", href: "https://robotics-lab-app.vercel.app/#uno", label: "ROBOTICS LAB",
+      desc: "Phòng thí nghiệm robot tương tác — mô phỏng và lập trình robot",
+      icon: "M9 3h6M12 3v3M7 6h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM9 11v2M15 11v2M9 21v-2M15 21v-2M12 17v2" },
+    { id: "roverkit", href: "https://roverkit.vercel.app/#parts", label: "ROVERKIT",
+      desc: "Bộ linh kiện và mô hình rover — khám phá chế tạo robot tự hành",
+      icon: "M4 9.5h16v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM7 9.5V6.5h10v3M8 20v-2.5M16 20v-2.5M12 3v3.5M9.5 12.5h5" },
+    { id: "esp32-s3-bench-guide", href: "https://ionloft.com/esp-labs/#/?lang=en", label: "ESP32-S3 BENCH GUIDE",
+      desc: "Hướng dẫn thực hành ESP32-S3 trên bàn thí nghiệm",
+      icon: "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 9h6v6H9zM2 8h2M2 12h2M2 16h2M20 8h2M20 12h2M20 16h2M8 2v2M12 2v2M16 2v2M8 20v2M12 20v2M16 20v2" },
     { id: "trua-nay-an-gi", href: "https://truanayangi.com/", label: "Trưa nay ăn gì",
       desc: "Gợi ý món ăn trưa nay",
       icon: "M12 2 4 7v10l8 5 8-5V7l-8-5zM4 7l8 5 8-5M12 12v10" },

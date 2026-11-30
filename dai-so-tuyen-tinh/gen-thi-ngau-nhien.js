@@ -1,6 +1,6 @@
 /* SINH TRANG THI THỬ NGẪU NHIÊN — ĐẠI SỐ TUYẾN TÍNH
    Mẫu: qp-an/thi-QPAN1-ngau-nhien.html. Giữ nguyên giao diện + logic, chỉ thay nội dung môn.
-   Ngân hàng đọc lúc chạy từ CK.PART_QUIZ["dai-so-tuyen-tinh"] (assets/quiz-bank.js).
+   Ngân hàng đọc lúc chạy từ CK.PART_QUIZ["dai-so-tuyen-tinh"] (assets/quiz-bank/dai-so-tuyen-tinh.js).
    Chạy từ thư mục dai-so-tuyen-tinh/:  node gen-thi-ngau-nhien.js
    Kết quả: ./thi-dai-so-tuyen-tinh-ngau-nhien.html */
 const fs = require('fs');
@@ -60,7 +60,7 @@ rep('var EXAM_COUNT = 40;', 'var EXAM_COUNT = 25;', 1);
 rep("'Nguồn: đề ' + QUESTIONS[cur].s", "'Nguồn: chương ' + QUESTIONS[cur].s", 1);
 rep('/* hiện "nguồn: đề N" dưới mỗi câu */', '/* hiện "nguồn: chương N" dưới mỗi câu */', 1);
 const bankBlock = `/* ============================================================
-   NGÂN HÀNG CÂU HỎI — nạp từ assets/quiz-bank.js (CK.PART_QUIZ["dai-so-tuyen-tinh"])
+   NGÂN HÀNG CÂU HỎI — nạp từ assets/quiz-bank/dai-so-tuyen-tinh.js (CK.PART_QUIZ["dai-so-tuyen-tinh"])
    Mỗi câu ngân hàng: { q, o:[4 phương án], a, e } -> { t, o, c, s: số chương }
    ============================================================ */
 var BANK = (function () {
@@ -82,7 +82,7 @@ const bankLineEnd = s.indexOf('\n', s.indexOf('var BANK = [', bankStart));
 if (bankStart === -1 || bankLineEnd === -1) throw new Error('Không tìm thấy khối BANK trong bản mẫu');
 s = s.slice(0, bankStart) + bankBlock + s.slice(bankLineEnd + 1);
 rep('<script src="../assets/history.js"></script>',
-    '<script src="../assets/quiz-bank.js"></script>\n<script src="../assets/history.js"></script>', 1);
+    '<script src="../assets/quiz-bank/core.js"></script>\n<script src="../assets/quiz-bank/dai-so-tuyen-tinh.js"></script>\n<script src="../assets/history.js"></script>', 1);
 rep(`  CK.recordHistory({
     total: TOTAL,
     correct: c,

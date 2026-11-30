@@ -1,7 +1,7 @@
 /* SINH TRANG LUYỆN TẬP + ĐỀ CƯƠNG — ĐẠI SỐ TUYẾN TÍNH
    Mẫu: ../quan-tri-chat-luong/luyen-tap.html và quiz.html (một trang dùng chung, nhận ?d=chuong-N).
    Chỉ thay dữ liệu/nhãn môn; không đụng CSS, bố cục, luồng, chấm điểm.
-   Dữ liệu: CK.PART_QUIZ["dai-so-tuyen-tinh"] trong ../assets/quiz-bank.js (chỉ số đáp án 0-based).
+   Dữ liệu: CK.PART_QUIZ["dai-so-tuyen-tinh"] trong ../assets/quiz-bank/dai-so-tuyen-tinh.js (chỉ số đáp án 0-based).
    Chạy từ thư mục dai-so-tuyen-tinh/:  node gen-luyen-tap.js  (kết quả: luyen-tap.html, quiz.html) */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const HERE = __dirname, SITE = path.resolve(HERE, '..');
@@ -12,7 +12,9 @@ const CAT = 'TOÁN HỌC & KHOA HỌC', CAT_NAME = 'Toán học & Khoa học';
 /* ---- nạp ngân hàng ---- */
 const ctx = { window: {} }; ctx.window.window = ctx.window;
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(SITE, 'assets', 'quiz-bank.js'), 'utf8'), ctx);
+['core.js', SLUG + '.js'].forEach((f) => {
+  vm.runInContext(fs.readFileSync(path.join(SITE, 'assets', 'quiz-bank', f), 'utf8'), ctx);
+});
 const bank = ctx.window.CK.PART_QUIZ[SLUG];
 const ids = Object.keys(bank).sort((a, b) => parseInt(a.replace(/\D/g, '')) - parseInt(b.replace(/\D/g, '')));
 if (ids.length !== 5) throw new Error('Cần 5 chương, thấy ' + ids.length);
@@ -66,7 +68,7 @@ const a = s.indexOf('  /* ========================= CÂU HỎI =================
 const b = s.indexOf('  const PART_PARAM = ');
 if (a < 0 || b < 0) throw new Error('Không tìm thấy khối dữ liệu mẫu');
 const block = '  /* ========================= CÂU HỎI =========================\n' +
-  '     Nguồn: CK.PART_QUIZ["' + SLUG + '"] (assets/quiz-bank.js) — ' + total + ' câu, ' + ids.length + ' chương.\n' +
+  '     Nguồn: CK.PART_QUIZ["' + SLUG + '"] (assets/quiz-bank/' + SLUG + '.js) - ' + total + ' câu, ' + ids.length + ' chương.\n' +
   '     Chương đang làm lấy từ tham số ?d=chuong-N; thiếu hoặc sai thì mặc định chương đầu.\n' +
   '     Sinh tự động bởi gen-luyen-tap.js — không sửa tay. */\n' +
   '  const PART_NAMES = {\n' + names + '\n  };\n\n  const BANK = {\n' + bankJs + '\n  };\n\n';

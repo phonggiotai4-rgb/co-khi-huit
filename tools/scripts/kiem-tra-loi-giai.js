@@ -20,7 +20,7 @@ global.window = global;
 global.CK = global.CK || {};
 
 require(path.join(ROOT, "assets", "data.js"));
-require(path.join(ROOT, "assets", "quiz-bank.js"));
+require(path.join(__dirname, "load-quiz-bank.js"));
 require(path.join(ROOT, "assets", "qpan1-explanations.js"));
 
 const CK = global.CK;

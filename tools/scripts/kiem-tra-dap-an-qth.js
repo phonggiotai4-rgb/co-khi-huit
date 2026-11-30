@@ -15,7 +15,7 @@
 
    3 nguồn dữ liệu trong app:
      1. XEM ĐỀ CƯƠNG   quan-tri-hoc/quiz.html
-                       → CK.partQuiz() ← assets/quiz-bank.js
+                       → CK.partQuiz() ← assets/quiz-bank/quan-tri-hoc.js
                           (CK.PART_QUIZ["quan-tri-hoc"])
      2. LUYỆN TẬP      quan-tri-hoc/luyen-tap.html
                        → `const BANK` NHÚNG SẴN trong file
@@ -26,7 +26,7 @@
 
    Vì sao cần script này:
      Luyện tập giữ MỘT BẢN SAO câu hỏi nhúng sẵn trong file .html, tách rời
-     khỏi assets/quiz-bank.js. Sửa quiz-bank.js mà quên chạy lại
+     khỏi assets/quiz-bank/quan-tri-hoc.js. Sửa file đó mà quên chạy lại
      gen-luyen-tap.js thì Luyện tập sẽ lệch (Đề cương và Thi thử không bị).
      Script này bắt đúng trường hợp đó.
 
@@ -126,7 +126,7 @@ function extractBankLiteral(html) {
 global.window = global;
 global.CK = global.CK || {};
 require(path.join(ROOT, "assets", "data.js"));
-require(path.join(ROOT, "assets", "quiz-bank.js"));
+require(path.join(__dirname, "load-quiz-bank.js"));
 const CK = global.CK;
 
 const PART_QUIZ = (CK.PART_QUIZ && CK.PART_QUIZ["quan-tri-hoc"]) || {};
@@ -177,7 +177,7 @@ function toShape(list, getStem, getOpts, getAns) {
 
 const SHAPES = {
   "XEM ĐỀ CƯƠNG": {
-    file: "quan-tri-hoc/quiz.html  ←  assets/quiz-bank.js",
+    file: "quan-tri-hoc/quiz.html  ←  assets/quiz-bank/quan-tri-hoc.js",
     data: toShape(PART_QUIZ, (q) => String(q.q).trim(), (q) => (q.o || []).map(String),
       (q) => (typeof q.a === "number" && q.a >= 0 && q.a < 4 ? LETTERS[q.a] : "?")),
   },

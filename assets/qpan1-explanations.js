@@ -1,8 +1,8 @@
 /* ============================================================================
    CƠ KHÍ HUIT — LỜI GIẢI THÍCH CHO QPAN 1
    ----------------------------------------------------------------------------
-   Tách riêng khỏi quiz-bank.js vì đó là dữ liệu câu hỏi gốc, còn đây là phần
-   bổ sung do soạn thêm. Nạp SAU quiz-bank.js.
+   Tách riêng khỏi assets/quiz-bank/qpan1.js vì đó là dữ liệu câu hỏi gốc, còn đây là phần
+   bổ sung do soạn thêm. Nạp SAU assets/quiz-bank/qpan1.js.
 
    CẤU TRÚC
      CK.QPAN1_EXPL = { "de-1": ["lời giải câu 1", "lời giải câu 2", ...], ... }
@@ -13,13 +13,13 @@
    luôn khớp với bài thi khi thêm/bớt câu.
 
    THÊM LỜI GIẢI CHO BÀI THI MỚI:
-     1. Thêm câu hỏi vào CK.PART_QUIZ.qpan1["de-N"] trong quiz-bank.js
+     1. Thêm câu hỏi vào CK.PART_QUIZ.qpan1["de-N"] trong assets/quiz-bank/qpan1.js
      2. Thêm mảng lời giải cùng độ dài vào CK.QPAN1_EXPL["de-N"] dưới đây
      3. Chạy node tools/scripts/kiem-tra-loi-giai.js để xác nhận độ dài khớp
 
    VÍ DỤ MỘT CÂU:
      { q: "Nội dung câu hỏi", o: ["A", "B", "C", "D"], a: 1, e: "Vì sao B." }
-   trong quiz-bank.js sẽ tương ứng với
+   trong assets/quiz-bank/qpan1.js sẽ tương ứng với
      "de-N": ["Vì sao B."]
    trong file này.
    ========================================================================= */
@@ -734,6 +734,6 @@
   };
 
   /* Tự áp ngay khi nạp: mọi trang dùng CK.partQuiz đều có lời giải mà không
-     phải nhớ gọi hàm. Nạp file này SAU quiz-bank.js. */
+     phải nhớ gọi hàm. Nạp file này SAU assets/quiz-bank/qpan1.js. */
   g.CK.applyQpan1Explanations();
 })(window);

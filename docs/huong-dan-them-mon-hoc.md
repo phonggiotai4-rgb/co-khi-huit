@@ -7,7 +7,7 @@ và các trang HTML **Xem đề cương / Luyện tập / Thi thử** giống `q
 > Các file mẫu chuẩn để đối chiếu:
 > - `qp-an/` (môn chia nhiều đề — QPAN 1 & 2 — đi qua `pmt-ems` ở chế độ Thi thử)
 > - `quan-tri-hoc/` (môn chia chương, trang làm bài dùng chung + `?d=chuong-N`)
-> - `assets/data.js`, `assets/quiz-bank.js`, `assets/history.js`, `pmt-ems/pmt-ems.html`
+> - `assets/data.js`, `assets/quiz-bank/<slug>.js`, `assets/history.js`, `pmt-ems/pmt-ems.html`
 >
 > **Nguyên tắc:** nội dung đề (số câu, phân chương/đề, đáp án, lời giải) do người dùng
 > quyết định; AI chỉ tạo khung trang và nạp đúng dữ liệu được cung cấp, không tự ý
@@ -79,7 +79,7 @@ Ràng buộc:
 
 ## 4. Nạp vào ngân hàng câu hỏi
 
-Thêm vào `assets/quiz-bank.js` → `g.CK.PART_QUIZ`:
+Thêm vào `assets/quiz-bank/<slug-mon>.js` → `g.CK.PART_QUIZ` (file mới, nạp sau `assets/quiz-bank/core.js`):
 
 ```js
 "<slug-mon>": {
@@ -171,7 +171,7 @@ Node (xem `quan-tri-hoc/gen-thi-ngau-nhien.js`):
 - thay số câu / cấu trúc
 - khoá localStorage riêng (`<slug>_rng_v1`)
 - nguồn câu hỏi: `CK.PART_QUIZ["<slug>"]`
-- nạp `assets/quiz-bank.js` trước `history.js`
+- nạp `assets/quiz-bank/core.js` + `assets/quiz-bank/<slug>.js` trước `history.js`
 - metadata `CK.recordHistory` đúng slug/môn/nhóm
 
 Nếu môn có giải thích, trang đề cương dùng `assets/qpan1-explanations.js` làm mẫu.

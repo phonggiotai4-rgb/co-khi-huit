@@ -1,7 +1,7 @@
 # Báo cáo đối chiếu đáp án — môn Quản trị học (bank vs Word)
 
 - **Nguồn chuẩn (source of truth):** `FULL TN QTH 2024 HUIT.docx` — đáp án đúng = phương án được **tô highlight vàng** (không theo chữ "Đáp án:", không theo màu đỏ).
-- **Đối tượng kiểm tra:** `assets/quiz-bank.js` → `CK.PART_QUIZ["quan-tri-hoc"]["chuong-1".."chuong-7"]` — 535 câu.
+- **Đối tượng kiểm tra:** `assets/quiz-bank/quan-tri-hoc.js` → `CK.PART_QUIZ["quan-tri-hoc"]["chuong-1".."chuong-7"]` — 535 câu.
 - **Phương pháp:** chuẩn hóa chuỗi (bỏ dấu kể cả đ→d, lowercase, gộp khoảng trắng, bỏ dấu câu); so khớp theo **câu hỏi + nội dung phương án**. Với stem trùng, chọn block có phương án khớp nhất với mảng `o` của bank.
 
 ## 1. Tổng kết

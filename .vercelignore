@@ -16,7 +16,12 @@ tools/scripts/
 */TN-luyen-tap/
 **/tests/
 
-# File nguồn câu hỏi ở thư mục gốc (web dùng assets/quiz-bank*.js)
+# Script sinh trang / chuyển LaTeX (chỉ chạy trên máy, không trang nào nạp)
+gen-*.js
+latex-convert.js
+nap-latex.js
+
+# File nguồn câu hỏi ở thư mục gốc (web dùng assets/quiz-bank/*.js)
 he-dieu-hanh-200.json
 he-dieu-hanh-questions.json
 ppnckh-questions.json

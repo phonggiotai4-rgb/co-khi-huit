@@ -18,13 +18,15 @@ de-cuong-trac-nghiem.html  Đề cương trắc nghiệm   ← chưa được li
 assets/               Tài nguyên dùng chung cho MỌI trang
   app.css, app.js       giao diện + điều hướng (menu, lọc trang)
   data.js               dữ liệu môn học / lộ trình / thời khoá biểu
-  quiz-bank.js          ngân hàng câu hỏi (QPAN 1 & 2)
-                        + Quản trị học: CK.PART_QUIZ["quan-tri-hoc"]["chuong-1..7"]
+  quiz-bank/            ngân hàng câu hỏi tách theo môn (web dùng thư mục này)
+    core.js             khởi tạo CK.QUIZ / CK.PART_QUIZ + hàm đếm câu
+    <slug>.js           dữ liệu của đúng một môn — SỬA CÂU HỎI Ở ĐÂY
+    counts.js           số câu từng môn / từng bài (trang chủ)
   qpan1/2-explanations.js  lời giải thích từng câu
   history.js            lưu & hiển thị lịch sử làm bài
   exam-card.js          thẻ đề thi
   timetable.css/.js     thời khoá biểu
-  logo.png, hero-campus.jpg
+  logo.png, hero-campus.webp
 
 docs/
   design.md            tài liệu thiết kế (token màu, typografi, layout)
@@ -102,6 +104,11 @@ node tools/scripts/xuat-cau-hoi.js de-2      # ghi %TEMP%\de-2.txt
 # 1b. Đáp án Quản trị học: 3 phần (đề cương / luyện tập / thi thử) phải
 #     khớp file .md ở gốc dự án. EXIT=0 = khớp, EXIT=1 = có sai lệch.
 node tools/scripts/kiem-tra-dap-an-qth.js
+
+# 1c. Sau khi sửa câu hỏi trong assets/quiz-bank/<môn>.js: sinh lại counts.js
+#     (và core.js) rồi kiểm tra toàn bộ trang.
+node tools/scripts/split-quiz-bank.js
+node tools/scripts/verify-quiz-bank-split.js
 
 # 2. Quét mọi href/src nội bộ, báo file trỏ nhầm (phải ra "OK")
 $root=(Get-Location).Path; $bad=@()

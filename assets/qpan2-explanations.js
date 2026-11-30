@@ -1,8 +1,8 @@
 /* ============================================================================
    CO KHI HUIT - LOI GIAI THICH CHO QPAN 2
    ----------------------------------------------------------------------------
-   Tach rieng khoi quiz-bank.js de giu nguyen du lieu cau hoi goc, con day
-   chi phan bi sung do soan them. Nap SAU quiz-bank.js.
+   Tach rieng khoi assets/quiz-bank/qpan2.js de giu nguyen du lieu cau hoi goc, con day
+   chi phan bi sung do soan them. Nap SAU assets/quiz-bank/qpan2.js.
 
    CAU TRUC
      CK.QPAN2_EXPL = { "de-1": ["loi giai cau 1", ...], ... }
@@ -570,6 +570,6 @@
   };
 
   /* Tu ap ngay khi nap: moi trang dung CK.partQuiz deu co loi giai ma khong
-     phai nho goi ham. Nap file nay SAU quiz-bank.js. */
+     phai nho goi ham. Nap file nay SAU assets/quiz-bank/qpan2.js. */
   g.CK.applyQpan2Explanations();
 })(window);

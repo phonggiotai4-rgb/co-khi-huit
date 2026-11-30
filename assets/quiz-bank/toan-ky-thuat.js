@@ -1,0 +1,7 @@
+(function (g) {
+  "use strict";
+  g.CK = g.CK || {};
+  g.CK.QUIZ = g.CK.QUIZ || {};
+  g.CK.PART_QUIZ = g.CK.PART_QUIZ || {};
+  g.CK.QUIZ["toan-ky-thuat"] = [{"q":"Gradient của hàm số f(x, y) chỉ hướng nào?","o":["Hướng giảm nhanh nhất","Hướng tăng nhanh nhất","Vuông góc với mặt phẳng đẳng trị","Song song với trục Ox"],"a":1,"e":"∇f chỉ hướng tăng nhanh nhất; −∇f chỉ hướng giảm nhanh nhất."},{"q":"Chuỗi Lỗri khai triển hàm khả vi bao nhiêu lần quanh x = x₀:","o":["Vô hạn lần","Hữu hạn lần","Chỉ một lần","Phụ thuộc vào hệ số cấp cao nhất"],"a":0,"e":"Định lý Taylor: nếu có đạo hàm với mọi bậc thì khai triển vô hạn lần."},{"q":"Đạo hàm riêng của f(x, y) theo x tại (x₀, y₀) là:","o":["giới hạn khi y → y₀","giới hạn khi x → x₀ với y giữ cố định bằng y₀","đạo hàm theo cả hai biến","đạo hàm cấp hai"],"a":1,"e":"∂f/∂x|(x₀,y₀) = lim(Δx→0) [f(x₀+Δx, y₀) − f(x₀, y₀)]/Δx."},{"q":"Toán tử Laplace biến đổi phương trình vi phân tuyến tính thành:","o":["phương trình vi phân thứ tự cao hơn","phương trình đại lưu","phương trình đẳng lưu","hệ phương trình phi tuyến"],"a":1,"e":"Toán tử Laplace biến phương trình vi phân thành phương trình đại lưu (algebraic equation)."},{"q":"Định nghĩa đạo hàm riêng của f theo x tại (x₀, y₀):","o":["f'(x₀)","giới hạn của tỉ số sai lệch khi Δx → 0, giữ y = y₀","sai lệch của x","giá trị tối thiểu của f"],"a":1,"e":"Xem định nghĩa giới hạn của tỉ số."}];
+})(window);
