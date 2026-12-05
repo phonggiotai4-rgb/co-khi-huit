@@ -48,7 +48,8 @@ textarea.ck-input{min-height:96px;padding:12px 14px;line-height:1.6;resize:verti
 .bar i{display:block;height:100%;border-radius:var(--r-full);background: linear-gradient(135deg, var(--brand), var(--brand-deep));
   transition:width .5s var(--ease-out);box-shadow:0 0 8px rgba(3,78,162,.35)}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+/* Aside hẹp: 2×2 để nhãn "Câu đã làm" không phải xuống 3 dòng */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
 .stat{padding:14px 16px;border-radius:var(--r-lg);background:rgba(255,255,255,.5);
   border:1px solid var(--brand-06);box-shadow:var(--sh-xs)}
@@ -86,15 +87,231 @@ textarea.ck-input{min-height:96px;padding:12px 14px;line-height:1.6;resize:verti
 .about{font-size:13.5px;line-height:1.75}
 .about li{margin-bottom:6px;color:var(--text)}
 .about b{color:var(--text-strong)}
+
+/* ══════════════════════════════════════════════════════════════════
+   HIỆU ỨNG TRANG CÁ NHÂN — tiến trình đọc, đầu trang, reveal, đếm số
+   thống kê, đèn rọi, vòng sáng avatar. Giữ đúng hệ thống: 1 màu nhấn
+   #034EA2, kính trắng, bóng pha brand; tắt theo prefers-reduced-motion.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* --- Thanh tiến trình đọc trang ---------------------------------- */
+.scroll-progress{position:fixed;inset:0 0 auto;height:3px;z-index:80;pointer-events:none}
+.scroll-progress i{
+  display:block;height:100%;width:0;border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,var(--brand-deep),var(--brand) 55%,#6FA8E8);
+  box-shadow:0 0 12px rgba(3,78,162,.55);
+  transition:width 80ms linear;
+}
+
+/* --- Đầu trang ---------------------------------------------------- */
+.fx-head{position:relative;isolation:isolate}
+.fx-head::before{
+  content:"";position:absolute;left:-34px;top:-46px;width:380px;height:230px;
+  background:radial-gradient(ellipse at 24% 34%,rgba(3,78,162,.14),transparent 68%);
+  filter:blur(24px);pointer-events:none;z-index:-1;
+}
+.fx-eyebrow{
+  display:flex;width:fit-content;align-items:center;gap:8px;
+  margin:0 0 12px;padding:6px 12px;border-radius:var(--r-full);
+  background:var(--glass-1-bg);border:1px solid var(--brand-25);
+  box-shadow:var(--sh-xs);
+  font:600 10.5px/1 var(--font-display);letter-spacing:.13em;
+  text-transform:uppercase;color:var(--text-strong);
+}
+.fx-eyebrow .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--brand);flex:none;
+  animation:fxDot 2.4s infinite;
+}
+@keyframes fxDot{
+  0%{box-shadow:0 0 0 0 rgba(3,78,162,.42)}
+  70%{box-shadow:0 0 0 7px rgba(3,78,162,0)}
+  100%{box-shadow:0 0 0 0 rgba(3,78,162,0)}
+}
+.fx-head .ck-page-title{position:relative;display:inline-block;padding-bottom:9px}
+.fx-head .ck-page-title::after{
+  content:"";position:absolute;left:0;bottom:0;width:64px;height:3px;
+  border-radius:var(--r-full);background:var(--grad-brand);
+  transform:scaleX(0);transform-origin:left;
+  animation:fxLine .8s var(--ease-out) .18s forwards;
+}
+@keyframes fxLine{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){
+  .fx-eyebrow,.fx-head .ck-page-title,.fx-head .ck-page-sub{
+    animation:fxIn .8s var(--ease-out) both;
+  }
+  .fx-eyebrow{animation-delay:.04s}
+  .fx-head .ck-page-title{animation-delay:.10s}
+  .fx-head .ck-page-sub{animation-delay:.18s}
+}
+@keyframes fxIn{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:none}
+}
+
+/* --- Reveal khi cuộn (JS thêm .rv) -------------------------------- */
+.rv{
+  opacity:0;transform:translateY(18px);
+  transition:opacity .55s var(--ease-out),transform .7s var(--ease-out);
+  transition-delay:var(--d,0ms);
+}
+.rv.in{opacity:1;transform:none}
+
+/* --- Vòng sáng xoay quanh avatar --------------------------------- */
+.av-ring{
+  position:relative;display:inline-grid;place-items:center;flex:none;
+  padding:5px;border-radius:50%;
+}
+.av-ring::before{
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,
+    rgba(3,78,162,0) 0deg, rgba(3,78,162,.55) 80deg,
+    rgba(3,78,162,.05) 168deg, rgba(3,78,162,.30) 262deg,
+    rgba(3,78,162,0) 360deg);
+  animation:avSpin 9s linear infinite;
+}
+.avatar{position:relative;z-index:1}
+@keyframes avSpin{to{transform:rotate(1turn)}}
+@keyframes avPop{
+  0%{transform:scale(.9)}
+  55%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+.avatar.is-pop{animation:avPop .5s var(--ease-out)}
+
+/* --- Đường sáng mảnh trên đỉnh mỗi panel -------------------------- */
+.panel{position:relative}
+.panel::after{
+  content:"";position:absolute;left:24px;right:24px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--brand-20),transparent);
+  pointer-events:none;
+}
+
+/* --- Thẻ thống kê: đèn rọi + nhấc nhẹ ----------------------------- */
+.stat{
+  position:relative;isolation:isolate;overflow:hidden;
+  transition:transform .24s var(--ease-out),box-shadow .24s var(--ease-out),
+             border-color .24s var(--ease-out);
+}
+.stat:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--sh-sm);
+  border-color:var(--brand-25);
+}
+.stat::before{
+  content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;
+  background:radial-gradient(180px circle at var(--mx,50%) var(--my,0%),
+             var(--brand-20),transparent 66%);
+  opacity:0;transition:opacity .28s var(--ease-out);pointer-events:none;
+}
+.stat:hover::before{opacity:1}
+.stat > *{position:relative;z-index:1}
+.stat .v{font-variant-numeric:tabular-nums}
+
+/* --- Mục tiêu GPA: vệt sáng chạy trên thanh + nhấn số -------------- */
+.bar{position:relative}
+.bar i{position:relative;overflow:hidden}
+.bar i::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);
+  transform:translateX(-120%);
+  animation:goalShine 4.6s ease-in-out infinite;
+}
+@keyframes goalShine{
+  0%,55%{transform:translateX(-120%)}
+  88%,100%{transform:translateX(120%)}
+}
+.goal-num{display:inline-block;font-variant-numeric:tabular-nums}
+.goal-num.is-bump{animation:goalBump .45s var(--ease-out)}
+@keyframes goalBump{
+  from{transform:translateY(2px) scale(.94);opacity:.55}
+  to{transform:none;opacity:1}
+}
+
+/* --- Công tắc: nhãn sáng theo brand khi rê chuột ------------------- */
+.switchrow b{transition:color var(--dur-fast) var(--ease-out)}
+.switchrow:hover b{color:var(--brand)}
+
+/* --- Lưu hồ sơ: thẻ xem trước lóe sáng ---------------------------- */
+#pvCard.is-saved{animation:cardSaved 1.1s var(--ease-out)}
+@keyframes cardSaved{
+  0%,100%{box-shadow:var(--sh-sm),inset 0 1px 0 var(--hi)}
+  45%{box-shadow:var(--sh-md),0 0 0 4px rgba(3,78,162,.12),inset 0 1px 0 var(--hi)}
+}
+
+/* --- Danger zone: viền sáng + vân chéo rất nhẹ -------------------- */
+.danger{
+  position:relative;overflow:hidden;
+  transition:box-shadow .28s var(--ease-out),border-color .28s var(--ease-out);
+}
+.danger::before{
+  content:"";position:absolute;left:34px;right:34px;top:0;height:2px;
+  border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--brand-25),transparent);
+}
+.danger::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(135deg,
+    transparent 0 12px,rgba(3,78,162,.035) 12px 24px);
+  opacity:0;transition:opacity .3s var(--ease-out);
+}
+.danger:hover{border-color:var(--brand);box-shadow:var(--sh-md),inset 0 1px 0 var(--hi)}
+.danger:hover::after{opacity:1}
+.danger > *{position:relative;z-index:1}
+.btn-danger svg{transition:transform .28s var(--ease-out)}
+.btn-danger:hover svg{transform:rotate(-6deg) scale(1.05)}
+
+/* --- Nền tối: các khối dùng gradient trắng mờ của app.css nên chữ
+       bị chìm; đổi sang kính tối trong phạm vi trang này. ---------- */
+:root[data-theme="dark"] .field .ck-input{
+  background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+  border-color:rgba(255,255,255,.14);
+  color:var(--text-strong);
+}
+:root[data-theme="dark"] .field .ck-input::placeholder{color:var(--text-muted)}
+:root[data-theme="dark"] .stat{
+  background:rgba(255,255,255,.06);
+  border-color:rgba(255,255,255,.10);
+}
+:root[data-theme="dark"] .bar{
+  background:rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35);
+}
+:root[data-theme="dark"] .savebar .ck-btn.ghost{
+  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border-color:rgba(255,255,255,.16);
+}
+:root[data-theme="dark"] #pvTags .ck-pill.mid{color:#A6CDF8;border-color:rgba(111,168,232,.38)}
+:root[data-theme="dark"] #pvTags .ck-pill.light{
+  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border-color:rgba(255,255,255,.16);
+}
+
+/* --- Màn hình nhỏ ------------------------------------------------ */
+@media (max-width:600px){
+  .fx-head::before{left:-20px;top:-30px;width:270px;height:175px}
+  .fx-eyebrow{font-size:9.5px;letter-spacing:.1em}
+  .panel{padding:20px}
+  .panel::after{left:20px;right:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none}
+  .fx-head .ck-page-title::after{animation:none;transform:scaleX(1)}
+  .av-ring::before,.bar i::after{animation:none}
+  .avatar.is-pop,.goal-num.is-bump,#pvCard.is-saved{animation:none}
+}
+
 </style>
 </head>
 <body data-depth="0">
+
+<div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
 
 <div data-ck-nav="profile"></div>
 
 <main class="ck-wrap">
 
-  <header style="margin-bottom:var(--gutter)">
+  <header class="fx-head" style="margin-bottom:var(--gutter)">
+    <p class="fx-eyebrow"><i class="dot" aria-hidden="true"></i>Hồ sơ sinh viên · lưu trên thiết bị</p>
     <h1 class="ck-page-title">Cá nhân</h1>
     <p class="ck-page-sub">Hồ sơ lưu ngay trên trình duyệt này — không tải lên đâu cả.</p>
   </header>
@@ -102,9 +319,9 @@ textarea.ck-input{min-height:96px;padding:12px 14px;line-height:1.6;resize:verti
   <div class="cols">
 
     <aside>
-      <section class="panel glass g2" style="text-align:center">
+      <section class="panel glass g2" id="pvCard" style="text-align:center">
         <div class="card-head" style="justify-content:center;flex-direction:column;gap:14px">
-          <div class="avatar" id="av">SV</div>
+          <div class="av-ring"><div class="avatar" id="av">SV</div></div>
           <div style="text-align:center">
             <h2 id="pvName">Chưa đặt tên</h2>
             <p id="pvSub">Chưa cập nhật hồ sơ</p>
@@ -417,6 +634,193 @@ textarea.ck-input{min-height:96px;padding:12px 14px;line-height:1.6;resize:verti
   paint(CK.profile.get());
   paintGoal(CK.profile.get());
   paintStats();
+})();
+</script>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   HIỆU ỨNG TRANG CÁ NHÂN — tiến trình đọc, reveal, đếm số thống kê,
+   đèn rọi, nhấn avatar khi lưu hồ sơ. Tách riêng khỏi logic dữ liệu.
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia &&
+    window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var nf = new Intl.NumberFormat("vi-VN");
+
+  /* ---------- 1. Thanh tiến trình đọc trang ---------- */
+  var progress = document.getElementById("scrollProgress");
+  var progressTick = false;
+  function paintProgress() {
+    progressTick = false;
+    var doc = document.documentElement;
+    if (progress) {
+      var max = doc.scrollHeight - doc.clientHeight;
+      progress.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + "%";
+    }
+    revealSweep();
+  }
+  function onScrollProgress() {
+    if (progressTick) return;
+    progressTick = true;
+    window.requestAnimationFrame(paintProgress);
+    /* rAF có thể bị hoãn ở tab nền; hẹn giờ để cờ không bị kẹt và thanh vẫn cập nhật */
+    window.setTimeout(function () { if (progressTick) paintProgress(); }, 160);
+  }
+  window.addEventListener("scroll", onScrollProgress, { passive: true });
+  window.addEventListener("resize", onScrollProgress);
+  paintProgress();
+
+  /* ---------- 2. Reveal khi cuộn ---------- */
+  function reveal(el) {
+    if (!el || el.classList.contains("in")) return;
+    el.classList.add("in");
+    if (revealIO) revealIO.unobserve(el);
+    window.setTimeout(function () { el.classList.remove("rv"); }, 1250);
+  }
+
+  var revealIO = null;
+  if ("IntersectionObserver" in window) {
+    revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) reveal(entry.target);
+      });
+    }, { threshold: 0.06, rootMargin: "0px 0px -6% 0px" });
+  }
+
+  /* Nhảy thẳng xuống cuối trang có thể bỏ qua ngưỡng của observer khiến
+     khối phía trên không hiện; quét lại mỗi lần cuộn. */
+  function revealSweep() {
+    var pending = document.querySelectorAll(".rv:not(.in)");
+    for (var i = 0; i < pending.length; i++) {
+      if (pending[i].getBoundingClientRect().top < window.innerHeight) reveal(pending[i]);
+    }
+  }
+
+  function bindReveal(el, delay) {
+    if (!el || el.getAttribute("data-rv") === "1") return;
+    el.setAttribute("data-rv", "1");
+    if (delay) el.style.setProperty("--d", delay + "ms");
+    if (!revealIO) { el.classList.add("in"); return; }
+    el.classList.add("rv");
+    revealIO.observe(el);
+  }
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll(".cols > aside > .panel, .cols > div > .panel, .cols > div > .danger"),
+    function (el, i) { bindReveal(el, Math.min(i, 4) * 60); }
+  );
+
+  /* ---------- 3. Đếm số thống kê ---------- */
+  var statsHost = document.getElementById("stats");
+  var lastSig = "";
+
+  function statNodes() {
+    return statsHost ? statsHost.querySelectorAll(".stat .v") : [];
+  }
+
+  function statsSignature() {
+    var parts = [];
+    Array.prototype.forEach.call(statNodes(), function (el) {
+      parts.push(el.textContent.trim());
+    });
+    return parts.join("|");
+  }
+
+  /* "67%" -> giữ nguyên hậu tố; "1.234" -> đọc thành 1234 */
+  function parseStat(raw) {
+    var m = /^(\D*)(\d[\d.,]*)([\s\S]*)$/.exec(raw);
+    if (!m) return null;
+    var num = parseInt(m[2].replace(/[.,]/g, ""), 10);
+    if (isNaN(num)) return null;
+    return { prefix: m[1], target: num, suffix: m[3] };
+  }
+
+  function animateStats() {
+    if (!statsHost) return;
+    var targets = [];
+    Array.prototype.forEach.call(statNodes(), function (el) {
+      var parsed = parseStat(el.textContent.trim());
+      if (parsed) { parsed.el = el; targets.push(parsed); }
+    });
+    if (!targets.length) return;
+    if (reduceMotion || document.visibilityState === "hidden" || !window.requestAnimationFrame) return;
+
+    var start = null, duration = 850;
+    function step(now) {
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      targets.forEach(function (item) {
+        item.el.textContent = item.prefix + nf.format(Math.round(item.target * eased)) + item.suffix;
+      });
+      if (t < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+    window.setTimeout(settleStats, duration + 400);
+  }
+
+  function settleStats() {
+    Array.prototype.forEach.call(statNodes(), function (el) {
+      var parsed = parseStat(el.textContent.trim());
+      if (parsed) el.textContent = parsed.prefix + nf.format(parsed.target) + parsed.suffix;
+    });
+  }
+
+  lastSig = statsSignature();
+  animateStats();
+
+  if (statsHost && window.MutationObserver) {
+    new MutationObserver(function () {
+      var sig = statsSignature();
+      if (sig === lastSig) return;
+      lastSig = sig;
+      animateStats();
+    }).observe(statsHost, { childList: true });
+  }
+
+  /* ---------- 4. Đèn rọi theo con trỏ trên thẻ thống kê ---------- */
+  if (finePointer) {
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".stat") : null;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+    }, { passive: true });
+  }
+
+  /* ---------- 5. Nhấn khi hồ sơ / mục tiêu thay đổi ---------- */
+  function restartClass(el, cls, ms) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;          /* buộc trình duyệt tính lại để chạy lại animation */
+    el.classList.add(cls);
+    window.setTimeout(function () { el.classList.remove(cls); }, ms);
+  }
+
+  function bumpGoal() {
+    restartClass(document.querySelector(".goal-num"), "is-bump", 500);
+  }
+
+  document.addEventListener("ck:profile", function () {
+    restartClass(document.getElementById("pvCard"), "is-saved", 1200);
+    bumpGoal();
+  });
+
+  /* Chữ cái đầu đổi (lưu hồ sơ) -> avatar nảy nhẹ */
+  var av = document.getElementById("av");
+  if (av && window.MutationObserver) {
+    new MutationObserver(function () {
+      restartClass(av, "is-pop", 520);
+    }).observe(av, { childList: true, characterData: true, subtree: true });
+  }
+
+  var range = document.getElementById("goalRange");
+  if (range) range.addEventListener("input", bumpGoal);
 })();
 </script>
 </body>

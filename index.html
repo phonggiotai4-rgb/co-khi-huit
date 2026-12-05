@@ -262,21 +262,313 @@
 }
 .vck-play svg { width: 12px; height: 12px; }
 .vck-item:hover .vck-play { background: var(--grad-brand); color: var(--text-invert); }
-.vck-full {
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  margin-top: 14px; padding: 10px 14px; border-radius: var(--r-full);
-  border: 1px dashed var(--brand-25); color: var(--text);
-  font: 600 12px/1.3 var(--font-display); text-decoration: none;
+.vck-empty {
+  margin-top: 18px; padding: 26px 20px; text-align: center;
+  border: 1px dashed var(--brand-25); border-radius: var(--r-lg);
+  background: var(--glass-1-bg);
 }
-.vck-full:hover { background: var(--glass-3-bg); color: var(--text-strong); }
-.vck-full svg { width: 15px; height: 15px; }
+.vck-empty b { display: block; font: 700 14px/1.4 var(--font-display); color: var(--text-strong); }
+.vck-empty span { display: block; margin-top: 5px; font: 400 12px/1.5 var(--font-display); color: var(--text-muted); }
 @media (max-width: 560px) {
   .vck-now { flex-direction: column; gap: 6px; }
   .vck-now a { align-self: flex-start; }
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   HIỆU ỨNG TRANG CHỦ
+   ------------------------------------------------------------------
+   Tất cả đều bám token sẵn có: 1 màu nhấn #034EA2, kính trắng, bóng
+   pha brand. Không thêm hue mới, không animate backdrop-filter.
+   Mọi chuyển động tự tắt khi người dùng chọn giảm chuyển động.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* --- Thanh tiến trình đọc trang ---------------------------------- */
+.scroll-progress{
+  position:fixed;inset:0 0 auto;height:3px;z-index:80;pointer-events:none;
+}
+.scroll-progress i{
+  display:block;height:100%;width:0;border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,var(--brand-deep),var(--brand) 55%,#6FA8E8);
+  box-shadow:0 0 12px rgba(3,78,162,.55);
+  transition:width 80ms linear;
+}
+
+/* --- Các lớp trang trí của hero ---------------------------------- */
+.hero{isolation:isolate}
+.hero-bg{z-index:0}
+.hero-fx{
+  position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+  transform:translate3d(calc(var(--px,0) * 1px),calc(var(--py,0) * 1px),0);
+  transition:transform .6s var(--ease-out);
+}
+.hero-fx .blob{
+  position:absolute;border-radius:50%;will-change:transform;
+  animation:heroBlob 18s ease-in-out infinite alternate;
+}
+.hero-fx .b1{
+  width:46%;aspect-ratio:1;right:-8%;top:-30%;
+  background:radial-gradient(circle,rgba(121,180,255,.50),rgba(121,180,255,0) 68%);
+  animation-duration:21s;
+}
+.hero-fx .b2{
+  width:38%;aspect-ratio:1;right:16%;bottom:-36%;
+  background:radial-gradient(circle,rgba(255,255,255,.26),rgba(255,255,255,0) 70%);
+  animation-duration:25s;animation-delay:-7s;
+}
+.hero-fx .b3{
+  width:26%;aspect-ratio:1;left:36%;top:-20%;
+  background:radial-gradient(circle,rgba(88,150,235,.55),rgba(88,150,235,0) 70%);
+  animation-duration:16s;animation-delay:-3s;
+}
+@keyframes heroBlob{
+  0%  {transform:translate3d(0,0,0) scale(1)}
+  50% {transform:translate3d(-4%,3%,0) scale(1.09)}
+  100%{transform:translate3d(3%,-2%,0) scale(1.02)}
+}
+
+.hero-scrim{z-index:2}
+
+/* Lưới kỹ thuật + bánh răng mờ, gợi chất cơ khí */
+.hero-art{
+  position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;
+  transform:translate3d(calc(var(--px,0) * -.55px),calc(var(--py,0) * -.45px),0);
+  transition:transform .7s var(--ease-out);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(120% 105% at 84% 18%,#000 0%,transparent 64%);
+  mask-image:radial-gradient(120% 105% at 84% 18%,#000 0%,transparent 64%);
+}
+.hero-gear{
+  position:absolute;right:-56px;top:-74px;width:min(360px,36vw);height:auto;
+  color:#fff;opacity:.11;animation:heroSpin 70s linear infinite;
+}
+.hero-gear-2{
+  right:auto;left:44%;top:auto;bottom:-128px;width:min(220px,23vw);
+  opacity:.07;animation-direction:reverse;animation-duration:52s;
+}
+@keyframes heroSpin{to{transform:rotate(360deg)}}
+
+/* Vệt sáng quét chéo, chạy chậm và có khoảng nghỉ */
+.hero-sheen{
+  position:absolute;inset:-25%;z-index:3;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.15) 50%,transparent 60%);
+  transform:translateX(-120%);
+  animation:heroSheen 11s var(--ease-out) 1.4s infinite;
+}
+@keyframes heroSheen{
+  0%,55%  {transform:translateX(-120%)}
+  85%,100%{transform:translateX(120%)}
+}
+
+.hero-inner{z-index:4}
+
+/* Logo: vòng sáng quay + quỹ đạo đứt nét */
+.hero-logo-wrap{
+  position:relative;flex:none;display:grid;place-items:center;
+  width:104px;height:104px;
+}
+.hero-logo-wrap::before{
+  content:"";position:absolute;inset:-9px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 60%,rgba(255,255,255,.92) 71%,transparent 82%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 0);
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 0);
+  animation:heroSpin 5.5s linear infinite;
+}
+.hero-logo-wrap::after{
+  content:"";position:absolute;inset:-18px;border-radius:50%;
+  border:1px dashed rgba(255,255,255,.24);
+  animation:heroSpin 28s linear infinite reverse;
+}
+.hero-logo{position:relative;z-index:1}
+
+/* Nhãn nhỏ phía trên tiêu đề */
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  margin:0 0 10px;padding:6px 12px;border-radius:var(--r-full);
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  font:600 10.5px/1 var(--font-display);letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.hero-eyebrow .dot{
+  width:6px;height:6px;border-radius:50%;background:#fff;flex:none;
+  animation:heroDot 2.4s infinite;
+}
+@keyframes heroDot{
+  70%{box-shadow:0 0 0 7px transparent}
+  100%{box-shadow:0 0 0 0 transparent}
+}
+
+.hero h2{text-shadow:0 2px 22px rgba(1,24,54,.22)}
+
+/* Dải số liệu hero */
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hstat{
+  display:flex;flex-direction:column;gap:4px;min-width:108px;
+  padding:10px 15px;border-radius:var(--r-md);
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:background var(--dur-fast) var(--ease-out),
+             transform var(--dur-fast) var(--ease-out);
+}
+.hstat:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.hstat b{
+  font:800 20px/1 var(--font-mono);letter-spacing:-.03em;
+  color:#fff;font-variant-numeric:tabular-nums;
+}
+.hstat span{
+  font:600 9.5px/1.2 var(--font-display);letter-spacing:.09em;
+  text-transform:uppercase;color:rgba(255,255,255,.86);
+}
+
+/* Ánh sáng lướt qua nút CTA khi hover */
+.hero-cta .ck-btn{position:relative;overflow:hidden;isolation:isolate}
+.hero-cta .ck-btn::after{
+  content:"";position:absolute;top:-45%;bottom:-45%;left:-70%;width:42%;
+  background:linear-gradient(90deg,transparent,rgba(3,78,162,.18),transparent);
+  transform:skewX(-18deg);transition:left .6s var(--ease-out);pointer-events:none;
+}
+.hero-cta .ck-btn:hover::after{left:135%}
+.hero-cta .ck-btn.ghost::after{
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
+}
+.hero-cta .ck-btn svg{transition:transform var(--dur-base) var(--ease-out)}
+.hero-cta .ck-btn:hover svg{transform:translateX(2px)}
+
+/* --- Hiệu ứng xuất hiện khi cuộn (do JS thêm .rv) ----------------- */
+.rv{
+  opacity:0;transform:translateY(18px);
+  transition:opacity .55s var(--ease-out),transform .7s var(--ease-out);
+  transition-delay:var(--d,0ms);
+}
+.rv.in{opacity:1;transform:none}
+
+/* --- Thẻ môn học: đèn rọi theo con trỏ --------------------------- */
+.subj{isolation:isolate;overflow:hidden}
+.subj::before{
+  content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),
+             var(--brand-20),transparent 65%);
+  opacity:0;transition:opacity .28s var(--ease-out);pointer-events:none;
+}
+.subj::after{
+  content:"";position:absolute;top:0;left:16px;right:16px;height:1px;z-index:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);
+  opacity:0;transition:opacity .28s var(--ease-out);pointer-events:none;
+}
+.subj:hover::before,.subj:hover::after{opacity:1}
+.subj > *{position:relative;z-index:1}
+.subj:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--sh-md),0 0 0 1px var(--brand-20),inset 0 1px 0 var(--hi);
+}
+.subj .nm{transition:color var(--dur-fast) var(--ease-out)}
+.subj:hover .nm{color:var(--brand)}
+
+/* --- Tiêu đề mục & đường kẻ nhóm môn ----------------------------- */
+#lb .ck-section-title{position:relative;padding-bottom:10px}
+#lb .ck-section-title::after{
+  content:"";position:absolute;left:0;bottom:0;width:56px;height:3px;
+  border-radius:var(--r-full);background:var(--grad-brand);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .8s var(--ease-out) .12s;
+}
+#lb .ck-section-title.in::after{transform:scaleX(1)}
+
+.cat-head::after{
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .9s var(--ease-out) .1s;
+}
+.cat.in .cat-head::after{transform:scaleX(1)}
+
+/* --- Chip lọc: nhấn rõ hơn --------------------------------------- */
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{box-shadow:0 6px 16px rgba(3,78,162,.28)}
+.chip svg{transition:transform var(--dur-fast) var(--ease-out)}
+
+/* --- Khối thời gian biểu ----------------------------------------- */
+#tgb .progress i{position:relative;overflow:hidden}
+#tgb .progress i::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);
+  transform:translateX(-100%);animation:tgbShine 2.8s var(--ease-out) infinite;
+}
+@keyframes tgbShine{55%,100%{transform:translateX(100%)}}
+#tgb .needle::after{
+  content:"";position:absolute;top:7px;bottom:0;left:50%;width:14px;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at top,rgba(3,78,162,.35),transparent 72%);
+  opacity:.9;pointer-events:none;
+}
+#tgb .row.cur::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 3px rgba(3,78,162,.12),0 7px 24px rgba(3,78,162,.30);
+  opacity:0;animation:tgbGlow 3.2s ease-in-out infinite;
+}
+@keyframes tgbGlow{
+  0%,100%{opacity:.25}
+  50%    {opacity:1}
+}
+
+/* --- Vào trang: hero hiện lần lượt ------------------------------- */
+@media (prefers-reduced-motion:no-preference){
+  .hero-eyebrow,.hero-logo-wrap,.hero h2,.hero p,.hero-cta,.hero-stats{
+    animation:heroIn .85s var(--ease-out) both;
+  }
+  .hero-eyebrow{animation-delay:.05s}
+  .hero-logo-wrap{animation-delay:.10s}
+  .hero h2{animation-delay:.16s}
+  .hero p{animation-delay:.24s}
+  .hero-cta{animation-delay:.32s}
+  .hero-stats{animation-delay:.40s}
+  .chips .chip{animation:chipIn .5s var(--ease-out) both}
+  .chips .chip:nth-child(1){animation-delay:.04s}
+  .chips .chip:nth-child(2){animation-delay:.08s}
+  .chips .chip:nth-child(3){animation-delay:.12s}
+  .chips .chip:nth-child(4){animation-delay:.16s}
+  .chips .chip:nth-child(5){animation-delay:.20s}
+  .chips .chip:nth-child(6){animation-delay:.24s}
+  .chips .chip:nth-child(7){animation-delay:.28s}
+  .chips .chip:nth-child(n+8){animation-delay:.32s}
+}
+@keyframes heroIn{
+  from{opacity:0;transform:translateY(16px)}
+  to  {opacity:1;transform:none}
+}
+@keyframes chipIn{
+  from{opacity:0;transform:translateY(8px) scale(.97)}
+  to  {opacity:1;transform:none}
+}
+
+/* --- Màn hình nhỏ ------------------------------------------------ */
+@media (max-width:720px){
+  .hero-logo-wrap{width:84px;height:84px;margin:0 auto}
+  .hero-stats{justify-content:center;gap:8px}
+  .hstat{min-width:96px;padding:9px 13px}
+  .hstat b{font-size:17px}
+  .hero-gear{right:-90px;top:-40px}
+  .hero-gear-2{left:auto;right:-70px;bottom:-90px;top:auto}
+  .hero-eyebrow{letter-spacing:.1em;font-size:9.5px}
+  .hero-eyebrow,.hstat{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (hover:none){
+  .subj::before,.subj::after{display:none}
+  .hero-cta .ck-btn::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none}
+  .hero-fx,.hero-art{transform:none}
+}
 </style>
 </head>
 <body data-depth="0">
+
+<div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
 
 <div data-ck-nav="home"></div>
 
@@ -285,10 +577,36 @@
   <section class="hero glass g2">
     <img class="hero-bg" src="assets/hero-campus.webp" alt="" aria-hidden="true"
          onerror="this.style.display='none'">
+
+    <span class="hero-fx" aria-hidden="true">
+      <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+    </span>
     <span class="hero-scrim" aria-hidden="true"></span>
+
+    <span class="hero-art" aria-hidden="true">
+      <span class="hero-grid"></span>
+      <svg class="hero-gear" viewBox="0 0 200 200" fill="none" stroke="currentColor"
+           stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="100" cy="100" r="70" stroke-width="12" stroke-dasharray="15 11"/>
+        <circle cx="100" cy="100" r="46" stroke-width="3"/>
+        <circle cx="100" cy="100" r="14" stroke-width="12"/>
+        <path d="M100 30v14M100 156v14M30 100h14M156 100h14M50 50l10 10M140 140l10 10M150 50l-10 10M60 140l-10 10" stroke-width="7"/>
+      </svg>
+      <svg class="hero-gear hero-gear-2" viewBox="0 0 200 200" fill="none" stroke="currentColor"
+           stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="100" cy="100" r="66" stroke-width="14" stroke-dasharray="13 12"/>
+        <circle cx="100" cy="100" r="38" stroke-width="3"/>
+        <circle cx="100" cy="100" r="12" stroke-width="14"/>
+      </svg>
+    </span>
+    <span class="hero-sheen" aria-hidden="true"></span>
+
     <div class="hero-inner">
-      <img class="hero-logo" src="assets/logo.png" alt="Logo Trường Đại học Công Thương TP. Hồ Chí Minh">
+      <div class="hero-logo-wrap">
+        <img class="hero-logo" src="assets/logo.png" alt="Logo Trường Đại học Công Thương TP. Hồ Chí Minh">
+      </div>
       <div>
+        <p class="hero-eyebrow"><i class="dot" aria-hidden="true"></i>Cổng học tập · Khoa Công nghệ Cơ khí</p>
         <h2>CƠ KHÍ <span>HUIT</span></h2>
         <p>Kết Nối Tri Thức – Chia Sẻ Tài Liệu – Đồng Hành Cùng Sinh Viên Kỹ Thuật.
            Một Nơi Để Học Tập, Ôn Luyện Và Khám Phá Kiến Thức Từ Đại Cương Đến Chuyên Ngành.</p>
@@ -301,6 +619,11 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3.2 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
             Lịch sử làm bài
           </a>
+        </div>
+        <div class="hero-stats" aria-label="Quy mô học liệu">
+          <div class="hstat"><b data-stat="subjects">90</b><span>môn học</span></div>
+          <div class="hstat"><b data-stat="questions">6.928</b><span>câu hỏi</span></div>
+          <div class="hstat"><b data-stat="parts">129</b><span>chương &amp; đề</span></div>
         </div>
       </div>
     </div>
@@ -1216,79 +1539,77 @@ $("copyBtn").addEventListener("click", async () => {
   function showCustomVeCoKhi(s) {
     var closeSvg = CK.svg("M6 6l12 12M18 6 6 18");
     var playSvg = CK.svg("M8 5.5v13l10-6.5z");
+    /* Thêm link video YouTube của bạn vào đây.
+       Mỗi video: { u: "link YouTube đầy đủ", t: "Tên video", ch: "Tên kênh" }
+       Muốn chia nhóm thì thêm object { title, items: [...] } vào mảng groups. */
     var groups = [
-      { title: "Nền tảng & tiêu chuẩn bản vẽ", items: [
-        { id: "robhDkIz1wA", t: "Chương 1: Tiêu chuẩn trình bày bản vẽ – khái niệm môn học", ch: "GIANG NGUYEN" },
-        { id: "qU6tZCBJV-s", t: "Bài 1: Một số tiêu chuẩn trình bày bản vẽ kỹ thuật", ch: "Thầy giáo Nắng" },
-        { id: "9Q3dKW2qiHA", t: "Chương 2: Vẽ hình học – dựng đa giác", ch: "GIANG NGUYEN" },
-        { id: "esO72ln0Wtk", t: "Chương 2: Vẽ nối tiếp – cung tròn nối tiếp cung tròn", ch: "GIANG NGUYEN" },
-        { id: "DCemrN_gfso", t: "Chương 4: Giao tuyến (phần 1)", ch: "GIANG NGUYEN" }
-      ]},
-      { title: "Hình chiếu vuông góc", items: [
-        { id: "s-8FFoEaNw8", t: "Bài 4: Hình chiếu của vật thể – cách vẽ các hình chiếu", ch: "Góc học tập UTC" },
-        { id: "ztUM16Vna-I", t: "Chương 3: Hình chiếu vuông góc – định nghĩa", ch: "GIANG NGUYEN" },
-        { id: "UNEglGEmik0", t: "Vẽ ba hình chiếu – bản đầy đủ chi tiết", ch: "Thương Nguyễn Văn" },
-        { id: "yWua4S3Zsoc", t: "Bài tập 2: Dựng hình chiếu cạnh", ch: "Trung Tiên Sinh" }
-      ]},
-      { title: "Hình cắt – mặt cắt", items: [
-        { id: "jfCZfhrVphs", t: "Cách vẽ hình cắt, mặt cắt – sửa bài tập 8", ch: "Nguyễn Thiện Tài" },
-        { id: "THjzPwfbIh0", t: "Bản vẽ lỗ tròn và mặt cắt", ch: "Hải Cơ Khí" }
-      ]},
-      { title: "Hình chiếu trục đo", items: [
-        { id: "PSnHDZe97pI", t: "Bài 5: Hình chiếu trục đo", ch: "Góc học tập UTC" },
-        { id: "MB-q_nM7MxY", t: "AutoCAD – vẽ hình chiếu trục đo", ch: "Nguyễn Thiện Tài" }
-      ]},
-      { title: "Kích thước & dung sai", items: [
-        { id: "Sga35c9JHus", t: "Cách ghi kích thước và chữ trong AutoCAD", ch: "Anh Mê CAD" },
-        { id: "gPy-WDGutD4", t: "Giải bài tập dung sai lắp ghép – kích thước, sai lệch giới hạn", ch: "Nguyễn Thành Thu" },
-        { id: "MLFUWCU8Urw", t: "Tổng hợp kiến thức dung sai lắp ghép", ch: "VaquHu" }
-      ]},
-      { title: "Bản vẽ chi tiết – bản vẽ lắp", items: [
-        { id: "y1bnx9sr92U", t: "Các mối ghép: bulông, đai ốc, vít cấy, vít", ch: "Ngô Đức Chinh" },
-        { id: "M8fAF0xMxBs", t: "The Basics of Reading Engineering Drawings (tiếng Anh)", ch: "Infinity MFG" }
+      { title: "Video hướng dẫn vẽ", items: [
+        { u: "https://youtu.be/_mIeFpNjAXI", t: "VẼ ĐẦU BU LÔNG - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/klID14FhI3s", t: "VẼ MỐI GHÉP BU LÔNG - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/wx4dxbM7O94", t: "VẼ MỐI GHÉP THEN BẰNG - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/b8MgLw4xEBk", t: "VẼ MỐI GHÉP THEN BÁN NGUYỆT - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/mH2i__3BevA", t: "VẼ MỐI GHÉP THEN VÁT - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/z5YYlfQjqgI", t: "VẼ MỐI GHÉP THEN HOA - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/hrqA6AIRW5Y", t: "BÀI TẬP VẼ GHÉP NỐI CÁC CHI TIẾT VỚI NHAU BẰNG BU LÔNG - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" }
       ]}
     ];
+    function videoId(v) {
+      if (v.id) return v.id;
+      var m = String(v.u || v.link || "").match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
     var videos = [];
-    groups.forEach(function (g) { g.items.forEach(function (v) { videos.push(v); }); });
+    groups.forEach(function (g) {
+      g.items.forEach(function (v) {
+        v.id = videoId(v);
+        if (v.id) videos.push(v);
+      });
+    });
+
+    var groupsHtml = groups.map(function (g) {
+      return '<div class="vck-group">' +
+        '<h4>' + g.title + '</h4>' +
+        '<div class="vck-list">' +
+          g.items.map(function (v) {
+            var idx = videos.indexOf(v);
+            return '<button class="vck-item" type="button" data-vck-i="' + idx + '">' +
+              '<span class="vck-num">' + (idx + 1) + '</span>' +
+              '<span class="vck-tx"><b>' + v.t + '</b><span>' + v.ch + '</span></span>' +
+              '<span class="vck-play">' + playSvg + '</span>' +
+            '</button>';
+          }).join("") +
+        '</div>' +
+      '</div>';
+    }).join("");
 
     mbody.innerHTML =
       '<section class="exam glass g2 vck-wrap" data-exam-custom data-slug="' + s.slug + '">' +
         '<button class="exam-close ck-icon-btn" type="button" data-exam-close aria-label="Đóng">' + closeSvg + '</button>' +
         '<h3 class="exam-title" id="examTitle">' + s.name + '</h3>' +
-        '<p class="exam-lead">' + videos.length + ' video hướng dẫn vẽ, chia theo nhóm kiến thức. Bấm một bài để xem video.</p>' +
-        '<div class="vck-player">' +
-          '<div class="vck-frame">' +
-            '<iframe data-vck-frame title="Video hướng dẫn vẽ cơ khí" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
-            '<a class="vck-fallback" data-vck-fallback href="#" target="_blank" rel="noopener">' +
-              '<img data-vck-thumb alt="">' +
-              '<span class="vck-bigplay">' + playSvg + '</span>' +
-              '<span class="vck-fb-tx">Mở video trên YouTube</span>' +
-            '</a>' +
-          '</div>' +
-          '<div class="vck-now">' +
-            '<b data-vck-now></b>' +
-            '<a data-vck-yt href="#" target="_blank" rel="noopener">Mở trên YouTube ↗</a>' +
-          '</div>' +
-        '</div>' +
-        '<p class="vck-note" data-vck-note></p>' +
-        groups.map(function (g) {
-          return '<div class="vck-group">' +
-            '<h4>' + g.title + '</h4>' +
-            '<div class="vck-list">' +
-              g.items.map(function (v) {
-                var idx = videos.indexOf(v);
-                return '<button class="vck-item" type="button" data-vck-i="' + idx + '">' +
-                  '<span class="vck-num">' + (idx + 1) + '</span>' +
-                  '<span class="vck-tx"><b>' + v.t + '</b><span>' + v.ch + '</span></span>' +
-                  '<span class="vck-play">' + playSvg + '</span>' +
-                '</button>';
-              }).join("") +
+        (videos.length
+          ? '<p class="exam-lead">' + videos.length + ' video hướng dẫn vẽ' +
+            (groups.length > 1 ? ', chia theo nhóm kiến thức' : '') +
+            '. Bấm để xem video.</p>' +
+            '<div class="vck-player">' +
+              '<div class="vck-frame">' +
+                '<iframe data-vck-frame title="Video hướng dẫn vẽ cơ khí" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
+                '<a class="vck-fallback" data-vck-fallback href="#" target="_blank" rel="noopener">' +
+                  '<img data-vck-thumb alt="">' +
+                  '<span class="vck-bigplay">' + playSvg + '</span>' +
+                  '<span class="vck-fb-tx">Mở video trên YouTube</span>' +
+                '</a>' +
+              '</div>' +
+              '<div class="vck-now">' +
+                '<b data-vck-now></b>' +
+                '<a data-vck-yt href="#" target="_blank" rel="noopener">Mở trên YouTube ↗</a>' +
+              '</div>' +
             '</div>' +
-          '</div>';
-        }).join("") +
-        '<a class="vck-full" href="https://www.youtube.com/playlist?list=PL256z5LbVRuDDbpd2i9KL3KldWXgBapqD" target="_blank" rel="noopener">' +
-          playSvg + ' Playlist Vẽ kỹ thuật cơ khí trên YouTube' +
-        '</a>' +
+            '<p class="vck-note" data-vck-note></p>' +
+            groupsHtml
+          : '<div class="vck-empty">' +
+              '<b>Đang cập nhật video hướng dẫn</b>' +
+              '<span>Danh sách video sẽ được cập nhật sớm. Quay lại sau nhé.</span>' +
+            '</div>') +
       '</section>' +
       '<div class="exam-below"><a class="ck-btn ghost" href="' + CK.url("lich-su-lam-bai.html") + '">Xem lịch sử làm bài</a></div>';
 
@@ -1303,25 +1624,27 @@ $("copyBtn").addEventListener("click", async () => {
     /* file:// không gửi được HTTP referrer nên YouTube trả lỗi 153 khi nhúng. */
     var canEmbed = /^https?:$/.test(location.protocol);
 
-    if (!canEmbed) frameBox.classList.add("no-embed");
-    note.textContent = canEmbed
-      ? "Nếu video không phát được trong popup (chủ video chặn nhúng), bấm “Mở trên YouTube”."
-      : "Trang đang mở trực tiếp từ file nên video sẽ mở trên YouTube. Khi chạy trên web, video phát ngay trong popup.";
+    if (!canEmbed && frameBox) frameBox.classList.add("no-embed");
+    if (note) {
+      note.textContent = canEmbed
+        ? "Nếu video không phát được trong popup (chủ video chặn nhúng), bấm “Mở trên YouTube”."
+        : "Trang đang mở trực tiếp từ file nên video sẽ mở trên YouTube. Khi chạy trên web, video phát ngay trong popup.";
+    }
 
     function play(i, autoplay) {
       var v = videos[i];
       if (!v) return;
       var watch = "https://www.youtube.com/watch?v=" + v.id;
-      if (canEmbed) {
+      if (canEmbed && frame) {
         frame.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0" + (autoplay ? "&autoplay=1" : "");
         frame.title = v.t;
-      } else {
+      } else if (fallback && thumb) {
         fallback.href = watch;
         thumb.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg";
         thumb.alt = "Ảnh bìa: " + v.t;
       }
-      now.textContent = v.t;
-      yt.href = watch;
+      if (now) now.textContent = v.t;
+      if (yt) yt.href = watch;
       items.forEach(function (b) {
         b.setAttribute("aria-current", +b.dataset.vckI === i ? "true" : "false");
       });
@@ -1334,7 +1657,7 @@ $("copyBtn").addEventListener("click", async () => {
       b.addEventListener("click", function () { play(+b.dataset.vckI, true); });
     });
 
-    play(0, false);
+    if (videos.length) play(0, false);
     showModal();
     focusFirst("[data-exam-close]");
   }
@@ -1517,6 +1840,206 @@ $("copyBtn").addEventListener("click", async () => {
     hist = CK.history.all();
     renderCats();
   });
+})();
+</script>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   HIỆU ỨNG TRANG CHỦ — số liệu hero, tiến trình đọc, reveal, spotlight
+   Tách riêng khỏi khối logic ở trên để không ảnh hưởng luồng ôn tập.
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia &&
+    window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  /* ---------- 1. Thanh tiến trình đọc trang ---------- */
+  var progress = document.getElementById("scrollProgress");
+  var progressTick = false;
+  function paintProgress() {
+    progressTick = false;
+    if (!progress) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    progress.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + "%";
+  }
+  function onScrollProgress() {
+    if (progressTick) return;
+    progressTick = true;
+    window.requestAnimationFrame(paintProgress);
+    /* rAF có thể bị hoãn ở tab nền; hẹn giờ để cờ không bị kẹt và thanh vẫn cập nhật */
+    window.setTimeout(function () { if (progressTick) paintProgress(); }, 160);
+  }
+  window.addEventListener("scroll", onScrollProgress, { passive: true });
+  window.addEventListener("resize", onScrollProgress);
+  paintProgress();
+
+  /* ---------- 2. Số liệu thật ở hero ---------- */
+  var nf = new Intl.NumberFormat("vi-VN");
+  function statTargets() {
+    var subjects = 0, questions = 0, parts = 0;
+    if (!window.CK) return { subjects: 0, questions: 0, parts: 0 };
+
+    subjects = (CK.SUBJECTS && CK.SUBJECTS.length) || 0;
+
+    if (CK.PART_COUNTS) {
+      Object.keys(CK.PART_COUNTS).forEach(function (slug) {
+        var group = CK.PART_COUNTS[slug] || {};
+        var keys = Object.keys(group);
+        parts += keys.length;
+        keys.forEach(function (k) { questions += Number(group[k]) || 0; });
+      });
+    }
+    if (CK.QUIZ_COUNTS) {
+      var quizKeys = Object.keys(CK.QUIZ_COUNTS);
+      parts += quizKeys.length;
+      quizKeys.forEach(function (k) { questions += Number(CK.QUIZ_COUNTS[k]) || 0; });
+    }
+    return { subjects: subjects, questions: questions, parts: parts };
+  }
+
+  function countTo(el, target, duration) {
+    if (!el) return;
+    /* Tab ẩn thì rAF bị tạm dừng — ghi thẳng số cuối để không hiện "0". */
+    if (reduceMotion || document.visibilityState === "hidden" || !window.requestAnimationFrame) {
+      el.textContent = nf.format(target);
+      return;
+    }
+    var start = null;
+    function step(now) {
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = nf.format(Math.round(target * eased));
+      if (t < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+    /* Chốt số cuối phòng khi rAF bị trình duyệt tạm dừng giữa chừng. */
+    window.setTimeout(function () { el.textContent = nf.format(target); }, duration + 400);
+  }
+
+  function paintStats() {
+    var targets = statTargets();
+    var nodes = document.querySelectorAll("[data-stat]");
+    if (!nodes.length) return;
+    Array.prototype.forEach.call(nodes, function (el) {
+      var key = el.getAttribute("data-stat");
+      countTo(el, targets[key] || 0, key === "questions" ? 1500 : 1100);
+    });
+  }
+
+  var statsBox = document.querySelector(".hero-stats");
+  if (statsBox && "IntersectionObserver" in window) {
+    var statsIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        statsIO.disconnect();
+        window.setTimeout(paintStats, 260);
+      });
+    }, { threshold: 0.4 });
+    statsIO.observe(statsBox);
+  } else {
+    paintStats();
+  }
+
+  /* ---------- 3. Reveal khi cuộn ---------- */
+  var revealIO = null;
+  if ("IntersectionObserver" in window) {
+    revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add("in");
+        revealIO.unobserve(el);
+        /* Gỡ .rv sau khi chạy xong để transition hover của thẻ trở lại bình thường. */
+        window.setTimeout(function () { el.classList.remove("rv"); }, 1250);
+      });
+    }, { threshold: 0.06, rootMargin: "0px 0px -6% 0px" });
+  }
+
+  function bindReveal(el, delay) {
+    if (!el || el.getAttribute("data-rv") === "1") return;
+    el.setAttribute("data-rv", "1");
+    if (delay) el.style.setProperty("--d", delay + "ms");
+    if (!revealIO) { el.classList.add("in"); return; }
+    el.classList.add("rv");
+    revealIO.observe(el);
+  }
+
+  function bindCats() {
+    Array.prototype.forEach.call(document.querySelectorAll(".cat"), function (cat) {
+      bindReveal(cat);
+      Array.prototype.forEach.call(cat.querySelectorAll(".subj"), function (card, i) {
+        bindReveal(card, Math.min(i, 8) * 45);
+      });
+    });
+  }
+
+  [
+    ".tt .live-card",
+    ".tt .tabs-wrap",
+    ".tt .grid",
+    "#lb .ck-section-title",
+    "#lb .ck-page-sub",
+    "#lb .filter"
+  ].forEach(function (sel) { bindReveal(document.querySelector(sel)); });
+
+  bindCats();
+
+  var catsHost = document.getElementById("cats");
+  if (catsHost && "MutationObserver" in window) {
+    var mo = new MutationObserver(function (records) {
+      /* Bỏ theo dõi các thẻ vừa bị xoá để bộ lọc không tích rác theo thời gian. */
+      if (revealIO) {
+        records.forEach(function (rec) {
+          Array.prototype.forEach.call(rec.removedNodes, function (node) {
+            if (!node || node.nodeType !== 1) return;
+            if (node.matches(".cat,.subj")) revealIO.unobserve(node);
+            Array.prototype.forEach.call(node.querySelectorAll(".cat,.subj"), function (el) {
+              revealIO.unobserve(el);
+            });
+          });
+        });
+      }
+      bindCats();
+    });
+    mo.observe(catsHost, { childList: true });
+  }
+
+  /* ---------- 4. Đèn rọi theo con trỏ trên thẻ môn ---------- */
+  if (finePointer) {
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".subj") : null;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+    }, { passive: true });
+  }
+
+  /* ---------- 5. Parallax nhẹ cho lớp trang trí hero ---------- */
+  var hero = document.querySelector(".hero");
+  if (hero && finePointer && !reduceMotion) {
+    var raf = 0, px = 0, py = 0;
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      px = ((e.clientX - r.left) / r.width - 0.5) * 18;
+      py = ((e.clientY - r.top) / r.height - 0.5) * 14;
+      if (raf) return;
+      raf = window.requestAnimationFrame(function () {
+        raf = 0;
+        hero.style.setProperty("--px", px.toFixed(2));
+        hero.style.setProperty("--py", py.toFixed(2));
+      });
+    }, { passive: true });
+    hero.addEventListener("pointerleave", function () {
+      hero.style.setProperty("--px", "0");
+      hero.style.setProperty("--py", "0");
+    });
+  }
 })();
 </script>
 </body>

@@ -21,8 +21,8 @@
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
 
-.cols{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
-@media (max-width:1000px){.cols{grid-template-columns:1fr}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+@media (max-width:1279px){.cols{grid-template-columns:minmax(0,1fr)}}
 
 .panel{padding:22px 24px;border-radius:var(--r-xl);box-shadow:var(--sh-sm),inset 0 1px 0 var(--hi)}
 .panel h2{margin:0 0 4px;font:700 18px/1.3 var(--font-display);color:var(--text-strong);letter-spacing:-.01em}
@@ -54,19 +54,19 @@
   font:600 13px/1 var(--font-display);padding:8px;border-radius:var(--r-sm);
 }
 .link-del:hover{background: linear-gradient(135deg, var(--brand-10), var(--brand-06))}
-.tbl-wrap{overflow-x:auto;border-radius:var(--r-lg);border:1px solid var(--brand-06)}
+.tbl-wrap{overflow-x:auto;overflow-y:hidden;contain:paint;border-radius:var(--r-lg);border:1px solid var(--brand-06)}
 
 /* biểu đồ cột 7 ngày */
-.chart{display:flex;align-items:stretch;gap:10px;height:150px;padding:6px 0 0}
+.chart{display:flex;align-items:stretch;gap:10px;height:clamp(150px,17vw,190px);padding:6px 0 0}
 .chart .col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
 /* vùng cột co giãn: trần cột = 100% vùng này, không bao giờ đẩy nhãn ra ngoài */
 .chart .bar-wrap{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center}
-.chart .bar{width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+.chart .bar{width:100%;max-width:44px;border-radius:8px 8px 4px 4px;background: linear-gradient(135deg, var(--brand), var(--brand-deep));
   min-height:4px;box-shadow:0 2px 8px rgba(3,78,162,.22);position:relative;
   transform-origin:bottom center;
   animation:ckBarGrow .6s var(--ease-out) both;
   animation-delay:calc(var(--i,0) * 70ms)}
-.chart .bar.empty{background:var(--gray-300);box-shadow:none}
+.chart .bar.is-empty{background:var(--gray-300);box-shadow:none}
 @keyframes ckBarGrow{from{transform:scaleY(0);opacity:.35}to{transform:scaleY(1);opacity:1}}
 .chart .v{font:600 11px/1 var(--font-mono);color:var(--text-muted);
   animation:ckFadeUp .4s var(--ease-out) both;animation-delay:calc(var(--i,0)*70ms + .35s)}
@@ -106,20 +106,289 @@
 .btn-danger:hover{background: linear-gradient(135deg, var(--brand-10), var(--brand-06))}
 .btn-danger svg{width:16px;height:16px}
 .btn-danger:disabled{opacity:.45;cursor:not-allowed}
+
+/* ══════════════════════════════════════════════════════════════════
+   HIỆU ỨNG TRANG LỊCH SỬ LÀM BÀI
+   ------------------------------------------------------------------
+   Giữ đúng hệ thống: 1 màu nhấn #034EA2, kính trắng, bóng pha brand.
+   Chuyển động tự tắt theo prefers-reduced-motion.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* --- Thanh tiến trình đọc trang ---------------------------------- */
+.scroll-progress{
+  position:fixed;inset:0 0 auto;height:3px;z-index:80;pointer-events:none;
+}
+.scroll-progress i{
+  display:block;height:100%;width:0;border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,var(--brand-deep),var(--brand) 55%,#6FA8E8);
+  box-shadow:0 0 12px rgba(3,78,162,.55);
+  transition:width 80ms linear;
+}
+
+/* --- Đầu trang --------------------------------------------------- */
+.fx-head{position:relative;isolation:isolate}
+.fx-head::before{
+  content:"";position:absolute;left:-34px;top:-46px;width:380px;height:230px;
+  background:radial-gradient(ellipse at 24% 34%,rgba(3,78,162,.14),transparent 68%);
+  filter:blur(24px);pointer-events:none;z-index:-1;
+}
+.fx-head-main{min-width:0}
+.fx-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  margin:0 0 12px;padding:6px 12px;border-radius:var(--r-full);
+  background:var(--glass-1-bg);border:1px solid var(--brand-25);
+  box-shadow:var(--sh-xs);
+  font:600 10.5px/1 var(--font-display);letter-spacing:.13em;
+  text-transform:uppercase;color:var(--text-strong);
+}
+.fx-eyebrow .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--brand);flex:none;
+  animation:fxDot 2.4s infinite;
+}
+@keyframes fxDot{
+  0%{box-shadow:0 0 0 0 rgba(3,78,162,.42)}
+  70%{box-shadow:0 0 0 7px rgba(3,78,162,0)}
+  100%{box-shadow:0 0 0 0 rgba(3,78,162,0)}
+}
+.fx-head .ck-page-title{
+  position:relative;display:inline-block;padding-bottom:9px;
+}
+.fx-head .ck-page-title::after{
+  content:"";position:absolute;left:0;bottom:0;width:64px;height:3px;
+  border-radius:var(--r-full);background:var(--grad-brand);
+  transform:scaleX(0);transform-origin:left;
+  animation:fxLine .8s var(--ease-out) .18s forwards;
+}
+@keyframes fxLine{to{transform:scaleX(1)}}
+.fx-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* --- Nền tối: ô nhập & nút ghost dùng gradient trắng mờ của app.css
+       nên chữ bị chìm; đổi sang kính tối trong phạm vi trang này. ------ */
+:root[data-theme="dark"] .toolbar .ck-input{
+  background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+  border-color:rgba(255,255,255,.14);
+  color:var(--text-strong);
+}
+:root[data-theme="dark"] .toolbar .ck-input::placeholder{color:var(--text-muted)}
+:root[data-theme="dark"] .fx-actions .ck-btn.ghost{
+  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border-color:rgba(255,255,255,.16);
+}
+/* Huy hiệu kết quả: bản gốc dùng chữ xanh đậm / nền trắng mờ nên chìm trên nền tối */
+:root[data-theme="dark"] .tbl .ck-pill.mid{color:#A6CDF8;border-color:rgba(111,168,232,.38)}
+:root[data-theme="dark"] .tbl .ck-pill.light{
+  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border-color:rgba(255,255,255,.16);
+}
+@media (prefers-reduced-motion:no-preference){
+  .fx-head .fx-eyebrow,.fx-head .ck-page-title,.fx-head .ck-page-sub,.fx-actions{
+    animation:fxIn .8s var(--ease-out) both;
+  }
+  .fx-head .fx-eyebrow{animation-delay:.04s}
+  .fx-head .ck-page-title{animation-delay:.10s}
+  .fx-head .ck-page-sub{animation-delay:.18s}
+  .fx-actions{animation-delay:.26s}
+}
+@keyframes fxIn{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:none}
+}
+
+/* --- Reveal khi cuộn (JS thêm .rv) -------------------------------- */
+.rv{
+  opacity:0;transform:translateY(18px);
+  transition:opacity .55s var(--ease-out),transform .7s var(--ease-out);
+  transition-delay:var(--d,0ms);
+}
+.rv.in{opacity:1;transform:none}
+
+/* --- Thẻ KPI: số đếm, đèn rọi, số thứ tự -------------------------- */
+.kpis{counter-reset:kpi}
+.kpi{
+  position:relative;isolation:isolate;overflow:hidden;
+  border-top:2px solid var(--brand-10);
+  transition:transform .24s var(--ease-out),
+             box-shadow .24s var(--ease-out),
+             border-color .24s var(--ease-out),
+             background .24s var(--ease-out);
+}
+.kpi:hover{
+  transform:translateY(-3px);
+  border-top-color:var(--brand);
+  box-shadow:var(--sh-md),inset 0 1px 0 var(--hi);
+  background:var(--glass-3-bg);
+}
+.kpi::before{
+  content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),
+             var(--brand-20),transparent 66%);
+  opacity:0;transition:opacity .28s var(--ease-out);pointer-events:none;
+}
+.kpi:hover::before{opacity:1}
+.kpi > *{position:relative;z-index:1}
+.kpi{counter-increment:kpi}
+.kpi::after{
+  content:counter(kpi,decimal-leading-zero);
+  position:absolute;top:10px;right:14px;z-index:0;
+  font:700 10px/1 var(--font-mono);letter-spacing:.08em;
+  color:var(--brand);opacity:.22;pointer-events:none;
+}
+.kpi .v{font-variant-numeric:tabular-nums}
+
+/* --- Bảng phiên: dòng vào lần lượt + nhấn hover ------------------- */
+.tbl tbody tr{
+  animation:rowIn .5s var(--ease-out) both;
+  animation-delay:calc(var(--r,0) * 35ms);
+}
+@keyframes rowIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:none}
+}
+.tbl tbody tr:hover td{background:var(--glass-1-bg)}
+.tbl tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
+.tbl .c-subj a{transition:color var(--dur-fast) var(--ease-out)}
+.tbl tbody tr:hover .c-subj a{color:var(--brand)}
+.link-del{transition:background var(--dur-fast) var(--ease-out),
+                     color var(--dur-fast) var(--ease-out),
+                     transform var(--dur-fast) var(--ease-out)}
+.link-del:hover{color:var(--brand-deep);transform:scale(1.04)}
+.tbl-wrap{scrollbar-color:var(--brand-25) transparent}
+
+/* --- Biểu đồ 7 ngày: lưới nền + cột sáng khi hover ---------------- */
+.chart{position:relative;isolation:isolate}
+.chart::before{
+  content:"";position:absolute;left:0;right:0;top:6px;bottom:24px;z-index:0;
+  background:repeating-linear-gradient(to top,
+    var(--brand-06) 0 1px,transparent 1px 33.333%);
+  pointer-events:none;opacity:.72;
+}
+.chart .col{position:relative;z-index:1}
+.chart .bar{
+  box-shadow:0 2px 8px rgba(3,78,162,.22),inset 0 1px 0 rgba(255,255,255,.38);
+  transition:box-shadow .26s var(--ease-out),filter .26s var(--ease-out);
+}
+.chart .col:hover .bar:not(.is-empty){
+  filter:brightness(1.06);
+  box-shadow:0 7px 22px rgba(3,78,162,.34),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.chart .v{transition:color .24s var(--ease-out)}
+.chart .col:hover .v{color:var(--brand)}
+.chart .bar.is-empty{box-shadow:none}
+
+/* --- Xếp hạng môn: thanh nền theo tỉ lệ đúng ---------------------- */
+.rank li{
+  position:relative;isolation:isolate;overflow:hidden;
+  border-radius:var(--r-sm);padding:10px 8px;
+  transition:background var(--dur-fast) var(--ease-out);
+}
+.rank li::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:var(--pct,0%);z-index:-1;
+  border-radius:inherit;
+  background:linear-gradient(90deg,var(--brand-10),rgba(3,78,162,.015));
+  animation:rkFill .85s var(--ease-out) .1s both;
+}
+@keyframes rkFill{
+  from{width:0}
+  to{width:var(--pct,0%)}
+}
+.rank li:hover{background:var(--glass-1-bg)}
+.rank li:first-child .n{
+  background:var(--grad-brand);color:var(--text-invert);
+  box-shadow:0 4px 12px rgba(3,78,162,.28);
+}
+.rank .nm{position:relative;z-index:1}
+.rank .pc{position:relative;z-index:1}
+.rank li > *{position:relative;z-index:1}
+.rank-empty{color:var(--text-muted);font-size:13px}
+
+/* --- Danger zone: viền sáng + vân chéo rất nhẹ -------------------- */
+.danger{position:relative;overflow:hidden;
+  transition:box-shadow .28s var(--ease-out),border-color .28s var(--ease-out)}
+.danger::before{
+  content:"";position:absolute;left:34px;right:34px;top:0;height:2px;
+  border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--brand-25),transparent);
+}
+.danger::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(135deg,
+    transparent 0 12px,rgba(3,78,162,.035) 12px 24px);
+  opacity:0;transition:opacity .3s var(--ease-out);
+}
+.danger:hover{border-color:var(--brand);box-shadow:var(--sh-md),inset 0 1px 0 var(--hi)}
+.danger:hover::after{opacity:1}
+.danger > *{position:relative;z-index:1}
+.btn-danger svg{transition:transform .28s var(--ease-out)}
+.btn-danger:hover svg{transform:rotate(-6deg) scale(1.05)}
+
+/* --- Trạng thái trống -------------------------------------------- */
+.empty{position:relative}
+.empty-ico{
+  width:64px;height:64px;margin:0 auto 14px;border-radius:50%;
+  display:grid;place-items:center;color:var(--brand);
+  background:radial-gradient(circle at 36% 30%,var(--brand-10),transparent 72%);
+  border:1px solid var(--brand-20);box-shadow:var(--sh-xs);
+}
+.empty-ico svg{width:28px;height:28px}
+@media (prefers-reduced-motion:no-preference){
+  .empty-ico{animation:emptyFloat 4.2s ease-in-out infinite}
+}
+@keyframes emptyFloat{50%{transform:translateY(-5px)}}
+
+/* --- Màn hình nhỏ ------------------------------------------------ */
+@media (max-width:768px){
+  .fx-head::before{left:-20px;top:-30px;width:270px;height:175px}
+  .fx-eyebrow{font-size:9.5px;letter-spacing:.1em}
+  .kpi::after{top:8px;right:10px}
+  .empty-ico{width:56px;height:56px;margin-bottom:12px}
+  /* Bảng trên điện thoại: chuyển thành dạng thẻ — mỗi phiên là một khối
+     (tên môn, kết quả, số câu, thời gian, nút xoá) thay vì bảng 7 cột
+     phải cuộn ngang. */
+  .tbl{min-width:0;table-layout:auto}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block}
+  .tbl tbody tr{
+    display:grid;grid-template-columns:1fr auto auto auto;
+    align-items:center;gap:8px 12px;
+    padding:12px 14px;
+    border-bottom:1px solid var(--brand-06);
+  }
+  .tbl tbody tr:last-child{border-bottom:0}
+  .tbl tbody td{padding:0;border:0}
+  .tbl tbody td.c-subj{grid-column:1 / -1}
+  .tbl tbody td:nth-child(3){grid-column:1;justify-self:start}
+  .tbl tbody td:nth-child(4){grid-column:2}
+  .tbl tbody td:nth-child(5){grid-column:3}
+  .tbl tbody td.c-act{grid-column:4;justify-self:end}
+  .tbl tbody td:nth-child(2),
+  .tbl tbody td:nth-child(6){display:none}
+  .tbl .link-del{padding:6px 8px}
+}
+/* 5 thẻ KPI lẻ hàng trên điện thoại: thẻ cuối trải hết chiều ngang cho cân */
+@media (max-width:640px){
+  .kpis .kpi:last-child{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none}
+  .fx-head .ck-page-title::after{animation:none;transform:scaleX(1)}
+}
 </style>
 </head>
 <body data-depth="0">
+
+<div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
 
 <div data-ck-nav="history"></div>
 
 <main class="ck-wrap">
 
-  <header class="page-head">
-    <div>
+  <header class="page-head fx-head">
+    <div class="fx-head-main">
+      <p class="fx-eyebrow"><i class="dot" aria-hidden="true"></i>Nhật ký ôn tập · lưu trên thiết bị</p>
       <h1 class="ck-page-title">Lịch sử làm bài</h1>
       <p class="ck-page-sub">Mọi phiên ôn tập bạn làm trên máy này đều được ghi lại tự động.</p>
     </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <div class="fx-actions">
       <button class="ck-btn ghost" id="btnExport" type="button">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>
         Xuất Ảnh
@@ -147,14 +416,17 @@
         <table class="tbl">
           <thead>
             <tr>
-              <th>Môn học</th><th>Nhóm</th><th>Điểm</th><th>Số câu</th>
-              <th>Độ đúng</th><th>Thời gian</th><th></th>
+              <th scope="col">Môn học</th><th scope="col">Nhóm</th><th scope="col">Kết quả</th><th scope="col">Số câu</th>
+              <th scope="col">Thời gian</th><th scope="col">Làm lúc</th><th scope="col"><span class="sr-only">Thao tác</span></th>
             </tr>
           </thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
       <div class="empty glass g1" id="empty" hidden>
+        <span class="empty-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4.5V9H8"/><path d="M12 7.5V12l3 1.8"/></svg>
+        </span>
         <b>Chưa có phiên làm bài nào</b>
         <p>Hãy vào <a href="index.html#lb" style="color:var(--text-strong);font-weight:600">Lò ôn luyện</a> chọn một môn để xem thông tin đề thi.</p>
         <a class="ck-btn" href="index.html#lb">Chọn môn ôn tập</a>
@@ -245,25 +517,43 @@
       if (query && (e.subject || "").toLowerCase().indexOf(query) === -1) return false;
       return true;
     });
-    $("rows").innerHTML = rows.map(function (e) {
+    $("rows").innerHTML = rows.map(function (e, i) {
       var sl = e.slug || slugOf(e.subject || "");
       var nf = sl && CK.navFile && CK.navFile(sl);
       var href = nf ? CK.url(nf) : (sl ? CK.subjectUrl(sl, e.part) : "#");
       var subj = (e.subject || "—") +
         (e.partName ? ' <span class="tag-part">' + e.partName + '</span>' : "");
-      return '<tr>' +
+      var mins = Math.round((e.sec || 0) / 60);
+      return '<tr style="--r:' + Math.min(i, 12) + '">' +
         '<td class="c-subj"><a href="' + href + '" style="color:inherit;text-decoration:none">' + subj + '</a>' +
           '<small>' + CK.fmtTime(e.ts) + ' · ' + CK.fmtDate(e.ts) + '</small></td>' +
         '<td style="font-size:12.5px;color:var(--text-muted)">' + (e.catName || "—") + '</td>' +
         '<td>' + badge(e.pct || 0) + '</td>' +
         '<td class="mono">' + (e.correct || 0) + "/" + (e.total || 0) + '</td>' +
-        '<td class="mono">' + Math.round((e.sec || 0) / 60) + " phút</td>" +
-        '<td class="mono" style="color:var(--text-muted);font-size:12.5px">' + CK.fmtAgo(e.ts) + '</td>' +
+        '<td class="mono" title="Thời gian làm bài">' + (mins ? mins + " phút" : "—") + '</td>' +
+        '<td class="mono" style="color:var(--text-muted);font-size:12.5px" title="' +
+          CK.fmtTime(e.ts) + ' · ' + CK.fmtDate(e.ts) + '">' + CK.fmtAgo(e.ts) + '</td>' +
         '<td class="c-act"><button class="link-del" type="button" data-id="' + e.id + '" aria-label="Xoá phiên này">Xoá</button></td>' +
       '</tr>';
     }).join("");
-    $("empty").hidden = rows.length > 0;
-    $("empty").style.display = rows.length ? "none" : "block";
+    /* Không có dòng nào thì ẩn luôn khung bảng để đầu cột trống không lơ lửng */
+    var tblWrap = document.querySelector(".tbl-wrap");
+    if (tblWrap) tblWrap.style.display = rows.length ? "" : "none";
+
+    var emptyBox = $("empty");
+    emptyBox.hidden = rows.length > 0;
+    emptyBox.style.display = rows.length ? "none" : "block";
+    if (!rows.length) {
+      /* Phân biệt "chưa có gì" với "bộ lọc không khớp" */
+      var isFiltered = list.length > 0;
+      emptyBox.querySelector("b").textContent = isFiltered
+        ? "Không tìm thấy phiên phù hợp"
+        : "Chưa có phiên làm bài nào";
+      emptyBox.querySelector("p").innerHTML = isFiltered
+        ? "Thử từ khoá khác hoặc chọn lại nhóm môn."
+        : 'Hãy vào <a href="index.html#lb" style="color:var(--text-strong);font-weight:600">Lò ôn luyện</a> chọn một môn để xem thông tin đề thi.';
+      emptyBox.querySelector("a.ck-btn").style.display = isFiltered ? "none" : "";
+    }
 
     /* --- Biểu đồ 7 ngày --- */
     var days = [], base = new Date(); base.setHours(0, 0, 0, 0);
@@ -281,9 +571,9 @@
     $("chart").innerHTML = days.map(function (d, i) {
       var h = Math.round(counts[i] / max * 100);
       var lb = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][d.getDay()];
-      return '<div class="col" style="--i:' + i + '">' +
+      return '<div class="col" style="--i:' + i + '" title="' + lb + ': ' + (counts[i] || 0) + ' câu">' +
         '<span class="v">' + (counts[i] || "") + '</span>' +
-        '<div class="bar-wrap"><div class="bar' + (counts[i] ? "" : " empty") + '" style="height:' + (counts[i] ? Math.max(8, h) : 3) + '%;--i:' + i + '"></div></div>' +
+        '<div class="bar-wrap"><div class="bar' + (counts[i] ? "" : " is-empty") + '" style="height:' + (counts[i] ? Math.max(8, h) : 3) + '%;--i:' + i + '"></div></div>' +
         '<span class="lb">' + lb + '</span>' +
       '</div>';
     }).join("");
@@ -292,10 +582,10 @@
     var rank = CK.history.bySubject().slice(0, 7);
     $("rank").innerHTML = rank.length ? rank.map(function (r, i) {
       var pct = r.total ? Math.round(r.correct / r.total * 100) : 0;
-      return '<li><span class="n">' + (i + 1) + '</span>' +
+      return '<li style="--pct:' + pct + '%"><span class="n">' + (i + 1) + '</span>' +
         '<span class="nm" title="' + r.subject + '">' + r.subject + '</span>' +
         '<span class="pc">' + pct + '%</span></li>';
-    }).join("") : '<li style="color:var(--text-muted);font-size:13px">Chưa có dữ liệu.</li>';
+    }).join("") : '<li class="rank-empty">Chưa có dữ liệu.</li>';
   }
 
   $("q").addEventListener("input", function () { query = this.value.trim().toLowerCase(); render(); });
@@ -312,6 +602,9 @@
   $("btnExport").addEventListener("click", function () {
     if (!CK.history.all().length) return CK.toast("Lịch sử đang trống, không có gì để xuất.");
     var target = document.querySelector("main.ck-wrap");
+    /* Hiệu ứng cuộn có thể để khối dưới màn hình ở opacity 0 — chốt lại
+       trước khi chụp để ảnh xuất ra đầy đủ. */
+    document.dispatchEvent(new CustomEvent("ck:export"));
     CK.toast("Đang xuất ảnh...");
     var makeUrl = function (blob) {
       var a = document.createElement("a");
@@ -358,6 +651,179 @@
     if (e.key === CK.HISTORY_KEY) render();
   });
   render();
+})();
+</script>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   HIỆU ỨNG TRANG LỊCH SỬ — tiến trình đọc, reveal, đếm KPI,
+   đèn rọi theo con trỏ. Tách riêng khỏi logic dữ liệu ở trên.
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia &&
+    window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var nf = new Intl.NumberFormat("vi-VN");
+
+  /* ---------- 1. Thanh tiến trình đọc trang ---------- */
+  var progress = document.getElementById("scrollProgress");
+  var progressTick = false;
+  function paintProgress() {
+    progressTick = false;
+    var doc = document.documentElement;
+    if (progress) {
+      var max = doc.scrollHeight - doc.clientHeight;
+      progress.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + "%";
+    }
+    revealSweep();
+  }
+  function onScrollProgress() {
+    if (progressTick) return;
+    progressTick = true;
+    window.requestAnimationFrame(paintProgress);
+    /* rAF có thể bị hoãn ở tab nền; hẹn giờ để cờ không bị kẹt và thanh vẫn cập nhật */
+    window.setTimeout(function () { if (progressTick) paintProgress(); }, 160);
+  }
+  window.addEventListener("scroll", onScrollProgress, { passive: true });
+  window.addEventListener("resize", onScrollProgress);
+  paintProgress();
+
+  /* ---------- 2. Reveal khi cuộn ---------- */
+  function reveal(el) {
+    if (!el || el.classList.contains("in")) return;
+    el.classList.add("in");
+    if (revealIO) revealIO.unobserve(el);
+    window.setTimeout(function () { el.classList.remove("rv"); }, 1250);
+  }
+
+  var revealIO = null;
+  if ("IntersectionObserver" in window) {
+    revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) reveal(entry.target);
+      });
+    }, { threshold: 0.06, rootMargin: "0px 0px -6% 0px" });
+  }
+
+  /* Nhảy thẳng xuống cuối trang (End, #hash…) có thể bỏ qua ngưỡng của
+     observer khiến khối phía trên không hiện; quét lại mỗi lần cuộn. */
+  function revealSweep() {
+    var pending = document.querySelectorAll(".rv:not(.in)");
+    for (var i = 0; i < pending.length; i++) {
+      if (pending[i].getBoundingClientRect().top < window.innerHeight) reveal(pending[i]);
+    }
+  }
+
+  function bindReveal(el, delay) {
+    if (!el || el.getAttribute("data-rv") === "1") return;
+    el.setAttribute("data-rv", "1");
+    if (delay) el.style.setProperty("--d", delay + "ms");
+    if (!revealIO) { el.classList.add("in"); return; }
+    el.classList.add("rv");
+    revealIO.observe(el);
+  }
+
+  bindReveal(document.querySelector(".kpis"));
+  Array.prototype.forEach.call(
+    document.querySelectorAll(".cols > .panel, .cols aside > .panel, .cols aside > .danger"),
+    function (el, i) { bindReveal(el, Math.min(i, 3) * 70); }
+  );
+
+  /* ---------- 3. Đếm số KPI ---------- */
+  var kpiHost = document.getElementById("kpis");
+  var lastKpiSig = "";
+
+  function kpiSignature() {
+    if (!kpiHost) return "";
+    var parts = [];
+    Array.prototype.forEach.call(kpiHost.querySelectorAll(".kpi .v"), function (el) {
+      var node = el.firstChild;
+      parts.push(node && node.nodeType === 3 ? node.nodeValue.trim() : el.textContent.trim());
+    });
+    return parts.join("|");
+  }
+
+  function animateKpis() {
+    if (!kpiHost) return;
+    var targets = [];
+    Array.prototype.forEach.call(kpiHost.querySelectorAll(".kpi .v"), function (el) {
+      var node = el.firstChild;
+      if (!node || node.nodeType !== 3) return;
+      var raw = node.nodeValue;
+      var target = parseInt(raw.replace(/[^\d]/g, ""), 10);
+      if (isNaN(target)) return;
+      targets.push({
+        node: node,
+        target: target,
+        space: /\s$/.test(raw) ? " " : ""
+      });
+    });
+    if (!targets.length) return;
+    if (reduceMotion || document.visibilityState === "hidden" || !window.requestAnimationFrame) return;
+
+    var start = null, duration = 900;
+    function step(now) {
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      targets.forEach(function (item) {
+        item.node.nodeValue = nf.format(Math.round(item.target * eased)) + item.space;
+      });
+      if (t < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+    window.setTimeout(settleKpis, duration + 400);
+  }
+
+  /* Ghi ngay giá trị cuối (dùng khi xuất ảnh lúc số còn đang chạy) */
+  function settleKpis() {
+    if (!kpiHost) return;
+    Array.prototype.forEach.call(kpiHost.querySelectorAll(".kpi .v"), function (el) {
+      var node = el.firstChild;
+      if (!node || node.nodeType !== 3) return;
+      var target = parseInt(node.nodeValue.replace(/[^\d]/g, ""), 10);
+      if (isNaN(target)) return;
+      node.nodeValue = nf.format(target) + (/\s$/.test(node.nodeValue) ? " " : "");
+    });
+  }
+
+  /* Ảnh xuất ra chụp cả phần chưa cuộn tới: bỏ reveal + chốt số KPI trước
+     khi html2canvas đọc DOM, để ảnh không có mảng trống. */
+  function flushFx() {
+    var els = document.querySelectorAll(".rv");
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.remove("rv");
+      els[i].classList.add("in");
+    }
+    settleKpis();
+  }
+  document.addEventListener("ck:export", flushFx);
+
+  lastKpiSig = kpiSignature();
+  animateKpis();
+
+  if (kpiHost && window.MutationObserver) {
+    new MutationObserver(function () {
+      var sig = kpiSignature();
+      if (sig === lastKpiSig) return;
+      lastKpiSig = sig;
+      animateKpis();
+    }).observe(kpiHost, { childList: true });
+  }
+
+  /* ---------- 4. Đèn rọi theo con trỏ trên thẻ KPI ---------- */
+  if (finePointer) {
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".kpi") : null;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+    }, { passive: true });
+  }
 })();
 </script>
 </body>

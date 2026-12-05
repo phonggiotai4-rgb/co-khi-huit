@@ -9,11 +9,12 @@
    1. TOKENS + NỀN GLASSMORPHISM
    ============================================================ */
 :root{
-  --base:#E9ECF3;
-  --ink:#12304F; --dim:#5B6B80; --faint:#93A2B8;
-  --hut:#0057A8; --hut-deep:#034EA2;
-  --glass:rgba(255,255,255,.58); --glass-br:rgba(255,255,255,.80);
-  --sh-md:0 2px 6px rgba(18,48,79,.06), 0 14px 34px rgba(18,48,79,.10);
+  --base:#07131F;
+  --ink:#0F2C49; --dim:#54677D; --faint:#8B9CB1;
+  --hut:#0A6BC4; --hut-deep:#034EA2;
+  --cyan:#38BDF8; --red:#ED1C24;
+  --glass:rgba(255,255,255,.80); --glass-br:rgba(255,255,255,.94);
+  --sh-md:0 2px 6px rgba(5,18,32,.12), 0 18px 44px rgba(5,18,32,.22);
   --r-lg:22px; --pill:999px;
   --ease:cubic-bezier(.16,1,.3,1);
   --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -21,39 +22,72 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{
-  font-family:var(--font); color:var(--ink); background:var(--base);
+  font-family:var(--font); color:var(--ink);
+  background:
+    radial-gradient(130% 100% at 50% -18%, #1B5A86 0%, #0B253C 38%, #06121F 72%, #040C15 100%);
   overflow:hidden; -webkit-font-smoothing:antialiased;
 }
+/* quầng sáng khí quyển phía sau khung cảnh */
 body::before{
-  content:""; position:fixed; inset:-12%; z-index:0; pointer-events:none;
+  content:""; position:fixed; inset:-18%; z-index:0; pointer-events:none;
   background:
-    radial-gradient(46% 42% at 12% 10%, rgba(255,255,255,.95), transparent 70%),
-    radial-gradient(40% 38% at 86% 16%, rgba(0,87,168,.18), transparent 72%),
-    radial-gradient(44% 42% at 22% 88%, rgba(237,28,36,.12), transparent 72%),
-    linear-gradient(158deg,#F7F8FA,#E4E8F0);
-  filter:blur(80px);
+    radial-gradient(42% 40% at 18% 18%, rgba(56,189,248,.20), transparent 70%),
+    radial-gradient(38% 36% at 84% 24%, rgba(0,87,168,.38), transparent 72%),
+    radial-gradient(46% 44% at 50% 96%, rgba(20,110,170,.24), transparent 72%),
+    radial-gradient(26% 26% at 72% 80%, rgba(237,28,36,.08), transparent 70%);
+  filter:blur(90px);
+}
+/* lưới kỹ thuật mờ phía sau */
+body::after{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    radial-gradient(rgba(163,214,255,.16) 1px, transparent 1.4px),
+    linear-gradient(rgba(120,180,235,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120,180,235,.045) 1px, transparent 1px);
+  background-size:30px 30px, 150px 150px, 150px 150px;
+  -webkit-mask-image:radial-gradient(72% 62% at 50% 42%, #000 20%, transparent 92%);
+  mask-image:radial-gradient(72% 62% at 50% 42%, #000 20%, transparent 92%);
+  opacity:.75;
 }
 .glass{
   background:var(--glass); border:1px solid var(--glass-br);
-  backdrop-filter:blur(22px) saturate(160%); -webkit-backdrop-filter:blur(22px) saturate(160%);
-  box-shadow:var(--sh-md);
+  backdrop-filter:blur(24px) saturate(170%); -webkit-backdrop-filter:blur(24px) saturate(170%);
+  box-shadow:var(--sh-md), inset 0 1px 0 rgba(255,255,255,.9);
 }
 
 /* ============================================================
    2. BỐ CỤC
    ============================================================ */
 .stage{position:fixed; inset:0; z-index:1; display:flex; align-items:center; justify-content:center;
-       padding:14px 14px 92px}
+       padding:18px 18px 98px}
 .sceneWrap{
   position:relative; width:100%; max-width:1680px; aspect-ratio:1600/892;
-  filter:drop-shadow(0 26px 54px rgba(18,48,79,.20)); transition:filter .5s var(--ease);
+  border-radius:26px; overflow:hidden; isolation:isolate;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.16),
+    0 2px 0 rgba(255,255,255,.14) inset,
+    0 46px 100px -24px rgba(0,0,0,.85),
+    0 24px 70px -30px rgba(0,0,0,.7),
+    0 0 110px rgba(56,189,248,.14);
+  transition:box-shadow .5s var(--ease), filter .5s var(--ease);
+}
+/* ánh sáng hắt ra từ khung cảnh */
+.sceneWrap::after{
+  content:""; position:absolute; inset:0; z-index:5; pointer-events:none; border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.30), inset 0 0 90px rgba(6,24,42,.16);
 }
 .scene{width:100%; height:100%; display:block; overflow:visible}
-body.lights-off .sceneWrap{filter:drop-shadow(0 26px 54px rgba(18,48,79,.28)) saturate(.82) brightness(.9)}
+body.lights-off .sceneWrap{
+  filter:saturate(.84) brightness(.92);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.12),
+    0 46px 100px -24px rgba(0,0,0,.9),
+    0 0 70px rgba(56,189,248,.06);
+}
 
 /* lớp phủ: robot sống nằm đúng toạ độ của phòng */
 .overlay{position:absolute; inset:0; pointer-events:none; z-index:2;
-         --rs:.55}   /* tỉ lệ thu nhỏ robot cho hợp tỉ lệ với phòng */
+         --rs:.6}   /* tỉ lệ thu nhỏ robot cho hợp tỉ lệ với phòng */
 .overlay .mr-root{pointer-events:auto; transform:scale(var(--rs))}
 /* bong bóng thoại giữ nguyên cỡ chữ dù robot bị thu nhỏ.
    Dùng var(--mr-h) của engine (thừa kế từ .mr-root) thay vì ghi cứng 246px —
@@ -64,22 +98,23 @@ body.lights-off .sceneWrap{filter:drop-shadow(0 26px 54px rgba(18,48,79,.28)) sa
 
 /* ---------- chip thương hiệu (góc trên trái) ---------- */
 .brand{
-  position:fixed; z-index:6; top:14px; left:14px;
-  display:flex; align-items:center; gap:10px; padding:7px 16px 7px 8px;
+  position:fixed; z-index:6; top:16px; left:16px;
+  display:flex; align-items:center; gap:10px; padding:7px 17px 7px 8px;
   border-radius:var(--pill);
 }
-.brand svg{width:32px; height:32px; flex:none}
+.brand svg{width:34px; height:34px; flex:none; filter:drop-shadow(0 3px 8px rgba(0,87,168,.25))}
 .brand span{font-size:10px; font-weight:700; color:var(--dim); line-height:1.3; white-space:nowrap}
 .brand b{display:block; font-size:12.5px; color:var(--ink); letter-spacing:.01em}
 
 /* ---------- thanh công cụ nổi (đáy màn hình) ---------- */
 .dock{
-  position:fixed; z-index:6; left:50%; bottom:14px; transform:translateX(-50%);
-  display:flex; align-items:center; gap:5px; padding:7px 9px;
+  position:fixed; z-index:6; left:50%; bottom:16px; transform:translateX(-50%);
+  display:flex; align-items:center; gap:5px; padding:8px 10px;
   /* width:max-content là bắt buộc — với position:fixed + left:50%,
      không có nó thì không gian khả dụng chỉ bằng nửa màn hình và thanh sẽ vỡ dòng */
   width:max-content; max-width:calc(100vw - 28px);
-  border-radius:18px; flex-wrap:wrap; justify-content:center;
+  border-radius:20px; flex-wrap:wrap; justify-content:center;
+  box-shadow:0 24px 60px -12px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.9) inset;
 }
 .sep{width:1px; height:20px; flex:none; background:rgba(18,48,79,.13); margin:0 2px}
 
@@ -87,11 +122,13 @@ button{
   font:inherit; font-size:12px; font-weight:700; color:var(--ink); cursor:pointer;
   display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
   padding:7px 10px; border-radius:var(--pill);
-  background:rgba(255,255,255,.62); border:1px solid var(--glass-br);
-  box-shadow:0 1px 2px rgba(18,48,79,.05);
-  transition:transform .16s var(--ease), background .16s, border-color .16s, color .16s;
+  background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(240,246,253,.86));
+  border:1px solid rgba(190,212,235,.9);
+  box-shadow:0 1px 2px rgba(18,48,79,.08), inset 0 1px 0 #fff;
+  transition:transform .16s var(--ease), background .16s, border-color .16s, color .16s, box-shadow .16s;
 }
-button:hover{background:#fff; border-color:rgba(0,87,168,.4); transform:translateY(-2px)}
+button:hover{background:#fff; border-color:rgba(0,87,168,.42); transform:translateY(-2px);
+             box-shadow:0 6px 16px -4px rgba(0,60,120,.28), inset 0 1px 0 #fff}
 button:active{transform:translateY(0) scale(.96)}
 button:focus-visible{outline:2px solid var(--hut); outline-offset:2px}
 button[aria-pressed="true"]{
@@ -246,13 +283,22 @@ body.fold .dock{gap:3px; padding:6px}
     transition:filter .6s cubic-bezier(.16,1,.3,1);
   }
   body.lights-off #scene{filter:saturate(.72) brightness(.88)}
-  body.night #scene{filter:saturate(.55) brightness(.62) contrast(1.06)}
+  body.night #scene{filter:saturate(.8) brightness(.76) contrast(1.06)}
   #scene .night-tint{opacity:0;transition:opacity .6s;pointer-events:none}
-  body.night #scene .night-tint{opacity:.30}
+  body.night #scene .night-tint{opacity:1}
+  #scene .sky-day{transition:opacity .6s}
+  #scene .night-sky{opacity:0;transition:opacity .6s}
+  body.night #scene .sky-day{opacity:0}
+  body.night #scene .night-sky{opacity:1}
   /* khi xuất PNG, file SVG đứng độc lập nên không có body.night —
      dùng class trên chính #scene để giữ đúng trạng thái ban đêm */
-  #scene.ex-night .night-tint{opacity:.30}
-  #scene.ex-night{filter:saturate(.55) brightness(.62) contrast(1.06)}
+  #scene.ex-night .night-tint{opacity:1}
+  body.night #scene .night-fx{opacity:1}
+  #scene .night-fx{transition:opacity .6s}
+  #scene.ex-night .night-fx{opacity:1}
+  #scene.ex-night .sky-day{opacity:0}
+  #scene.ex-night .night-sky{opacity:1}
+  #scene.ex-night{filter:saturate(.8) brightness(.76) contrast(1.06)}
   #scene.ex-night .scr{filter:brightness(1.75) saturate(1.35)}
   #scene.ex-dark .cone,#scene.ex-dark .pool{opacity:.05}
   #scene.ex-dark .winlight{opacity:.3}
@@ -274,12 +320,23 @@ body.fold .dock{gap:3px; padding:6px}
   @keyframes waveMove{to{stroke-dashoffset:-24}}
   #scene .scanline{animation:scanMove 5s linear infinite}
   @keyframes scanMove{0%{transform:translateY(0)}100%{transform:translateY(34px)}}
-  #scene .cone{opacity:.26;transition:opacity .6s}
-  #scene .pool{opacity:.16;transition:opacity .6s;filter:blur(10px)}
+  #scene .cone{opacity:.9;transition:opacity .6s}
+  #scene .pool{opacity:.8;transition:opacity .6s;filter:blur(15px)}
+  #scene .daylight{opacity:.95;transition:opacity .6s}
   body.lights-off #scene .cone{opacity:.05}
   body.lights-off #scene .pool{opacity:.04}
-  body.night #scene .cone{opacity:.04} body.night #scene .pool{opacity:.03}
-  body.night #scene .winlight{opacity:.14}
+  body.lights-off #scene .daylight{opacity:.72}
+  body.night #scene .cone{opacity:.035} body.night #scene .pool{opacity:.03}
+  body.night #scene .daylight{opacity:.22}
+  body.night #scene .winlight{opacity:.36}
+  #scene .lamp-glow{animation:lampBreathe 7s ease-in-out infinite}
+  @keyframes lampBreathe{0%,100%{opacity:.85}50%{opacity:1}}
+  #scene .steam{transform-box:fill-box;transform-origin:50% 100%;animation:steamRise 4.2s ease-in-out infinite}
+  @keyframes steamRise{0%,100%{opacity:0;transform:translateY(3px) scaleY(.85)}25%{opacity:.55}70%{opacity:0;transform:translateY(-11px) scaleY(1.15)}}
+  #scene .mote{transform-box:fill-box;animation:dustFloat 11s ease-in-out infinite}
+  @keyframes dustFloat{0%,100%{transform:translate(0,0) scale(1);opacity:.25}50%{transform:translate(9px,-26px) scale(1.25);opacity:.7}}
+  body.lights-off #scene .dust{opacity:.25}
+  body.night #scene .dust{opacity:0}
 
   /* hover thiết bị */
   #scene .hot{cursor:pointer}
@@ -288,308 +345,633 @@ body.fold .dock{gap:3px; padding:6px}
 </style>
 
 <defs>
-  <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#FAFCFE"/><stop offset="100%" stop-color="#E7EDF5"/>
+  <!-- ===== BỀ MẶT & VẬT LIỆU ===== -->
+  <linearGradient id="gWall" x1="0" y1="0" x2=".12" y2="1">
+    <stop offset="0%" stop-color="#EEF5FC"/><stop offset="42%" stop-color="#DCE8F4"/>
+    <stop offset="78%" stop-color="#C6D7E8"/><stop offset="100%" stop-color="#B3C6DA"/>
   </linearGradient>
   <linearGradient id="gWallSide" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#DDE6F0"/><stop offset="100%" stop-color="#EDF2F8"/>
+    <stop offset="0%" stop-color="#AFC3D7"/><stop offset="45%" stop-color="#CFDDEC"/><stop offset="100%" stop-color="#EAF2FA"/>
   </linearGradient>
-  <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#C9D4E2"/><stop offset="100%" stop-color="#E6ECF4"/>
+  <linearGradient id="gWallRight" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#E6EFF8"/><stop offset="100%" stop-color="#B7CADD"/>
+  </linearGradient>
+  <linearGradient id="gFloor" x1=".1" y1="0" x2=".35" y2="1">
+    <stop offset="0%" stop-color="#5E7489"/><stop offset="24%" stop-color="#8196AA"/>
+    <stop offset="62%" stop-color="#A9B9C9"/><stop offset="100%" stop-color="#D6E1EC"/>
+  </linearGradient>
+  <linearGradient id="gFloorSheen" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="48%" stop-color="#FFFFFF" stop-opacity=".5"/>
+    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="gCeil" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E9EFF7"/>
+    <stop offset="0%" stop-color="#F2F7FD"/><stop offset="58%" stop-color="#E1EBF6"/><stop offset="100%" stop-color="#CBD9E8"/>
+  </linearGradient>
+  <linearGradient id="gCove" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#FFF4D7"/>
+  </linearGradient>
+  <linearGradient id="gWainscot" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0C4E86"/><stop offset="55%" stop-color="#0A5FA3"/><stop offset="100%" stop-color="#073A64"/>
   </linearGradient>
   <linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#FFFFFF"/><stop offset="60%" stop-color="#E3EAF5"/><stop offset="100%" stop-color="#B9C5D8"/>
+    <stop offset="0%" stop-color="#FFFFFF"/><stop offset="26%" stop-color="#F4F8FD"/>
+    <stop offset="62%" stop-color="#DCE5F1"/><stop offset="100%" stop-color="#B3C1D4"/>
   </linearGradient>
-  <linearGradient id="gBenchTop" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#F3F7FC"/><stop offset="100%" stop-color="#D7E0EC"/>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#B8C6D8"/><stop offset="22%" stop-color="#F3F8FD"/>
+    <stop offset="55%" stop-color="#D3DDEA"/><stop offset="100%" stop-color="#9DAEC3"/>
   </linearGradient>
-  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#BFE0F5"/><stop offset="60%" stop-color="#E3F1FA"/><stop offset="100%" stop-color="#F6FBFE"/>
+  <linearGradient id="gDarkSteel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#66798F"/><stop offset="100%" stop-color="#35475D"/>
   </linearGradient>
-  <linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#123A5E"/><stop offset="100%" stop-color="#0A2138"/>
+  <linearGradient id="gBenchTop" x1="0" y1="0" x2=".25" y2="1">
+    <stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#F0F6FD"/><stop offset="100%" stop-color="#CBD8E7"/>
   </linearGradient>
-  <linearGradient id="gBoard" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#EEF3F9"/>
+  <linearGradient id="gBenchBody" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#F7FAFE"/><stop offset="55%" stop-color="#E4ECF6"/><stop offset="100%" stop-color="#C9D6E5"/>
   </linearGradient>
+  <linearGradient id="gDrawer" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE6F2"/>
+  </linearGradient>
+  <linearGradient id="gSky" x1="0" y1="0" x2=".2" y2="1">
+    <stop offset="0%" stop-color="#4E9FD8"/><stop offset="38%" stop-color="#8CC6E9"/>
+    <stop offset="72%" stop-color="#CBE8F7"/><stop offset="100%" stop-color="#F4FBFF"/>
+  </linearGradient>
+  <linearGradient id="gSkyNight" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#061A34"/><stop offset="60%" stop-color="#0E3357"/><stop offset="100%" stop-color="#1D4E77"/>
+  </linearGradient>
+  <linearGradient id="gScreen" x1="0" y1="0" x2=".3" y2="1">
+    <stop offset="0%" stop-color="#0F3C63"/><stop offset="52%" stop-color="#0A2744"/><stop offset="100%" stop-color="#061726"/>
+  </linearGradient>
+  <linearGradient id="gVisor" x1="0" y1="0" x2=".6" y2="1">
+    <stop offset="0%" stop-color="#1A2740"/><stop offset="55%" stop-color="#0D1729"/><stop offset="100%" stop-color="#070E1A"/>
+  </linearGradient>
+  <linearGradient id="gBoard" x1="0" y1="0" x2=".15" y2="1">
+    <stop offset="0%" stop-color="#FFFFFF"/><stop offset="70%" stop-color="#F4F8FD"/><stop offset="100%" stop-color="#E3ECF6"/>
+  </linearGradient>
+  <linearGradient id="gLamp" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#E1E9F2"/><stop offset="18%" stop-color="#FFFFFF"/>
+    <stop offset="50%" stop-color="#FFFDF0"/><stop offset="82%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE4EF"/>
+  </linearGradient>
+  <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#1478CE"/><stop offset="55%" stop-color="#0057A8"/><stop offset="100%" stop-color="#02417F"/>
+  </linearGradient>
+  <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#FF4A50"/><stop offset="55%" stop-color="#ED1C24"/><stop offset="100%" stop-color="#B80E16"/>
+  </linearGradient>
+  <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#16A34A"/><stop offset="100%" stop-color="#0B6530"/>
+  </linearGradient>
+  <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#5FCB8B"/><stop offset="55%" stop-color="#2F9F63"/><stop offset="100%" stop-color="#176B41"/>
+  </linearGradient>
+  <linearGradient id="gPot" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#B85F31"/><stop offset="35%" stop-color="#D9814A"/><stop offset="100%" stop-color="#9B4A24"/>
+  </linearGradient>
+  <linearGradient id="gGlassShine" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".68"/><stop offset="38%" stop-color="#FFFFFF" stop-opacity=".06"/>
+    <stop offset="62%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity=".26"/>
+  </linearGradient>
+  <linearGradient id="gHutBlue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#1478CE"/><stop offset="100%" stop-color="#00509B"/>
+  </linearGradient>
+  <linearGradient id="gHutRed" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#FF4046"/><stop offset="100%" stop-color="#C40E17"/>
+  </linearGradient>
+
+  <!-- ===== ÁNH SÁNG ===== -->
+  <linearGradient id="gCone" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#FFF1C9" stop-opacity=".42"/>
+    <stop offset="42%" stop-color="#FFF0C4" stop-opacity=".13"/>
+    <stop offset="100%" stop-color="#FFF6DB" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="gConeCool" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#D7F0FF" stop-opacity=".42"/>
+    <stop offset="55%" stop-color="#CDEBFF" stop-opacity=".12"/>
+    <stop offset="100%" stop-color="#E8F7FF" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="gPool" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#FFF3CF" stop-opacity=".42"/>
+    <stop offset="55%" stop-color="#FFF0C6" stop-opacity=".12"/>
+    <stop offset="100%" stop-color="#FFF8E4" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="gWallWash" cx="22%" cy="6%" r="82%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".52"/>
+    <stop offset="45%" stop-color="#FFF8E8" stop-opacity=".12"/>
+    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="gWallWashCool" cx="88%" cy="18%" r="66%">
+    <stop offset="0%" stop-color="#BFE6FF" stop-opacity=".22"/>
+    <stop offset="100%" stop-color="#BFE6FF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="gBloom" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#FFFDF4" stop-opacity=".95"/>
+    <stop offset="34%" stop-color="#FFEFC4" stop-opacity=".45"/>
+    <stop offset="100%" stop-color="#FFE9B0" stop-opacity="0"/>
+  </radialGradient>
   <radialGradient id="gCast" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#12304F" stop-opacity=".34"/>
-    <stop offset="70%" stop-color="#12304F" stop-opacity=".14"/>
-    <stop offset="100%" stop-color="#12304F" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#06121F" stop-opacity=".46"/>
+    <stop offset="55%" stop-color="#06121F" stop-opacity=".20"/>
+    <stop offset="100%" stop-color="#06121F" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="gVig" cx="50%" cy="46%" r="72%">
-    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
-    <stop offset="100%" stop-color="#0B2038" stop-opacity=".26"/>
+    <stop offset="52%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="84%" stop-color="#06182B" stop-opacity=".14"/>
+    <stop offset="100%" stop-color="#03101D" stop-opacity=".46"/>
   </radialGradient>
-  <filter id="fSoft" x="-30%" y="-30%" width="160%" height="160%">
-    <feGaussianBlur stdDeviation="9"/>
+  <radialGradient id="gNightTint" cx="50%" cy="24%" r="86%">
+    <stop offset="0%" stop-color="#1C5286" stop-opacity=".56"/>
+    <stop offset="46%" stop-color="#0D2F58" stop-opacity=".72"/>
+    <stop offset="100%" stop-color="#04111F" stop-opacity=".9"/>
+  </radialGradient>
+  <linearGradient id="gGrade" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#FFE3B0" stop-opacity=".10"/>
+    <stop offset="45%" stop-color="#FFE3B0" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#1E5A8A" stop-opacity=".10"/>
+  </linearGradient>
+
+  <!-- ===== BỘ LỌC ===== -->
+  <filter id="fSoft" x="-40%" y="-30%" width="180%" height="170%">
+    <feGaussianBlur stdDeviation="10"/>
   </filter>
-  <filter id="fDrop" x="-25%" y="-25%" width="150%" height="150%">
-    <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#12304F" flood-opacity=".22"/>
+  <filter id="fSoftBig" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="26"/>
   </filter>
-  <filter id="fDropSm" x="-25%" y="-25%" width="150%" height="150%">
-    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#12304F" flood-opacity=".2"/>
+  <filter id="fBlurSm" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="1.6"/>
+  </filter>
+  <filter id="fGlow" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="5" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="fGlowSm" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="2.4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="fDrop" x="-30%" y="-30%" width="160%" height="170%">
+    <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#061625" flood-opacity=".28"/>
+  </filter>
+  <filter id="fDropSm" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#061625" flood-opacity=".24"/>
+  </filter>
+  <filter id="fDropLg" x="-40%" y="-40%" width="180%" height="200%">
+    <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#071827" flood-opacity=".30"/>
   </filter>
 
+  <clipPath id="cFloor"><path d="M210 700 L1520 700 L1660 940 L60 940 Z"/></clipPath>
+  <clipPath id="cWindow"><rect x="1190" y="206" width="296" height="230" rx="2"/></clipPath>
+
   <symbol id="hut" viewBox="0 0 300 300">
-    <circle cx="150" cy="150" r="146" fill="#FFFFFF" stroke="#0057A8" stroke-width="7"/>
-    <circle cx="150" cy="150" r="137" fill="none" stroke="#0057A8" stroke-width="1.5" opacity=".55"/>
+    <defs>
+      <filter id="hutShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#003A70" flood-opacity=".22"/>
+      </filter>
+    </defs>
+    <g filter="url(#hutShadow)">
+      <circle cx="150" cy="150" r="146" fill="url(#gBoard)"/>
+    </g>
+    <circle cx="150" cy="150" r="146" fill="none" stroke="url(#gHutBlue)" stroke-width="7.5"/>
+    <circle cx="150" cy="150" r="137" fill="none" stroke="#0057A8" stroke-width="1.5" opacity=".5"/>
+    <circle cx="150" cy="150" r="129" fill="none" stroke="#9FC4E4" stroke-width=".8" opacity=".7"/>
     <path id="ring" d="M63.7 236.3 A122 122 0 1 1 236.3 236.3" fill="none"/>
-    <g fill="#0057A8" font-weight="700" font-size="17.5" font-family="Arial, Helvetica, sans-serif">
+    <g fill="#045FAE" font-weight="700" font-size="17.5" font-family="Arial, Helvetica, sans-serif">
       <text><textPath href="#ring" startOffset="1%">TRƯỜNG ĐẠI HỌC</textPath></text>
       <text><textPath href="#ring" startOffset="29%">CÔNG THƯƠNG THÀNH PHỐ HỒ CHÍ MINH</textPath></text>
     </g>
-    <text x="150" y="274" text-anchor="middle" fill="#ED1C24" font-size="28"
+    <text x="150" y="274" text-anchor="middle" fill="url(#gHutRed)" font-size="28"
           font-weight="800" font-family="Arial Black, Arial, Helvetica, sans-serif">• HUIT •</text>
-    <g fill="#0057A8">
+    <g fill="url(#gHutBlue)">
       <path d="M150 92 L206 120 L150 148 L94 120 Z"/>
       <path d="M116 132 L116 152 Q150 170 184 152 L184 132 L150 150 Z"/>
       <path d="M203 126 C216 142 214 160 207 174" fill="none" stroke="#0057A8" stroke-width="4.5" stroke-linecap="round"/>
       <circle cx="206" cy="178" r="5.5"/>
     </g>
+    <path d="M150 92 L206 120 L150 148 L94 120 Z" fill="#FFFFFF" opacity=".14"/>
     <g fill="#0057A8">
       <path d="M150 172 L92 146 L84 194 L150 246 Z"/>
       <path d="M150 172 L208 146 L216 194 L150 246 Z"/>
     </g>
-    <g stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity=".75">
+    <path d="M150 172 L92 146 L84 194 L150 246 Z" fill="#FFFFFF" opacity=".10"/>
+    <g stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity=".78">
       <path d="M104 160 L104 176"/><path d="M119 167 L119 183"/><path d="M134 174 L134 190"/>
       <path d="M196 160 L196 176"/><path d="M181 167 L181 183"/><path d="M166 174 L166 190"/>
     </g>
     <path d="M150 172 L150 246" stroke="#FFFFFF" stroke-width="4"/>
+    <path d="M150 246 L150 252" stroke="#003A70" stroke-width="2" opacity=".35"/>
   </symbol>
 
   <symbol id="robot" viewBox="0 0 120 152">
-    <path d="M60 28 V14" stroke="#9AA9BE" stroke-width="4" stroke-linecap="round"/>
-    <circle class="ball" cx="60" cy="10" r="6" fill="#38BDF8"/>
-    <rect x="16" y="24" width="88" height="68" rx="19" fill="url(#gMetal)" stroke="#9AA9BE" stroke-width="2"/>
-    <rect x="8" y="44" width="9" height="24" rx="4" fill="#C0CBD9"/>
-    <rect x="103" y="44" width="9" height="24" rx="4" fill="#C0CBD9"/>
-    <rect x="23" y="34" width="74" height="38" rx="14" fill="#0D1424"/>
+    <ellipse cx="60" cy="149" rx="30" ry="4.5" fill="#06121F" opacity=".22"/>
+    <path d="M60 28 V14" stroke="#8FA0B5" stroke-width="4" stroke-linecap="round"/>
+    <circle class="ball" cx="60" cy="10" r="6.5" fill="#38BDF8" filter="url(#fGlowSm)"/>
+    <circle cx="60" cy="10" r="6.5" fill="#38BDF8"/>
+    <rect x="16" y="24" width="88" height="68" rx="19" fill="url(#gMetal)" stroke="#93A3B8" stroke-width="2"/>
+    <path d="M20 30 Q60 20 100 30" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity=".8"/>
+    <rect x="8" y="44" width="9" height="24" rx="4" fill="url(#gSteel)"/>
+    <rect x="103" y="44" width="9" height="24" rx="4" fill="url(#gSteel)"/>
+    <rect x="23" y="34" width="74" height="38" rx="14" fill="url(#gVisor)"/>
+    <rect x="23" y="34" width="74" height="14" rx="10" fill="#FFFFFF" opacity=".05"/>
     <g class="eye"><ellipse cx="46" cy="53" rx="9" ry="10.5" fill="#F2F8FF"/>
-      <circle cx="46" cy="53" r="4" fill="#0B1220"/></g>
+      <circle cx="46" cy="53" r="4" fill="#0B1220"/><circle cx="47.6" cy="51" r="1.4" fill="#fff" opacity=".9"/></g>
     <g class="eye"><ellipse cx="74" cy="53" rx="9" ry="10.5" fill="#F2F8FF"/>
-      <circle cx="74" cy="53" r="4" fill="#0B1220"/></g>
-    <path d="M48 68 Q60 76 72 68" stroke="#1B2942" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <rect x="28" y="98" width="64" height="36" rx="11" fill="url(#gMetal)" stroke="#9AA9BE" stroke-width="2"/>
+      <circle cx="74" cy="53" r="4" fill="#0B1220"/><circle cx="75.6" cy="51" r="1.4" fill="#fff" opacity=".9"/></g>
+    <path d="M48 68 Q60 76 72 68" stroke="#8FD6FF" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+    <rect x="28" y="98" width="64" height="36" rx="11" fill="url(#gMetal)" stroke="#93A3B8" stroke-width="2"/>
+    <rect x="34" y="104" width="52" height="24" rx="7" fill="#EAF1F9" stroke="#B9C7D8" stroke-width="1.2"/>
+    <circle class="led" cx="60" cy="114" r="6" fill="#38BDF8" filter="url(#fGlowSm)"/>
     <circle class="led" cx="60" cy="114" r="6" fill="#38BDF8"/>
-    <rect x="10" y="102" width="11" height="28" rx="5.5" fill="url(#gMetal)" stroke="#9AA9BE" stroke-width="1.6"/>
-    <rect x="99" y="102" width="11" height="28" rx="5.5" fill="url(#gMetal)" stroke="#9AA9BE" stroke-width="1.6"/>
+    <rect x="10" y="102" width="11" height="28" rx="5.5" fill="url(#gSteel)" stroke="#91A1B7" stroke-width="1.4"/>
+    <rect x="99" y="102" width="11" height="28" rx="5.5" fill="url(#gSteel)" stroke="#91A1B7" stroke-width="1.4"/>
     <rect x="38" y="134" width="13" height="14" rx="5" fill="#AEBCCE"/>
     <rect x="69" y="134" width="13" height="14" rx="5" fill="#AEBCCE"/>
   </symbol>
 
   <symbol id="bench" viewBox="0 0 520 300">
-    <ellipse cx="262" cy="240" rx="252" ry="15" fill="#12304F" opacity=".13"/>
-    <path d="M36 62 L484 62 L484 34 L36 34 Z" fill="#DDE5EF" stroke="#C3CFDE" stroke-width="1.5"/>
-    <g fill="#AAB8CA"><rect x="90" y="42" width="16" height="11" rx="2.5"/><rect x="132" y="42" width="16" height="11" rx="2.5"/>
-      <rect x="372" y="42" width="16" height="11" rx="2.5"/><rect x="414" y="42" width="16" height="11" rx="2.5"/></g>
-    <path d="M0 104 L520 104 L484 62 L36 62 Z" fill="url(#gBenchTop)" stroke="#C3CFDE" stroke-width="1.5"/>
-    <rect x="0" y="104" width="520" height="11" fill="#C8D4E2"/>
-    <rect x="14" y="115" width="492" height="102" rx="7" fill="#EDF2F8" stroke="#C3CFDE" stroke-width="1.6"/>
-    <g fill="#E2E9F2" stroke="#C3CFDE" stroke-width="1.3">
+    <ellipse cx="262" cy="250" rx="248" ry="24" fill="#06121F" opacity=".30"/>
+    <ellipse cx="262" cy="246" rx="200" ry="12" fill="#000" opacity=".20"/>
+    <path d="M42 222 L478 222 L492 248 L28 248 Z" fill="url(#gDarkSteel)"/>
+    <path d="M42 222 L478 222 L480 228 L40 228 Z" fill="#8496AC" opacity=".55"/>
+    <rect x="16" y="98" width="488" height="128" rx="8" fill="url(#gBenchBody)" stroke="#A9B9CC" stroke-width="1.5"/>
+    <path d="M34 62 L486 62 L486 34 L34 34 Z" fill="#DCE5F0" stroke="#B7C5D6" stroke-width="1.4"/>
+    <path d="M34 34 L486 34" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+    <g fill="#9FB0C4"><rect x="86" y="43" width="18" height="11" rx="3"/><rect x="128" y="43" width="18" height="11" rx="3"/>
+      <rect x="370" y="43" width="18" height="11" rx="3"/><rect x="412" y="43" width="18" height="11" rx="3"/></g>
+    <path d="M0 104 L520 104 L486 62 L34 62 Z" fill="url(#gBenchTop)" stroke="#B7C6D8" stroke-width="1.4"/>
+    <path d="M0 104 L520 104 L520 116 L0 116 Z" fill="#B7C6D8"/>
+    <path d="M0 104 L520 104 L520 107 L0 107 Z" fill="#FFFFFF" opacity=".72"/>
+    <path d="M6 110 L514 110" stroke="#8FA2B8" stroke-width="1" opacity=".5"/>
+    <g fill="url(#gDrawer)" stroke="#B7C6D8" stroke-width="1.2">
       <rect x="30" y="126" width="146" height="38" rx="5"/><rect x="187" y="126" width="146" height="38" rx="5"/>
       <rect x="344" y="126" width="146" height="38" rx="5"/>
       <rect x="30" y="172" width="146" height="34" rx="5"/><rect x="187" y="172" width="146" height="34" rx="5"/>
       <rect x="344" y="172" width="146" height="34" rx="5"/>
     </g>
-    <g fill="#9AA9BE"><rect x="88" y="141" width="30" height="6" rx="3"/><rect x="245" y="141" width="30" height="6" rx="3"/>
-      <rect x="402" y="141" width="30" height="6" rx="3"/><rect x="88" y="185" width="30" height="6" rx="3"/>
-      <rect x="245" y="185" width="30" height="6" rx="3"/><rect x="402" y="185" width="30" height="6" rx="3"/></g>
-    <rect x="24" y="217" width="472" height="13" rx="4" fill="#A9B7C9"/>
+    <g fill="#96A8BD">
+      <rect x="88" y="142" width="30" height="6" rx="3"/><rect x="245" y="142" width="30" height="6" rx="3"/>
+      <rect x="402" y="142" width="30" height="6" rx="3"/><rect x="88" y="185" width="30" height="6" rx="3"/>
+      <rect x="245" y="185" width="30" height="6" rx="3"/><rect x="402" y="185" width="30" height="6" rx="3"/>
+    </g>
+    <g fill="#FFFFFF" opacity=".55">
+      <rect x="31" y="127" width="144" height="3" rx="1.5"/><rect x="188" y="127" width="144" height="3" rx="1.5"/>
+      <rect x="345" y="127" width="144" height="3" rx="1.5"/>
+    </g>
+    <rect x="24" y="218" width="472" height="10" rx="4" fill="#8EA0B6"/>
+    <path d="M24 218 h472" stroke="#D6E0EB" stroke-width="1.5" opacity=".8"/>
+    <rect x="34" y="212" width="452" height="3" rx="1.5" fill="#7FD9FF" opacity=".5" filter="url(#fGlow)"/>
+    <rect x="34" y="212" width="452" height="1.2" rx=".6" fill="#EAFBFF" opacity=".8"/>
+    <rect x="30" y="120" width="460" height="2" fill="#0057A8" opacity=".16"/>
   </symbol>
 
   <symbol id="microscope" viewBox="0 0 110 130">
-    <path d="M8 122 L102 122 L92 102 L18 102 Z" fill="#8B9AAF" stroke="#6F7F95" stroke-width="1.5"/>
-    <path d="M34 102 C30 74 34 52 52 42" fill="none" stroke="#8494A9" stroke-width="9" stroke-linecap="round"/>
-    <path d="M44 46 L76 28 L86 46 L54 64 Z" fill="#0057A8" opacity=".9"/>
-    <rect x="36" y="22" width="20" height="11" rx="3" transform="rotate(-24 46 27)" fill="#5E6E84"/>
+    <ellipse cx="55" cy="123" rx="44" ry="6" fill="#06121F" opacity=".22"/>
+    <path d="M8 122 L102 122 L92 102 L18 102 Z" fill="url(#gDarkSteel)" stroke="#4A5C72" stroke-width="1.5"/>
+    <path d="M8 122 L102 122 L99 126 L11 126 Z" fill="#3A4C62"/>
+    <path d="M34 102 C30 74 34 52 52 42" fill="none" stroke="url(#gSteel)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 102 C30 74 34 52 52 42" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+    <path d="M44 46 L76 28 L86 46 L54 64 Z" fill="url(#gBlue)" stroke="#03437F" stroke-width="1"/>
+    <path d="M49 44 L74 31" stroke="#7FC4F5" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+    <rect x="36" y="22" width="20" height="11" rx="3" transform="rotate(-24 46 27)" fill="#4C5D73"/>
+    <rect x="39" y="24" width="6" height="6" rx="2" transform="rotate(-24 46 27)" fill="#9DB0C6"/>
     <rect x="26" y="80" width="58" height="8" rx="2.5" fill="#7E8DA3"/>
-    <g fill="#5E6E84"><path d="M48 68 L56 68 L58 78 L46 78 Z"/><path d="M44 56 L52 56 L53 64 L43 64 Z"/></g>
-    <circle cx="88" cy="112" r="7" fill="#C9D4E4" stroke="#8B9AAF" stroke-width="1.5"/>
+    <rect x="26" y="80" width="58" height="2.5" rx="1.2" fill="#C9D5E4" opacity=".8"/>
+    <g fill="#506177"><path d="M48 68 L56 68 L58 78 L46 78 Z"/><path d="M44 56 L52 56 L53 64 L43 64 Z"/></g>
+    <circle cx="88" cy="112" r="7" fill="url(#gSteel)" stroke="#7A8BA2" stroke-width="1.5"/>
+    <circle cx="88" cy="112" r="2.4" fill="#0057A8"/>
+    <circle cx="50" cy="88" r="3.2" fill="#38BDF8" opacity=".8"/>
   </symbol>
 
   <symbol id="scope" viewBox="0 0 130 100">
-    <rect x="3" y="6" width="124" height="82" rx="8" fill="#33445C" stroke="#24344A" stroke-width="1.5"/>
-    <rect class="scr" x="12" y="16" width="86" height="58" rx="4" fill="#0A1626"/>
-    <g stroke="#1E3B57" stroke-width=".8" opacity=".9">
-      <path d="M12 30h86M12 44h86M12 58h86M32 16v58M52 16v58M72 16v58"/>
+    <rect x="3" y="7" width="124" height="84" rx="9" fill="#22344B" stroke="#16263A" stroke-width="1.5"/>
+    <rect x="4" y="7" width="122" height="4" rx="2" fill="#51667F" opacity=".8"/>
+    <rect x="12" y="16" width="86" height="58" rx="4" fill="#04101D" stroke="#0E243A" stroke-width="1.5"/>
+    <rect class="scr" x="14" y="18" width="82" height="54" rx="3" fill="url(#gScreen)"/>
+    <g stroke="#2A5578" stroke-width=".7" opacity=".55">
+      <path d="M14 32h82M14 46h82M14 60h82M32 18v54M52 18v54M72 18v54"/>
     </g>
     <path class="wave" d="M14 46 L28 46 L34 30 L42 62 L50 38 L58 46 L74 46 L80 34 L86 56 L94 46"
-          fill="none" stroke="#4ADE80" stroke-width="2.6" stroke-linecap="round"/>
-    <g><circle cx="110" cy="28" r="7" fill="#5B6C84"/><circle cx="110" cy="50" r="7" fill="#5B6C84"/>
-      <circle cx="110" cy="72" r="7" fill="#5B6C84"/></g>
-    <g fill="#8FA3BC"><rect x="18" y="79" width="26" height="4" rx="2"/><rect x="50" y="79" width="18" height="4" rx="2"/></g>
+          fill="none" stroke="#4ADE80" stroke-width="2.6" stroke-linecap="round" filter="url(#fGlowSm)"/>
+    <g><circle cx="110" cy="28" r="7.5" fill="#3F526A" stroke="#22344B"/><circle cx="110" cy="50" r="7.5" fill="#3F526A" stroke="#22344B"/>
+      <circle cx="110" cy="72" r="7.5" fill="#3F526A" stroke="#22344B"/></g>
+    <g fill="#95A9C2"><rect x="107" y="25" width="6" height="6" rx="1"/><rect x="107" y="47" width="6" height="6" rx="1"/><rect x="107" y="69" width="6" height="6" rx="1"/></g>
+    <g fill="#8FA3BC"><rect x="18" y="80" width="26" height="4" rx="2"/><rect x="50" y="80" width="18" height="4" rx="2"/></g>
+    <circle cx="112" cy="16" r="2.2" fill="#4ADE80" filter="url(#fGlowSm)"/>
+    <rect x="14" y="18" width="82" height="10" fill="url(#gGlassShine)" opacity=".18" rx="3"/>
   </symbol>
 
   <symbol id="printer3d" viewBox="0 0 130 140">
-    <rect x="10" y="10" width="110" height="120" rx="8" fill="#2F3F56" stroke="#24344A" stroke-width="1.5"/>
-    <rect class="scr" x="20" y="20" width="90" height="66" rx="5" fill="#16283C"/>
-    <rect class="led" x="24" y="24" width="40" height="6" rx="3" fill="#38BDF8"/>
+    <ellipse cx="65" cy="135" rx="52" ry="5" fill="#06121F" opacity=".22"/>
+    <rect x="10" y="10" width="110" height="120" rx="9" fill="#293A52" stroke="#1C2A3D" stroke-width="1.5"/>
+    <rect x="14" y="14" width="102" height="112" rx="6" fill="none" stroke="#445A75" stroke-width="1"/>
+    <rect x="20" y="20" width="90" height="66" rx="5" fill="#0C1C2E" stroke="#16283C"/>
+    <rect class="scr" x="22" y="22" width="86" height="62" rx="4" fill="url(#gScreen)"/>
+    <rect x="24" y="24" width="40" height="6" rx="3" fill="#38BDF8" opacity=".9" filter="url(#fGlowSm)"/>
     <path class="wave" d="M26 46 h16 l5 -8 l6 16 l6 -10 h20" fill="none" stroke="#4ADE80" stroke-width="2"/>
-    <path class="wave" d="M26 66 h30 l5 -7 l5 14 h22" fill="none" stroke="#4ADE80" stroke-width="2" opacity=".65"/>
+    <path class="wave" d="M26 66 h30 l5 -7 l5 14 h22" fill="none" stroke="#4ADE80" stroke-width="2" opacity=".6"/>
+    <rect x="22" y="22" width="86" height="16" fill="url(#gGlassShine)" opacity=".16" rx="4"/>
     <rect x="20" y="92" width="90" height="10" rx="3" fill="#7E8DA3"/>
+    <rect x="20" y="92" width="90" height="2.5" rx="1" fill="#C3D0E0" opacity=".8"/>
     <rect x="34" y="76" width="52" height="16" rx="3" fill="#C9D4E4"/>
-    <rect x="40" y="66" width="40" height="12" rx="3" fill="#38BDF8" opacity=".55"/>
-    <circle cx="65" cy="60" r="4" fill="#ED1C24"/>
-    <circle cx="106" cy="112" r="8" fill="#5B6C84"/>
+    <rect x="40" y="66" width="40" height="12" rx="3" fill="#38BDF8" opacity=".5"/>
+    <rect x="40" y="66" width="40" height="4" rx="2" fill="#8FD6FF" opacity=".7"/>
+    <circle cx="65" cy="60" r="4" fill="#ED1C24" filter="url(#fGlowSm)"/>
+    <path d="M30 92 L38 76 M100 92 L92 76" stroke="#5B6C84" stroke-width="1.5"/>
+    <circle cx="106" cy="112" r="8" fill="url(#gSteel)" stroke="#5B6C84" stroke-width="1"/>
+    <circle cx="106" cy="112" r="3" fill="#0057A8"/>
+    <circle cx="24" cy="112" r="2.4" fill="#4ADE80" filter="url(#fGlowSm)"/>
   </symbol>
 
   <symbol id="iron" viewBox="0 0 120 90">
-    <rect x="4" y="18" width="70" height="52" rx="7" fill="#33445C" stroke="#24344A" stroke-width="1.5"/>
-    <rect x="12" y="28" width="34" height="22" rx="3" fill="#0A1626"/>
-    <text x="29" y="44" text-anchor="middle" font-size="13" fill="#4ADE80" font-family="monospace">350°</text>
-    <g fill="#5B6C84"><circle cx="58" cy="38" r="7"/><circle cx="58" cy="58" r="7"/></g>
-    <path d="M76 52 L100 44 L106 54 L84 64 Z" fill="#6F7F95"/>
+    <ellipse cx="55" cy="86" rx="46" ry="5" fill="#06121F" opacity=".2"/>
+    <rect x="4" y="18" width="70" height="52" rx="7" fill="#293A52" stroke="#1C2A3D" stroke-width="1.5"/>
+    <rect x="4" y="18" width="70" height="3" rx="1.5" fill="#51667F" opacity=".8"/>
+    <rect x="12" y="28" width="34" height="22" rx="3" fill="#061726"/>
+    <text x="29" y="44" text-anchor="middle" font-size="13" fill="#7EF0A8" font-family="monospace">350°</text>
+    <g fill="#4C5D73"><circle cx="58" cy="38" r="7"/><circle cx="58" cy="58" r="7"/></g>
+    <g fill="#A9B8CB"><circle cx="56.5" cy="36.5" r="2"/><circle cx="56.5" cy="56.5" r="2"/></g>
+    <path d="M76 52 L100 44 L106 54 L84 64 Z" fill="url(#gSteel)" stroke="#7A8BA2" stroke-width="1"/>
     <path d="M100 46 C114 34 116 20 108 12" fill="none" stroke="#5E6E84" stroke-width="3.5"/>
+    <path d="M100 46 C114 34 116 20 108 12" fill="none" stroke="#C9D4E4" stroke-width="1" opacity=".5"/>
     <path d="M78 66 L104 58" stroke="#8B9AAF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M78 66 L104 58" stroke="#DCE5F0" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
     <rect x="86" y="70" width="30" height="8" rx="4" fill="#9AA9BE"/>
+    <circle cx="108" cy="12" r="3.4" fill="#FFB020" filter="url(#fGlow)"/>
+    <circle cx="108" cy="12" r="1.8" fill="#FFF3C4"/>
+    <path d="M104 8 q4 -5 8 0" stroke="#FFC24A" stroke-width="1.4" fill="none" opacity=".7"/>
   </symbol>
 
   <symbol id="stool" viewBox="0 0 100 120">
-    <ellipse cx="50" cy="112" rx="38" ry="8" fill="#12304F" opacity=".14"/>
-    <path d="M20 112 L14 74 M80 112 L86 74 M50 112 L50 76" stroke="#8B9AAF" stroke-width="6" stroke-linecap="round"/>
-    <rect x="44" y="48" width="12" height="30" fill="#9AA9BE"/>
-    <ellipse cx="50" cy="46" rx="34" ry="12" fill="#33445C"/>
-    <ellipse cx="50" cy="42" rx="34" ry="12" fill="#46596F"/>
-    <path d="M18 46 a34 12 0 0 0 64 0" fill="none" stroke="#5B6C84" stroke-width="2"/>
+    <ellipse cx="50" cy="113" rx="38" ry="8" fill="#06121F" opacity=".22"/>
+    <path d="M20 112 L14 74 M80 112 L86 74 M50 112 L50 76" stroke="#7F90A6" stroke-width="6" stroke-linecap="round"/>
+    <path d="M20 112 L14 74 M50 112 L50 76" stroke="#C3D0E0" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+    <rect x="44" y="48" width="12" height="30" fill="url(#gSteel)"/>
+    <ellipse cx="50" cy="47" rx="34" ry="12" fill="#22344B"/>
+    <ellipse cx="50" cy="42" rx="34" ry="12" fill="#3A4D64"/>
+    <ellipse cx="50" cy="40" rx="30" ry="9" fill="#51667F"/>
+    <ellipse cx="45" cy="38" rx="18" ry="5" fill="#71879F" opacity=".7"/>
+    <path d="M18 46 a34 12 0 0 0 64 0" fill="none" stroke="#1E2E42" stroke-width="2"/>
   </symbol>
 
   <symbol id="ac" viewBox="0 0 240 66">
-    <rect x="2" y="2" width="236" height="56" rx="12" fill="#FBFCFE" stroke="#C9D4E2" stroke-width="2"/>
-    <path d="M14 46 h212" stroke="#D5DEE9" stroke-width="7" stroke-linecap="round"/>
-    <g stroke="#BCC8D8" stroke-width="2"><path d="M30 50v6M56 50v6M82 50v6M108 50v6M134 50v6M160 50v6M186 50v6M212 50v6"/></g>
-    <circle class="led" cx="222" cy="18" r="4" fill="#38BDF8"/>
-    <text x="18" y="24" font-size="11" fill="#93A2B8" font-weight="700">DAIKIN</text>
+    <rect x="2" y="2" width="236" height="56" rx="13" fill="url(#gMetal)" stroke="#B7C5D6" stroke-width="2"/>
+    <rect x="8" y="7" width="224" height="46" rx="9" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity=".65"/>
+    <path d="M14 46 h212" stroke="#B9C6D7" stroke-width="7" stroke-linecap="round"/>
+    <g stroke="#A6B6CA" stroke-width="2"><path d="M30 50v7M56 50v7M82 50v7M108 50v7M134 50v7M160 50v7M186 50v7M212 50v7"/></g>
+    <rect x="14" y="16" width="120" height="3" rx="1.5" fill="#FFFFFF" opacity=".9"/>
+    <circle class="led" cx="222" cy="17" r="4" fill="#38BDF8" filter="url(#fGlowSm)"/>
+    <text x="18" y="25" font-size="11" fill="#7E90A6" font-weight="700" letter-spacing=".5">DAIKIN</text>
+    <path d="M12 38 h214" stroke="#DCE4EE" stroke-width="1" opacity=".8"/>
   </symbol>
 
   <symbol id="clock" viewBox="0 0 80 80">
-    <circle cx="40" cy="40" r="37" fill="#FFFFFF" stroke="#9AA9BE" stroke-width="3.5"/>
-    <circle cx="40" cy="40" r="30" fill="#F7FAFD" stroke="#E1E8F1" stroke-width="1.5"/>
-    <g stroke="#5B6B80" stroke-width="2.4" stroke-linecap="round">
+    <circle cx="40" cy="42" r="37" fill="#06121F" opacity=".16"/>
+    <circle cx="40" cy="40" r="37" fill="url(#gBoard)" stroke="#8FA0B5" stroke-width="3.5"/>
+    <circle cx="40" cy="40" r="30" fill="#FAFCFF" stroke="#DDE6F0" stroke-width="1.5"/>
+    <g stroke="#8B9CB1" stroke-width="1.8" stroke-linecap="round">
+      <path d="M40 14v4M40 62v4M14 40h4M62 40h4M21.6 21.6l2.8 2.8M55.6 55.6l2.8 2.8M58.4 21.6l-2.8 2.8M24.4 55.6l-2.8 2.8"/>
+    </g>
+    <g stroke="#3A4D64" stroke-width="2.6" stroke-linecap="round">
       <path d="M40 40V19"/><path d="M40 40 L57 47"/></g>
+    <path d="M40 40 L40 24" stroke="#0057A8" stroke-width="2.6" stroke-linecap="round"/>
     <circle cx="40" cy="40" r="3.4" fill="#0057A8"/>
-    <g fill="#93A2B8"><circle cx="40" cy="15" r="2"/><circle cx="65" cy="40" r="2"/><circle cx="40" cy="65" r="2"/><circle cx="15" cy="40" r="2"/></g>
+    <circle cx="40" cy="40" r="1.3" fill="#FFFFFF"/>
+    <circle cx="40" cy="40" r="34" fill="url(#gGlassShine)" opacity=".22"/>
   </symbol>
 
   <symbol id="fire" viewBox="0 0 44 100">
+    <ellipse cx="23" cy="97" rx="18" ry="4" fill="#06121F" opacity=".22"/>
     <rect x="6" y="4" width="32" height="9" rx="3" fill="#5B6C84"/>
     <rect x="14" y="10" width="16" height="10" rx="3" fill="#2B3A4E"/>
-    <rect x="9" y="20" width="26" height="72" rx="9" fill="#ED1C24"/>
-    <path d="M9 36 h26" stroke="#fff" stroke-width="2" opacity=".5"/>
-    <rect x="13" y="44" width="18" height="20" rx="2.5" fill="#fff" opacity=".92"/>
-    <text x="22" y="58" text-anchor="middle" font-size="10" font-weight="800" fill="#ED1C24">BC</text>
+    <rect x="9" y="20" width="26" height="72" rx="9" fill="url(#gRed)"/>
+    <rect x="12" y="24" width="5" height="62" rx="2.5" fill="#FFFFFF" opacity=".28"/>
+    <path d="M9 36 h26" stroke="#fff" stroke-width="2" opacity=".4"/>
+    <rect x="13" y="44" width="18" height="20" rx="2.5" fill="#FFFFFF" opacity=".95"/>
+    <text x="22" y="58" text-anchor="middle" font-size="10" font-weight="800" fill="#C40E17">BC</text>
     <path d="M35 30 C44 40 44 54 36 62" fill="none" stroke="#2B3A4E" stroke-width="3.5"/>
+    <path d="M35 32 C42 41 42 52 36 60" fill="none" stroke="#A9B8CB" stroke-width="1" opacity=".6"/>
+    <rect x="9" y="20" width="26" height="72" rx="9" fill="url(#gGlassShine)" opacity=".14"/>
   </symbol>
 
   <symbol id="aid" viewBox="0 0 70 70">
-    <rect x="3" y="6" width="64" height="56" rx="8" fill="#FFFFFF" stroke="#9AA9BE" stroke-width="2"/>
-    <rect x="9" y="12" width="52" height="44" rx="5" fill="#EAF6EF"/>
+    <rect x="3" y="7" width="64" height="56" rx="8" fill="#06121F" opacity=".16"/>
+    <rect x="3" y="5" width="64" height="56" rx="8" fill="url(#gBoard)" stroke="#9AA9BE" stroke-width="2"/>
+    <rect x="9" y="11" width="52" height="44" rx="5" fill="#EAF6EF"/>
     <path d="M35 22 v24 M23 34 h24" stroke="#16A34A" stroke-width="7" stroke-linecap="round"/>
+    <path d="M35 22 v24 M23 34 h24" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+    <rect x="3" y="5" width="64" height="10" rx="6" fill="#FFFFFF" opacity=".45"/>
   </symbol>
 
   <symbol id="bin" viewBox="0 0 80 110">
-    <ellipse cx="40" cy="104" rx="32" ry="7" fill="#12304F" opacity=".13"/>
-    <path d="M14 30 L66 30 L60 102 L20 102 Z" fill="#46596F"/>
+    <ellipse cx="40" cy="104" rx="32" ry="7" fill="#06121F" opacity=".22"/>
+    <path d="M14 30 L66 30 L60 102 L20 102 Z" fill="url(#gDarkSteel)"/>
+    <path d="M18 32 L24 32 L28 100 L22 100 Z" fill="#FFFFFF" opacity=".14"/>
     <rect x="8" y="20" width="64" height="13" rx="5" fill="#33445C"/>
+    <rect x="8" y="20" width="64" height="4" rx="2" fill="#66798F"/>
     <path d="M30 14 h20 v8 h-20 z" fill="#33445C"/>
-    <rect x="22" y="48" width="36" height="26" rx="4" fill="#0057A8" opacity=".9"/>
+    <rect x="22" y="48" width="36" height="26" rx="4" fill="url(#gBlue)"/>
     <text x="40" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">HUT</text>
+    <rect x="22" y="48" width="36" height="4" rx="2" fill="#FFFFFF" opacity=".25"/>
   </symbol>
 
   <symbol id="plant" viewBox="0 0 90 150">
-    <ellipse cx="45" cy="144" rx="32" ry="7" fill="#12304F" opacity=".13"/>
-    <path d="M22 100 h46 l-6 44 h-34 z" fill="#C2703F"/>
+    <ellipse cx="45" cy="145" rx="34" ry="7" fill="#06121F" opacity=".22"/>
+    <path d="M22 100 h46 l-6 44 h-34 z" fill="url(#gPot)"/>
+    <path d="M22 100 h46 l-1.5 10 h-43 z" fill="#8F3F1D"/>
     <rect x="18" y="92" width="54" height="12" rx="4" fill="#A85C31"/>
-    <g fill="#2F8F5B">
-      <path d="M45 92 C30 70 26 48 32 26 C44 42 48 66 45 92 Z"/>
-      <path d="M45 92 C60 72 66 50 62 30 C50 46 44 70 45 92 Z"/>
-      <path d="M45 92 C40 66 44 40 56 22 C58 46 52 72 45 92 Z" opacity=".85"/>
+    <rect x="18" y="92" width="54" height="3" rx="1.5" fill="#E3A277" opacity=".6"/>
+    <g>
+      <path d="M45 92 C30 70 26 48 32 26 C44 42 48 66 45 92 Z" fill="url(#gLeaf)"/>
+      <path d="M45 92 C60 72 66 50 62 30 C50 46 44 70 45 92 Z" fill="url(#gLeaf)" opacity=".92"/>
+      <path d="M45 92 C40 66 44 40 56 22 C58 46 52 72 45 92 Z" fill="url(#gLeaf)" opacity=".8"/>
+      <path d="M45 92 C34 74 34 56 40 34" fill="none" stroke="#176B41" stroke-width="1.4" opacity=".5"/>
+      <path d="M45 92 C54 74 56 58 52 40" fill="none" stroke="#176B41" stroke-width="1.2" opacity=".4"/>
     </g>
   </symbol>
 </defs>
 
 <g class="lyr" data-depth="6">
+  <!-- ===== SÀN EPOXY BÓNG ===== -->
   <path d="M210 700 L1520 700 L1660 940 L60 940 Z" fill="url(#gFloor)"/>
-  <g stroke="#C2CEDD" stroke-width="1.4" opacity=".85">
-    <path d="M210 700 h1310M205 722 h1320M196 748 h1336M183 779 h1358M166 815 h1386M145 857 h1420M118 906 h1472M60 940 h1600"/>
-    <path d="M210 700 L60 940M341 700 L234 940M472 700 L408 940M603 700 L582 940M734 700 L756 940
-             M865 700 L930 940M996 700 L1104 940M1127 700 L1278 940M1258 700 L1452 940M1389 700 L1626 940M1520 700 L1660 940"/>
+  <g clip-path="url(#cFloor)">
+    <!-- vệt sáng lớn -->
+    <ellipse cx="430" cy="790" rx="330" ry="120" fill="#FFF3D2" opacity=".22" filter="url(#fSoftBig)"/>
+    <ellipse cx="1180" cy="790" rx="300" ry="110" fill="#CDEBFF" opacity=".20" filter="url(#fSoftBig)"/>
+    <path d="M300 700 L560 700 L330 940 L90 940 Z" fill="#FFFFFF" opacity=".10" filter="url(#fSoftBig)"/>
+    <path d="M1040 700 L1240 700 L1080 940 L820 940 Z" fill="#DFF3FF" opacity=".13" filter="url(#fSoftBig)"/>
+    <!-- phản chiếu cửa sổ -->
+    <path d="M1190 700 L1500 700 L1544 838 L1104 838 Z" fill="url(#gSky)" opacity=".22" filter="url(#fSoftBig)"/>
+    <path d="M1216 704 L1470 704 L1504 820 L1148 820 Z" fill="#FFFFFF" opacity=".08" filter="url(#fSoftBig)"/>
+    <!-- vệt phản chiếu gầm bàn -->
+    <g fill="#0B2036" opacity=".16" filter="url(#fSoft)">
+      <ellipse cx="338" cy="860" rx="220" ry="30"/><ellipse cx="822" cy="846" rx="250" ry="26"/><ellipse cx="1266" cy="860" rx="220" ry="30"/>
+    </g>
+    <!-- đường ghép gạch -->
+    <g stroke="#5C7088" stroke-width="1.4" opacity=".30">
+      <path d="M210 700 h1310M203 724 h1324M196 752 h1338M183 784 h1362M166 822 h1396M145 866 h1438M118 916 h1492M60 940 h1600"/>
+      <path d="M210 700 L60 940M341 700 L234 940M472 700 L408 940M603 700 L582 940M734 700 L756 940
+               M865 700 L930 940M996 700 L1104 940M1127 700 L1278 940M1258 700 L1452 940M1389 700 L1626 940M1520 700 L1660 940"/>
+    </g>
+    <g stroke="#FFFFFF" stroke-width="1.1" opacity=".20" transform="translate(0 2)">
+      <path d="M210 700 h1310M203 724 h1324M196 752 h1338M183 784 h1362M166 822 h1396M145 866 h1438M118 916 h1492"/>
+    </g>
+    <!-- vạch an toàn khu vực thực hành -->
+    <path d="M236 748 L1494 748" stroke="#F4C64E" stroke-width="5.5" stroke-dasharray="30 20" opacity=".62"/>
+    <path d="M236 748 L1494 748" stroke="#FFF7DC" stroke-width="1.2" stroke-dasharray="30 20" opacity=".55"/>
   </g>
-  <path d="M210 700 L1520 700 L1524 714 L206 714 Z" fill="#B4C1D2" opacity=".55"/>
-  <path d="M60 290 L210 120 L210 700 L60 940 Z" fill="url(#gWallSide)"/>
-  <g stroke="#D3DDE9" stroke-width="1.6" opacity=".7"><path d="M95 252 L95 866"/><path d="M135 187 L135 786"/></g>
-  <path d="M1660 290 L1520 120 L1520 700 L1660 940 Z" fill="#E9EEF6"/>
-  <g stroke="#D3DDE9" stroke-width="1.6" opacity=".7"><path d="M1595 252 L1595 866"/><path d="M1555 187 L1555 786"/></g>
-  <path d="M210 120 L1520 120 L1520 700 L210 700 Z" fill="url(#gWall)"/>
-  <path d="M60 290 L210 120 L1520 120 L1660 290 Z" fill="url(#gCeil)"/>
-  <g stroke="#DFE7F1" stroke-width="2"><path d="M380 120 L290 290M700 120 L640 290M1000 120 L980 290M1300 120 L1330 290"/>
-    <path d="M110 200 L1490 200M80 250 L1550 250"/></g>
+  <path d="M210 700 L1520 700 L1524 714 L206 714 Z" fill="#0B2036" opacity=".20"/>
+  <path d="M210 700 L1520 700 L1520 706 L210 706 Z" fill="#C7D4E3"/>
 
+  <!-- ===== TƯỜNG ===== -->
+  <path d="M60 290 L210 120 L210 700 L60 940 Z" fill="url(#gWallSide)"/>
+  <path d="M60 290 L210 120 L210 700 L60 940 Z" fill="url(#gWallWash)" opacity=".40"/>
+  <g stroke="#AFC0D3" stroke-width="1.5" opacity=".45">
+    <path d="M95 252 L95 866"/><path d="M135 187 L135 786"/><path d="M172 137 L172 720"/>
+  </g>
+  <path d="M210 120 L210 700" stroke="#B9C9DA" stroke-width="1.5" opacity=".7"/>
+
+  <path d="M1660 290 L1520 120 L1520 700 L1660 940 Z" fill="url(#gWallRight)"/>
+  <path d="M1660 290 L1520 120 L1520 700 L1660 940 Z" fill="url(#gWallWashCool)" opacity=".5"/>
+  <g stroke="#AFC0D3" stroke-width="1.5" opacity=".45">
+    <path d="M1595 252 L1595 866"/><path d="M1555 187 L1555 786"/><path d="M1538 145 L1538 714"/>
+  </g>
+
+  <path d="M210 120 L1520 120 L1520 700 L210 700 Z" fill="url(#gWall)"/>
+  <rect x="210" y="120" width="1310" height="580" fill="url(#gWallWash)" opacity=".45"/>
+  <rect x="210" y="120" width="1310" height="580" fill="url(#gWallWashCool)" opacity=".45"/>
+  <!-- đường panel tường mờ -->
+  <g stroke="#C4D2E1" stroke-width="1.3" opacity=".4">
+    <path d="M210 300 L1520 300M210 470 L1520 470"/>
+    <path d="M418 130 L418 300M418 300 L418 470M1180 300 L1180 470"/>
+  </g>
+  <path d="M210 120 L1520 120" stroke="#B9C9DA" stroke-width="2.5"/>
+
+  <!-- ===== TRẦN & ĐÈN HẮT ===== -->
+  <path d="M60 290 L210 120 L1520 120 L1660 290 Z" fill="url(#gCeil)"/>
+  <path d="M60 290 L210 120 L1520 120 L1660 290 Z" fill="url(#gWallWash)" opacity=".55"/>
+  <g stroke="#D2DEEC" stroke-width="1.6" opacity=".8">
+    <path d="M380 120 L290 290M700 120 L640 290M1000 120 L980 290M1300 120 L1330 290"/>
+    <path d="M110 200 L1490 200M80 250 L1550 250"/>
+  </g>
+  <g stroke="#BCCBDB" stroke-width="2" opacity=".55">
+    <path d="M60 290 L210 120M1660 290 L1520 120M210 120 L1520 120"/>
+  </g>
+  <!-- khe đèn cove -->
+  <path d="M214 132 L1516 132" stroke="#FFF7E2" stroke-width="7" opacity=".55" filter="url(#fGlow)"/>
+  <path d="M214 131 L1516 131" stroke="#FFFFFF" stroke-width="2" opacity=".85"/>
+  <path d="M64 296 L207 129" stroke="#FFF7E2" stroke-width="4" opacity=".35" filter="url(#fGlow)"/>
+  <path d="M1656 296 L1513 129" stroke="#FFF7E2" stroke-width="4" opacity=".35" filter="url(#fGlow)"/>
+
+  <!-- ===== ỐP CHÂN TƯỜNG XANH KỸ THUẬT ===== -->
   <g>
-    <path d="M210 612 L1520 612 L1520 700 L210 700 Z" fill="#CFE2F3"/>
-    <path d="M210 600 L1520 600 L1520 614 L210 614 Z" fill="#0057A8" opacity=".8"/>
-    <g stroke="#B6D2EA" stroke-width="2" opacity=".7">
-      <path d="M420 614 L420 700M680 614 L680 700M940 614 L940 700M1200 614 L1200 700M1460 614 L1460 700"/></g>
-    <path d="M60 900 L210 660 L210 700 L60 940 Z" fill="#CFE2F3"/>
-    <path d="M60 892 L210 652 L210 662 L60 902 Z" fill="#0057A8" opacity=".55"/>
-    <path d="M1660 900 L1520 660 L1520 700 L1660 940 Z" fill="#CFE2F3"/>
-    <path d="M1660 892 L1520 652 L1520 662 L1660 902 Z" fill="#0057A8" opacity=".55"/>
+    <path d="M210 612 L1520 612 L1520 700 L210 700 Z" fill="url(#gWainscot)"/>
+    <rect x="210" y="604" width="1310" height="10" fill="#0B4F86"/>
+    <rect x="210" y="604" width="1310" height="3" fill="#7FC8F4" opacity=".85"/>
+    <path d="M210 608 L1520 608" stroke="#BEE7FF" stroke-width="1.6" opacity=".8" filter="url(#fGlowSm)"/>
+    <g stroke="#2E7CBE" stroke-width="1.2" opacity=".55">
+      <path d="M420 614 L420 700M680 614 L680 700M940 614 L940 700M1200 614 L1200 700M1460 614 L1460 700"/>
+    </g>
+    <g stroke="#FFFFFF" stroke-width="1" opacity=".10">
+      <path d="M424 614 L424 700M684 614 L684 700M944 614 L944 700M1204 614 L1204 700M1464 614 L1464 700"/>
+    </g>
+    <path d="M210 690 L1520 690 L1520 700 L210 700 Z" fill="#062F53" opacity=".65"/>
+    <path d="M210 689 L1520 689" stroke="#5CA8DA" stroke-width="1.4" opacity=".55"/>
+    <!-- ốp chân tường hai bên -->
+    <path d="M60 900 L210 660 L210 700 L60 940 Z" fill="#0A4C82"/>
+    <path d="M60 892 L210 652 L210 662 L60 902 Z" fill="#7FC8F4" opacity=".55"/>
+    <path d="M1660 900 L1520 660 L1520 700 L1660 940 Z" fill="#0A4C82"/>
+    <path d="M1660 892 L1520 652 L1520 662 L1660 902 Z" fill="#7FC8F4" opacity=".55"/>
   </g>
 </g>
 
 <g class="lyr" data-depth="4">
+  <!-- ===== CHÙM SÁNG TRẦN ===== -->
   <g>
-    <g>
-      <path d="M330 132 L580 132 L598 166 L348 166 Z" fill="#DCE5EF" stroke="#B7C5D6" stroke-width="1.5"/>
-      <path d="M338 140 L572 140 L586 160 L350 160 Z" fill="#FFFDF2"/>
-      <rect class="cone" x="348" y="160" width="250" height="400" fill="#FFF3D0" filter="url(#fSoft)"/>
-      <ellipse class="pool" cx="473" cy="838" rx="168" ry="30" fill="#FFF8E2"/>
-    </g>
-    <g>
-      <path d="M700 132 L950 132 L968 166 L718 166 Z" fill="#DCE5EF" stroke="#B7C5D6" stroke-width="1.5"/>
-      <path d="M708 140 L942 140 L956 160 L720 160 Z" fill="#FFFDF2"/>
-      <rect class="cone" x="718" y="160" width="250" height="400" fill="#FFF3D0" filter="url(#fSoft)"/>
-      <ellipse class="pool" cx="843" cy="838" rx="168" ry="30" fill="#FFF8E2"/>
-    </g>
-    <g>
-      <path d="M1070 132 L1320 132 L1338 166 L1088 166 Z" fill="#DCE5EF" stroke="#B7C5D6" stroke-width="1.5"/>
-      <path d="M1078 140 L1312 140 L1326 160 L1090 160 Z" fill="#FFFDF2"/>
-      <rect class="cone" x="1088" y="160" width="250" height="400" fill="#FFF3D0" filter="url(#fSoft)"/>
-      <ellipse class="pool" cx="1213" cy="838" rx="168" ry="30" fill="#FFF8E2"/>
-    </g>
-    <g>
-      <path d="M180 226 L420 226 L442 266 L202 266 Z" fill="#DCE5EF" stroke="#B7C5D6" stroke-width="1.5"/>
-      <path d="M188 234 L412 234 L428 258 L204 258 Z" fill="#FFFDF2"/>
-      <rect class="cone" x="202" y="262" width="240" height="300" fill="#FFF3D0" filter="url(#fSoft)"/>
-      <ellipse class="pool" cx="322" cy="906" rx="160" ry="28" fill="#FFF8E2"/>
-    </g>
-    <g>
-      <path d="M560 226 L800 226 L822 266 L582 266 Z" fill="#DCE5EF" stroke="#B7C5D6" stroke-width="1.5"/>
-      <path d="M568 234 L792 234 L808 258 L584 258 Z" fill="#FFFDF2"/>
-      <rect class="cone" x="582" y="262" width="240" height="300" fill="#FFF3D0" filter="url(#fSoft)"/>
-      <ellipse class="pool" cx="702" cy="906" rx="160" ry="28" fill="#FFF8E2"/>
-    </g>
-    <g>
-      <path d="M940 226 L1180 226 L1202 266 L962 266 Z" fill="#DCE5EF" stroke="#B7C5D6" stroke-width="1.5"/>
-      <path d="M948 234 L1172 234 L1188 258 L964 258 Z" fill="#FFFDF2"/>
-      <rect class="cone" x="962" y="262" width="240" height="300" fill="#FFF3D0" filter="url(#fSoft)"/>
-      <ellipse class="pool" cx="1082" cy="906" rx="160" ry="28" fill="#FFF8E2"/>
-    </g>
-    <g>
-      <path d="M1320 226 L1560 226 L1582 266 L1342 266 Z" fill="#DCE5EF" stroke="#B7C5D6" stroke-width="1.5"/>
-      <path d="M1328 234 L1552 234 L1568 258 L1344 258 Z" fill="#FFFDF2"/>
-      <rect class="cone" x="1342" y="262" width="240" height="300" fill="#FFF3D0" filter="url(#fSoft)"/>
-      <ellipse class="pool" cx="1462" cy="906" rx="160" ry="28" fill="#FFF8E2"/>
-    </g>
+    <path class="cone" d="M348 166 L598 166 L748 700 L136 700 Z" fill="url(#gCone)"/>
+    <ellipse class="pool" cx="452" cy="824" rx="248" ry="46" fill="url(#gPool)"/>
+    <ellipse cx="452" cy="160" rx="168" ry="30" fill="#FFF3CC" opacity=".35" filter="url(#fSoftBig)"/>
+    <path d="M330 132 L580 132 L598 166 L348 166 Z" fill="#D5DFEA" stroke="#A9B9CC" stroke-width="1.4"/>
+    <path d="M340 140 L572 140 L584 160 L352 160 Z" fill="url(#gLamp)"/>
+    <path d="M340 140 L572 140" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+    <ellipse cx="460" cy="150" rx="112" ry="9" fill="#FFFDF0" opacity=".9" filter="url(#fGlow)"/>
+  </g>
+  <g>
+    <path class="cone" d="M718 166 L968 166 L1118 700 L506 700 Z" fill="url(#gCone)"/>
+    <ellipse class="pool" cx="822" cy="824" rx="248" ry="46" fill="url(#gPool)"/>
+    <ellipse cx="822" cy="160" rx="168" ry="30" fill="#FFF3CC" opacity=".35" filter="url(#fSoftBig)"/>
+    <path d="M700 132 L950 132 L968 166 L718 166 Z" fill="#D5DFEA" stroke="#A9B9CC" stroke-width="1.4"/>
+    <path d="M710 140 L942 140 L954 160 L722 160 Z" fill="url(#gLamp)"/>
+    <path d="M710 140 L942 140" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+    <ellipse cx="830" cy="150" rx="112" ry="9" fill="#FFFDF0" opacity=".9" filter="url(#fGlow)"/>
+  </g>
+  <g>
+    <path class="cone" d="M1088 166 L1338 166 L1488 700 L876 700 Z" fill="url(#gCone)"/>
+    <ellipse class="pool" cx="1192" cy="824" rx="248" ry="46" fill="url(#gPool)"/>
+    <ellipse cx="1192" cy="160" rx="168" ry="30" fill="#FFF3CC" opacity=".35" filter="url(#fSoftBig)"/>
+    <path d="M1070 132 L1320 132 L1338 166 L1088 166 Z" fill="#D5DFEA" stroke="#A9B9CC" stroke-width="1.4"/>
+    <path d="M1080 140 L1312 140 L1324 160 L1092 160 Z" fill="url(#gLamp)"/>
+    <path d="M1080 140 L1312 140" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+    <ellipse cx="1200" cy="150" rx="112" ry="9" fill="#FFFDF0" opacity=".9" filter="url(#fGlow)"/>
+  </g>
+
+  <!-- ===== ĐÈN HẮT TƯỜNG PHÍA DƯỚI ===== -->
+  <g>
+    <path class="cone" d="M202 262 L442 262 L560 700 L80 700 Z" fill="url(#gCone)"/>
+    <ellipse class="pool" cx="314" cy="884" rx="228" ry="42" fill="url(#gPool)"/>
+    <path d="M180 226 L420 226 L442 266 L202 266 Z" fill="#D5DFEA" stroke="#A9B9CC" stroke-width="1.4"/>
+    <path d="M188 234 L412 234 L428 258 L204 258 Z" fill="url(#gLamp)"/>
+    <path d="M188 234 L412 234" stroke="#FFFFFF" stroke-width="1.8" opacity=".9"/>
+    <ellipse cx="310" cy="246" rx="102" ry="8" fill="#FFFDF0" opacity=".85" filter="url(#fGlow)"/>
+  </g>
+  <g>
+    <path class="cone" d="M582 262 L822 262 L940 700 L460 700 Z" fill="url(#gCone)"/>
+    <ellipse class="pool" cx="694" cy="884" rx="228" ry="42" fill="url(#gPool)"/>
+    <path d="M560 226 L800 226 L822 266 L582 266 Z" fill="#D5DFEA" stroke="#A9B9CC" stroke-width="1.4"/>
+    <path d="M568 234 L792 234 L808 258 L584 258 Z" fill="url(#gLamp)"/>
+    <path d="M568 234 L792 234" stroke="#FFFFFF" stroke-width="1.8" opacity=".9"/>
+    <ellipse cx="690" cy="246" rx="102" ry="8" fill="#FFFDF0" opacity=".85" filter="url(#fGlow)"/>
+  </g>
+  <g>
+    <path class="cone" d="M962 262 L1202 262 L1320 700 L840 700 Z" fill="url(#gCone)"/>
+    <ellipse class="pool" cx="1074" cy="884" rx="228" ry="42" fill="url(#gPool)"/>
+    <path d="M940 226 L1180 226 L1202 266 L962 266 Z" fill="#D5DFEA" stroke="#A9B9CC" stroke-width="1.4"/>
+    <path d="M948 234 L1172 234 L1188 258 L964 258 Z" fill="url(#gLamp)"/>
+    <path d="M948 234 L1172 234" stroke="#FFFFFF" stroke-width="1.8" opacity=".9"/>
+    <ellipse cx="1070" cy="246" rx="102" ry="8" fill="#FFFDF0" opacity=".85" filter="url(#fGlow)"/>
+  </g>
+  <g>
+    <path class="cone" d="M1342 262 L1582 262 L1640 700 L1220 700 Z" fill="url(#gCone)"/>
+    <ellipse class="pool" cx="1454" cy="884" rx="228" ry="42" fill="url(#gPool)"/>
+    <path d="M1320 226 L1560 226 L1582 266 L1342 266 Z" fill="#D5DFEA" stroke="#A9B9CC" stroke-width="1.4"/>
+    <path d="M1328 234 L1552 234 L1568 258 L1344 258 Z" fill="url(#gLamp)"/>
+    <path d="M1328 234 L1552 234" stroke="#FFFFFF" stroke-width="1.8" opacity=".9"/>
+    <ellipse cx="1450" cy="246" rx="102" ry="8" fill="#FFFDF0" opacity=".85" filter="url(#fGlow)"/>
+  </g>
+
+  <!-- ===== ÁNH SÁNG BAN NGÀY TỪ CỬA SỔ ===== -->
+  <g class="daylight">
+    <path class="cone" d="M1200 430 L1480 430 L1590 704 L1078 704 Z" fill="url(#gConeCool)"/>
+    <ellipse class="pool" cx="1340" cy="760" rx="270" ry="56" fill="#CFEDFF" opacity=".30" filter="url(#fSoftBig)"/>
+    <path d="M1204 430 L1482 430 L1552 640 L1116 640 Z" fill="#EAF9FF" opacity=".10" filter="url(#fSoftBig)"/>
+  </g>
+
+  <!-- ===== BỤI LƠ LỬNG TRONG CHÙM SÁNG ===== -->
+  <g class="dust" fill="#FFFDF2" pointer-events="none">
+    <circle class="mote" cx="332" cy="360" r="2.1" opacity=".55" style="animation-delay:0s"/>
+    <circle class="mote" cx="470" cy="470" r="1.6" opacity=".45" style="animation-delay:-2.4s"/>
+    <circle class="mote" cx="560" cy="300" r="1.9" opacity=".5" style="animation-delay:-4.1s"/>
+    <circle class="mote" cx="388" cy="600" r="1.5" opacity=".4" style="animation-delay:-1.2s"/>
+    <circle class="mote" cx="650" cy="520" r="2.2" opacity=".5" style="animation-delay:-3.3s"/>
+    <circle class="mote" cx="1000" cy="420" r="1.7" opacity=".45" style="animation-delay:-5.1s"/>
+    <circle class="mote" cx="1090" cy="560" r="2" opacity=".5" style="animation-delay:-1.8s"/>
+    <circle class="mote" cx="1370" cy="520" r="1.8" opacity=".55" style="animation-delay:-2.9s"/>
+    <circle class="mote" cx="1300" cy="640" r="2.1" opacity=".45" style="animation-delay:-4.6s"/>
+    <circle class="mote" cx="1440" cy="400" r="1.5" opacity=".5" style="animation-delay:-0.7s"/>
   </g>
 </g>
 
 <g class="lyr" data-depth="9">
 
   <g class="hot" data-n="Điều hòa treo tường" data-d="Daikin 2 chiều · 24.000 BTU/h · điều khiển nhiệt độ phòng thí nghiệm 25°C">
+    <rect x="246" y="128" width="234" height="67" rx="14" fill="#06121F" opacity=".10" filter="url(#fBlurSm)"/>
     <use href="#ac" x="248" y="130" width="230" height="63"/>
     <rect class="hl" x="246" y="128" width="234" height="67" rx="14" fill="none" stroke="#0057A8" stroke-width="3"/>
   </g>
@@ -600,87 +982,193 @@ body.fold .dock{gap:3px; padding:6px}
   </g>
 
   <g class="hot" data-n="Bảng chỉ dẫn lối thoát hiểm" data-d="Đèn EXIT nguồn dự phòng tự động sáng khi mất điện, tuân thủ PCCC">
-    <rect x="700" y="132" width="180" height="42" rx="7" fill="#0F7B3E" stroke="#0B5E2E" stroke-width="2"/>
+    <ellipse cx="790" cy="153" rx="120" ry="38" fill="#4ADE80" opacity=".16" filter="url(#fSoftBig)"/>
+    <rect x="700" y="132" width="180" height="42" rx="7" fill="url(#gGreen)" stroke="#0B5E2E" stroke-width="2"/>
+    <rect x="704" y="136" width="172" height="34" rx="4" fill="none" stroke="#8BF0B0" stroke-width="1" opacity=".45"/>
     <g fill="#FFFFFF"><circle cx="726" cy="153" r="6"/><path d="M726 161 l-4 8 m4 -8 l5 7 m-5 -7 l-6 6"/></g>
     <text x="756" y="162" font-size="21" font-weight="800" fill="#FFFFFF" letter-spacing="1">EXIT</text>
+    <path d="M900 138 h14" stroke="#0B5E2E" stroke-width="4"/>
     <rect class="hl" x="698" y="130" width="184" height="46" rx="9" fill="none" stroke="#ED1C24" stroke-width="3"/>
   </g>
 
+  <!-- bảng số phòng -->
+  <g class="hot" data-n="Biển số phòng" data-d="Phòng thí nghiệm 402 · Khu thực hành Robot và Tự động hoá">
+    <rect x="920" y="136" width="112" height="34" rx="6" fill="#0B3A63" stroke="#0A548C" stroke-width="2"/>
+    <rect x="924" y="140" width="104" height="26" rx="3" fill="none" stroke="#7FC8F4" stroke-width="1" opacity=".5"/>
+    <text x="976" y="159" text-anchor="middle" font-size="15" font-weight="800" fill="#EAF6FF" letter-spacing="2">P.402</text>
+    <rect class="hl" x="916" y="132" width="120" height="42" rx="8" fill="none" stroke="#0057A8" stroke-width="3"/>
+  </g>
+
   <g class="hot" data-n="Bảng tên phòng thí nghiệm" data-d="Đơn vị trực thuộc Khoa công nghệ Cơ khí, Trường Đại học Công Thương TP.HCM">
-    <g filter="url(#fDrop)">
-      <rect x="614" y="196" width="532" height="288" rx="12" fill="url(#gBoard)" stroke="#0057A8" stroke-width="7"/>
-      <rect x="630" y="212" width="500" height="256" rx="7" fill="none" stroke="#C9DCEC" stroke-width="2"/>
+    <ellipse cx="830" cy="260" rx="300" ry="150" fill="#CDEBFF" opacity=".20" filter="url(#fSoftBig)"/>
+    <g filter="url(#fDropLg)">
+      <rect x="614" y="196" width="532" height="288" rx="14" fill="url(#gBoard)" stroke="url(#gBlue)" stroke-width="7"/>
     </g>
+    <rect x="622" y="204" width="516" height="272" rx="10" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity=".9"/>
+    <rect x="630" y="212" width="500" height="256" rx="7" fill="none" stroke="#BFD6EA" stroke-width="1.5"/>
+    <rect x="630" y="212" width="500" height="256" rx="7" fill="url(#gGlassShine)" opacity=".10"/>
     <use href="#hut" x="756" y="222" width="148" height="148"/>
     <text x="830" y="398" text-anchor="middle" font-size="25" font-weight="800" fill="#0057A8" letter-spacing="3">PHÒNG THÍ NGHIỆM</text>
+    <path d="M676 408 h308" stroke="#C9DCEC" stroke-width="1.5"/>
     <text x="830" y="424" text-anchor="middle" font-size="15.5" font-weight="700" fill="#5B6B80" letter-spacing="1.6">ROBOT · TỰ ĐỘNG HOÁ · ĐIỆN TỬ</text>
     <g>
-      <rect x="700" y="438" width="96" height="20" rx="10" fill="#0057A8"/>
+      <rect x="700" y="438" width="96" height="20" rx="10" fill="url(#gBlue)"/>
+      <rect x="700" y="438" width="96" height="8" rx="4" fill="#FFFFFF" opacity=".18"/>
       <text x="748" y="452" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff" letter-spacing="1">HỘI THẢO</text>
-      <rect x="806" y="438" width="96" height="20" rx="10" fill="#E4EEF8" stroke="#B9D2E8"/>
+      <rect x="806" y="438" width="96" height="20" rx="10" fill="#EAF2FA" stroke="#B9D2E8"/>
       <text x="854" y="452" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0057A8" letter-spacing="1">ĐỒ ÁN</text>
-      <rect x="912" y="438" width="88" height="20" rx="10" fill="#ED1C24"/>
+      <rect x="912" y="438" width="88" height="20" rx="10" fill="url(#gRed)"/>
+      <rect x="912" y="438" width="88" height="8" rx="4" fill="#FFFFFF" opacity=".18"/>
       <text x="956" y="452" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff" letter-spacing="1">THỰC HÀNH</text>
     </g>
-    <rect class="hl" x="610" y="192" width="540" height="296" rx="14" fill="none" stroke="#ED1C24" stroke-width="3"/>
+    <g fill="#8FA2B8" opacity=".65">
+      <circle cx="626" cy="208" r="2.4"/><circle cx="1134" cy="208" r="2.4"/><circle cx="626" cy="472" r="2.4"/><circle cx="1134" cy="472" r="2.4"/>
+    </g>
+    <rect class="hl" x="610" y="192" width="540" height="296" rx="16" fill="none" stroke="#ED1C24" stroke-width="3"/>
   </g>
 
   <g class="hot" data-n="Bảng nội quy an toàn lao động" data-d="5 điều bắt buộc trong phòng thí nghiệm của HUT">
     <g filter="url(#fDropSm)">
-      <rect x="250" y="200" width="330" height="264" rx="10" fill="#FFFFFF" stroke="#0057A8" stroke-width="5"/>
+      <rect x="250" y="200" width="330" height="264" rx="10" fill="url(#gBoard)" stroke="#0057A8" stroke-width="5"/>
     </g>
-    <rect x="262" y="212" width="306" height="30" rx="6" fill="#0057A8"/>
+    <rect x="262" y="212" width="306" height="30" rx="6" fill="url(#gBlue)"/>
+    <rect x="262" y="212" width="306" height="9" rx="4" fill="#FFFFFF" opacity=".16"/>
     <text x="415" y="233" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" letter-spacing="1.4">AN TOÀN LAO ĐỘNG</text>
+    <g stroke="#E4ECF5" stroke-width="1"><path d="M270 247 h298M270 281 h298M270 315 h298M270 349 h298M270 383 h298"/></g>
     <g font-size="13" fill="#12304F">
-      <g transform="translate(276 262)"><circle r="9" fill="#ED1C24"/><text y="4.5" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+      <g transform="translate(278 262)"><circle r="9" fill="url(#gRed)"/><circle r="9" fill="none" stroke="#B80E16" stroke-width="1"/><text y="4.5" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
         <text x="18" y="5">Mặc đồ phòng thí nghiệm</text></g>
-      <g transform="translate(276 296)"><circle r="9" fill="#ED1C24"/><text y="4.5" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+      <g transform="translate(278 296)"><circle r="9" fill="url(#gRed)"/><circle r="9" fill="none" stroke="#B80E16" stroke-width="1"/><text y="4.5" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
         <text x="18" y="5">Đeo kính bảo hộ khi hàn</text></g>
-      <g transform="translate(276 330)"><circle r="9" fill="#ED1C24"/><text y="4.5" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+      <g transform="translate(278 330)"><circle r="9" fill="url(#gRed)"/><circle r="9" fill="none" stroke="#B80E16" stroke-width="1"/><text y="4.5" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
         <text x="18" y="5">Ngắt nguồn trước khi sửa</text></g>
-      <g transform="translate(276 364)"><circle r="9" fill="#ED1C24"/><text y="4.5" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
+      <g transform="translate(278 364)"><circle r="9" fill="url(#gRed)"/><circle r="9" fill="none" stroke="#B80E16" stroke-width="1"/><text y="4.5" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
         <text x="18" y="5">Không ăn uống trong lab</text></g>
-      <g transform="translate(276 398)"><circle r="9" fill="#ED1C24"/><text y="4.5" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
+      <g transform="translate(278 398)"><circle r="9" fill="url(#gRed)"/><circle r="9" fill="none" stroke="#B80E16" stroke-width="1"/><text y="4.5" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
         <text x="18" y="5">Biết vị trí bình chữa cháy</text></g>
     </g>
-    <g transform="translate(276 424)"><rect width="278" height="26" rx="6" fill="#E4EEF8"/>
-      <text x="139" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#0057A8" letter-spacing=".6">KHOA CÔNG NGHỆ CƠ KHÍ · HUIT</text></g>
+    <g transform="translate(278 424)"><rect width="274" height="26" rx="6" fill="#E4EEF8"/>
+      <rect width="274" height="26" rx="6" fill="none" stroke="#C4D9EC"/>
+      <text x="137" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#0057A8" letter-spacing=".6">KHOA CÔNG NGHỆ CƠ KHÍ · HUIT</text></g>
     <rect class="hl" x="246" y="196" width="338" height="272" rx="12" fill="none" stroke="#ED1C24" stroke-width="3"/>
   </g>
 
   <g class="hot" data-n="Cửa sổ kính hoá năng" data-d="Kính 2 lớp chống nóng, giữ nhiệt độ phòng ổn định cho linh kiện điện tử">
-    <rect x="1180" y="196" width="316" height="250" rx="8" fill="#B8C7D8" stroke="#9AA9BE" stroke-width="3"/>
-    <rect class="scr winlight" x="1190" y="206" width="296" height="230" fill="url(#gSky)"/>
-    <path d="M1190 300 h296" stroke="#A8C4D8" stroke-width="2"/>
-    <path class="scanline" d="M1190 212 h296" stroke="#FFFFFF" stroke-width="26" opacity=".38"/>
-    <g stroke="#9AA9BE" stroke-width="5">
-      <path d="M1338 206 v230M1190 320 h296"/></g>
-    <path class="cone" d="M1190 436 L1486 436 L1560 700 L1120 700 Z" fill="#EAF6FF" filter="url(#fSoft)" opacity=".5"/>
-    <rect x="1170" y="440" width="336" height="10" rx="4" fill="#C4D2E1"/>
+    <ellipse cx="1338" cy="320" rx="210" ry="160" fill="#CDEBFF" opacity=".22" filter="url(#fSoftBig)"/>
+    <g filter="url(#fDropLg)">
+      <rect x="1170" y="188" width="336" height="266" rx="10" fill="url(#gSteel)" stroke="#7E90A6" stroke-width="2"/>
+    </g>
+    <rect x="1180" y="196" width="316" height="250" rx="7" fill="#7E90A6"/>
+    <g clip-path="url(#cWindow)">
+      <g class="sky-day">
+        <rect x="1190" y="206" width="296" height="230" fill="url(#gSky)"/>
+        <circle cx="1416" cy="252" r="42" fill="#FFF8DA" opacity=".85" filter="url(#fGlow)"/>
+        <circle cx="1416" cy="252" r="20" fill="#FFFFFF" opacity=".8"/>
+        <g fill="#FFFFFF" opacity=".62" filter="url(#fBlurSm)">
+          <ellipse cx="1250" cy="254" rx="40" ry="13"/><ellipse cx="1284" cy="246" rx="30" ry="12"/>
+          <ellipse cx="1320" cy="276" rx="34" ry="10" opacity=".55"/>
+          <ellipse cx="1380" cy="232" rx="26" ry="9" opacity=".6"/>
+        </g>
+        <g fill="#46799C" opacity=".45">
+          <path d="M1190 382 h18 v-24 h20 v24 h14 v-38 h22 v38 h16 v-18 h24 v18 h18 v-30 h20 v30 h20 v-22 h22 v22 h18 v-34 h24 v34 h20 v-16 h22 v16 h18 v54 h-296 z"/>
+        </g>
+        <path d="M1190 392 h296 v44 h-296 z" fill="#7FB2D2" opacity=".30"/>
+        <g stroke="#7FB2D2" stroke-width="1" opacity=".35">
+          <path d="M1190 404 h296M1190 418 h296M1190 432 h296"/>
+        </g>
+      </g>
+      <g class="night-sky" opacity="0">
+        <rect x="1190" y="206" width="296" height="230" fill="url(#gSkyNight)"/>
+        <g fill="#EAF6FF">
+          <circle cx="1230" cy="236" r="1.4"/><circle cx="1268" cy="220" r="1"/><circle cx="1310" cy="246" r="1.6"/>
+          <circle cx="1360" cy="228" r="1"/><circle cx="1420" cy="248" r="1.4"/><circle cx="1452" cy="220" r="1"/>
+          <circle cx="1288" cy="282" r="1.2"/><circle cx="1388" cy="278" r="1"/><circle cx="1440" cy="300" r="1.4"/>
+        </g>
+        <circle cx="1420" cy="252" r="26" fill="#DCEBFF" opacity=".9"/>
+        <circle cx="1412" cy="246" r="22" fill="#0B2542" opacity=".85"/>
+        <g fill="#3E6E96" opacity=".75">
+          <path d="M1190 392 h22 v-32 h18 v32 h16 v-20 h22 v20 h18 v-40 h20 v40 h20 v-24 h24 v24 h18 v-14 h20 v14 h18 v-30 h24 v30 h20 v-18 h22 v18 h18 v44 h-296 z"/>
+        </g>
+        <g fill="#FFE9A8">
+          <rect x="1236" y="368" width="5" height="6" opacity=".8"/><rect x="1252" y="380" width="5" height="6" opacity=".55"/>
+          <rect x="1318" y="356" width="5" height="6" opacity=".85"/><rect x="1378" y="372" width="5" height="6" opacity=".6"/>
+          <rect x="1432" y="360" width="5" height="6" opacity=".8"/><rect x="1458" y="382" width="5" height="6" opacity=".5"/>
+        </g>
+      </g>
+      <path d="M1190 206 L1486 206 L1292 436 L1190 436 Z" fill="url(#gGlassShine)" opacity=".30"/>
+      <path d="M1190 206 L1258 206 L1190 300 Z" fill="#FFFFFF" opacity=".18"/>
+      <path d="M1470 206 L1486 206 L1486 240 Z" fill="#FFFFFF" opacity=".14"/>
+      <path d="M1190 206 h296" stroke="#FFFFFF" stroke-width="2" opacity=".55"/>
+      <path class="scanline" d="M1190 212 h296" stroke="#FFFFFF" stroke-width="26" opacity=".16"/>
+    </g>
+    <g stroke="#8497AD" stroke-width="5">
+      <path d="M1338 206 v230M1190 320 h296"/>
+    </g>
+    <g stroke="#C7D5E4" stroke-width="1.4" opacity=".7">
+      <path d="M1341 206 v230M1190 323 h296"/>
+    </g>
+    <rect x="1176" y="200" width="324" height="242" rx="5" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".4"/>
+    <g filter="url(#fDropSm)">
+      <rect x="1158" y="440" width="360" height="14" rx="5" fill="url(#gSteel)" stroke="#8497AD" stroke-width="1.5"/>
+    </g>
+    <path d="M1158 446 h360" stroke="#FFFFFF" stroke-width="2" opacity=".55"/>
+    <path d="M1170 454 h336" stroke="#06121F" stroke-width="3" opacity=".12" filter="url(#fBlurSm)"/>
     <rect class="hl" x="1176" y="192" width="324" height="258" rx="10" fill="none" stroke="#0057A8" stroke-width="3"/>
   </g>
 
   <g class="hot" data-n="Tủ điện phòng thí nghiệm" data-d="Nguồn 220V/50Hz · ổ cắm ổn định điện áp cho bàn thí nghiệm, có cầu dao tổng và nút dừng khẩn">
-    <rect x="258" y="486" width="214" height="126" rx="8" fill="#EDF2F8" stroke="#9AA9BE" stroke-width="2.5"/>
-    <rect x="272" y="500" width="186" height="60" rx="5" fill="#33445C"/>
-    <g><rect x="284" y="514" width="26" height="16" rx="3" fill="#5B6C84"/><rect x="322" y="514" width="26" height="16" rx="3" fill="#5B6C84"/>
-       <rect x="360" y="514" width="26" height="16" rx="3" fill="#5B6C84"/><rect x="398" y="514" width="26" height="16" rx="3" fill="#5B6C84"/></g>
-    <g fill="#38BDF8"><circle class="led" cx="292" cy="550" r="5"/><circle class="led" cx="330" cy="550" r="5" opacity=".7"/>
+    <g filter="url(#fDropSm)">
+      <rect x="258" y="486" width="214" height="126" rx="9" fill="url(#gMetal)" stroke="#8FA2B8" stroke-width="2.5"/>
+    </g>
+    <rect x="266" y="494" width="198" height="110" rx="5" fill="url(#gBenchBody)" stroke="#AFBFD2" stroke-width="1.5"/>
+    <rect x="272" y="500" width="186" height="62" rx="5" fill="url(#gDarkSteel)"/>
+    <rect x="272" y="500" width="186" height="7" rx="3.5" fill="#8FA2B8" opacity=".5"/>
+    <g>
+      <rect x="284" y="514" width="26" height="16" rx="3" fill="#5B6C84"/><rect x="322" y="514" width="26" height="16" rx="3" fill="#5B6C84"/>
+      <rect x="360" y="514" width="26" height="16" rx="3" fill="#5B6C84"/><rect x="398" y="514" width="26" height="16" rx="3" fill="#5B6C84"/>
+    </g>
+    <g fill="#2B3A4E">
+      <rect x="288" y="517" width="18" height="4" rx="2"/><rect x="326" y="517" width="18" height="4" rx="2"/>
+      <rect x="364" y="517" width="18" height="4" rx="2"/><rect x="402" y="517" width="18" height="4" rx="2"/>
+    </g>
+    <g fill="#38BDF8"><circle class="led" cx="292" cy="550" r="5" filter="url(#fGlowSm)"/><circle class="led" cx="330" cy="550" r="5" opacity=".7"/>
       <circle class="led" cx="368" cy="550" r="5" opacity=".5"/></g>
-    <circle cx="434" cy="550" r="13" fill="#ED1C24"/><rect x="432" y="540" width="4" height="13" rx="2" fill="#fff"/>
-    <text x="365" y="596" text-anchor="middle" font-size="11" font-weight="700" fill="#5B6B80">TỦ ĐIỆN CHÍNH · 220V</text>
+    <circle cx="434" cy="550" r="13" fill="url(#gRed)" stroke="#A50B13" stroke-width="1.5"/>
+    <circle cx="434" cy="550" r="9" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".35"/>
+    <rect x="432" y="540" width="4" height="13" rx="2" fill="#fff"/>
+    <rect x="280" y="572" width="44" height="16" rx="3" fill="#FFF3C4" stroke="#E0B94E" stroke-width="1"/>
+    <path d="M292 585 l4 -7 l4 7 z" fill="#C98A00"/><path d="M296 578 v4" stroke="#FFF3C4" stroke-width="1.4"/>
+    <text x="340" y="585" font-size="9" font-weight="700" fill="#5B6B80">DỪNG KHẨN CẤP</text>
+    <text x="365" y="604" text-anchor="middle" font-size="11" font-weight="800" fill="#41566E" letter-spacing=".4">TỦ ĐIỆN CHÍNH · 220V</text>
+    <path d="M280 488 h24" stroke="#FFFFFF" stroke-width="1.5" opacity=".7"/>
     <rect class="hl" x="254" y="482" width="222" height="134" rx="10" fill="none" stroke="#0057A8" stroke-width="3"/>
   </g>
 
+  <!-- ống dẫn điện trên tường -->
+  <g fill="none" stroke="#A9BACC" stroke-width="3" opacity=".75">
+    <path d="M258 612 L258 660 L128 660"/>
+    <path d="M472 612 L472 652 L602 652 L602 700"/>
+    <path d="M1060 592 L1060 560 L1180 560"/>
+  </g>
+  <g fill="#7E90A6">
+    <rect x="252" y="606" width="12" height="8" rx="2"/><rect x="466" y="604" width="12" height="8" rx="2"/><rect x="596" y="694" width="12" height="8" rx="2"/>
+  </g>
+
   <g class="hot" data-n="Bảng tên giảng viên phụ trách" data-d="Niêm yết theo quy định của Trường Đại học Công Thương TP.HCM">
-    <rect x="1060" y="464" width="200" height="128" rx="8" fill="#FFFFFF" stroke="#C3CFDE" stroke-width="2.5"/>
-    <rect x="1060" y="464" width="200" height="26" rx="8" fill="#0057A8"/>
-    <rect x="1060" y="482" width="200" height="8" fill="#0057A8"/>
+    <g filter="url(#fDropSm)">
+      <rect x="1060" y="464" width="200" height="128" rx="9" fill="url(#gBoard)" stroke="#9EB2C8" stroke-width="2"/>
+    </g>
+    <path d="M1060 473 a9 9 0 0 1 9 -9 h182 a9 9 0 0 1 9 9 v13 h-200 z" fill="url(#gBlue)"/>
+    <rect x="1063" y="467" width="194" height="7" rx="3.5" fill="#FFFFFF" opacity=".16"/>
     <text x="1160" y="482" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff" letter-spacing="1">PHỤ TRÁCH PHÒNG</text>
-    <use href="#hut" x="1082" y="498" width="50" height="50"/>
-    <text x="1142" y="514" font-size="11.5" font-weight="700" fill="#12304F">ThS. PHONGCODIENTU</text>
+    <use href="#hut" x="1080" y="498" width="52" height="52"/>
+    <text x="1142" y="514" font-size="11.5" font-weight="800" fill="#12304F">ThS. PHONGCODIENTU</text>
     <text x="1142" y="532" font-size="10.5" fill="#5B6B80">Khoa công nghệ Cơ khí</text>
     <g stroke="#DCE4EE" stroke-width="1.4"><path d="M1074 556 h172M1074 574 h172"/></g>
+    <g fill="#6B7F96" font-size="9" font-weight="700">
+      <text x="1074" y="568">PHÒNG 402</text><text x="1246" y="568" text-anchor="end">8:00 – 17:00</text>
+    </g>
+    <circle cx="1228" cy="549" r="3" fill="#16A34A" filter="url(#fGlowSm)"/>
     <rect class="hl" x="1056" y="460" width="208" height="136" rx="10" fill="none" stroke="#0057A8" stroke-width="3"/>
   </g>
 </g>
@@ -784,53 +1272,117 @@ body.fold .dock{gap:3px; padding:6px}
 </g>
 
 <g class="lyr" data-depth="22">
-  <ellipse cx="800" cy="922" rx="330" ry="26" fill="#12304F" opacity=".16"/>
-  <path d="M492 792 L1108 792 L1146 762 L454 762 Z" fill="url(#gBenchTop)" stroke="#C3CFDE" stroke-width="2"/>
-  <rect x="454" y="792" width="692" height="18" rx="4" fill="#C8D4E2"/>
-  <path d="M470 810 h660 l-12 108 h-636 z" fill="#E8EEF6" stroke="#C3CFDE" stroke-width="2"/>
-  <g fill="#DCE4EE"><rect x="530" y="826" width="200" height="34" rx="5"/><rect x="760" y="826" width="200" height="34" rx="5"/>
-    <rect x="990" y="826" width="120" height="34" rx="5"/></g>
-  <g fill="#9AA9BE"><rect x="600" y="840" width="60" height="6" rx="3"/><rect x="830" y="840" width="60" height="6" rx="3"/>
-    <rect x="1020" y="840" width="60" height="6" rx="3"/></g>
+  <!-- bóng đổ của bàn trung tâm -->
+  <ellipse cx="800" cy="928" rx="358" ry="30" fill="#06121F" opacity=".34" filter="url(#fSoft)"/>
+  <ellipse cx="800" cy="906" rx="300" ry="18" fill="#000" opacity=".20" filter="url(#fSoft)"/>
+
+  <!-- mặt bàn -->
+  <path d="M492 792 L1108 792 L1146 762 L454 762 Z" fill="url(#gBenchTop)" stroke="#A9BACD" stroke-width="2"/>
+  <path d="M454 762 L1146 762" stroke="#FFFFFF" stroke-width="2.4" opacity=".85"/>
+  <path d="M492 792 L1108 792 L1108 802 L492 802 Z" fill="#B7C6D8"/>
+  <path d="M496 795 L1104 795" stroke="#FFFFFF" stroke-width="1.2" opacity=".55"/>
+
+  <!-- thân bàn -->
+  <path d="M470 810 h660 l-12 108 h-636 z" fill="url(#gBenchBody)" stroke="#A9BACD" stroke-width="2"/>
+  <path d="M472 812 h656" stroke="#FFFFFF" stroke-width="2" opacity=".7"/>
+  <g fill="url(#gDrawer)" stroke="#B7C6D8" stroke-width="1.4">
+    <rect x="500" y="824" width="200" height="32" rx="5"/><rect x="712" y="824" width="200" height="32" rx="5"/>
+    <rect x="924" y="824" width="190" height="32" rx="5"/>
+    <rect x="500" y="866" width="200" height="34" rx="5"/><rect x="712" y="866" width="200" height="34" rx="5"/>
+    <rect x="924" y="866" width="190" height="34" rx="5"/>
+  </g>
+  <g fill="#96A8BD">
+    <rect x="568" y="839" width="64" height="6" rx="3"/><rect x="780" y="839" width="64" height="6" rx="3"/><rect x="990" y="839" width="64" height="6" rx="3"/>
+    <rect x="568" y="881" width="64" height="6" rx="3"/><rect x="780" y="881" width="64" height="6" rx="3"/><rect x="990" y="881" width="64" height="6" rx="3"/>
+  </g>
+  <g fill="#FFFFFF" opacity=".5">
+    <rect x="501" y="825" width="198" height="3" rx="1.5"/><rect x="713" y="825" width="198" height="3" rx="1.5"/><rect x="925" y="825" width="188" height="3" rx="1.5"/>
+  </g>
+  <path d="M482 918 h636 l-5 12 h-626 z" fill="#7E90A6"/>
+  <path d="M486 916 h628" stroke="#38BDF8" stroke-width="3" opacity=".7" filter="url(#fGlow)"/>
+  <path d="M486 916 h628" stroke="#C9F0FF" stroke-width="1.2" opacity=".9"/>
+  <text x="800" y="902" text-anchor="middle" font-size="8" font-weight="800" fill="#7E90A6" letter-spacing="2.4" opacity=".8">HUT · LAB 402</text>
+
+  <!-- ánh sáng màn hình hắt xuống mặt bàn -->
+  <ellipse cx="640" cy="790" rx="110" ry="20" fill="#7EC8FF" opacity=".14" filter="url(#fSoftBig)"/>
 
   <g class="hot" data-n="Máy tính xách tay của lớp" data-d="Màn hình đang hiển thị mô hình robot và mã nguồn do sinh viên viết">
     <g filter="url(#fDrop)">
-      <path d="M540 706 h172 l14 78 h-200 z" fill="#2B3A4E"/>
+      <path d="M540 706 h172 l14 78 h-200 z" fill="#22344B"/>
+      <path d="M546 711 h160 l12 68 h-184 z" fill="#0B1826"/>
       <path class="scr" d="M548 714 h156 l11 62 h-178 z" fill="url(#gScreen)"/>
     </g>
+    <rect x="548" y="714" width="156" height="16" fill="url(#gGlassShine)" opacity=".18"/>
     <use href="#hut" x="576" y="720" width="40" height="40"/>
     <g fill="#7EC8FF" opacity=".9">
       <rect x="624" y="728" width="52" height="6" rx="3"/><rect x="624" y="740" width="34" height="5" rx="2.5" opacity=".7"/>
       <rect x="556" y="756" width="30" height="5" rx="2.5" opacity=".6"/>
       <rect x="592" y="756" width="48" height="5" rx="2.5" opacity=".45"/>
+      <rect x="660" y="756" width="28" height="5" rx="2.5" opacity=".5"/>
     </g>
-    <path d="M520 784 h212 l14 18 h-240 z" fill="#46596F"/>
+    <g class="scanline"><rect x="548" y="714" width="156" height="12" fill="#7EC8FF" opacity=".14"/></g>
+    <path d="M520 784 h212 l14 18 h-240 z" fill="url(#gDarkSteel)"/>
+    <path d="M520 784 h212 l2 5 h-216 z" fill="#7E90A6"/>
     <path d="M600 786 h52 l4 8 h-60 z" fill="#5B6C84"/>
+    <g fill="#33445C"><rect x="536" y="789" width="44" height="4" rx="2"/><rect x="588" y="789" width="24" height="4" rx="2"/></g>
+    <path d="M542 700 h168" stroke="#8FA2B8" stroke-width="2" opacity=".5"/>
     <rect class="hl" x="512" y="700" width="230" height="108" rx="8" fill="none" stroke="#0057A8" stroke-width="3"/>
   </g>
 
   <g id="heroHome">
-    <ellipse cx="900" cy="828" rx="78" ry="18" fill="none" stroke="#0057A8"
-             stroke-width="2.5" stroke-dasharray="7 8" opacity=".45"/>
+    <ellipse cx="900" cy="828" rx="78" ry="18" fill="none" stroke="#38BDF8"
+             stroke-width="2.5" stroke-dasharray="7 8" opacity=".55"/>
+    <ellipse cx="900" cy="828" rx="58" ry="12" fill="#38BDF8" opacity=".08"/>
   </g>
   <g id="heroShadow"></g>
 
   <g class="hot" data-n="Breadboard và dây nối" data-d="Mạch thử nhanh không cần hàn, kết nối cảm biến với vi điều khiển">
     <g transform="translate(1040 756)">
-      <rect width="112" height="34" rx="4" fill="#F2F7FD" stroke="#C3CFDE" stroke-width="1.6"/>
+      <rect x="-2" y="2" width="112" height="34" rx="4" fill="#06121F" opacity=".15" filter="url(#fBlurSm)"/>
+      <rect width="112" height="34" rx="4" fill="#F6FAFE" stroke="#B7C6D8" stroke-width="1.6"/>
+      <rect width="112" height="6" rx="3" fill="#FFFFFF" opacity=".7"/>
       <g fill="#C9D6E4"><circle cx="10" cy="9" r="1.8"/><circle cx="26" cy="9" r="1.8"/><circle cx="42" cy="9" r="1.8"/><circle cx="58" cy="9" r="1.8"/>
         <circle cx="74" cy="9" r="1.8"/><circle cx="90" cy="9" r="1.8"/><circle cx="10" cy="17" r="1.8"/><circle cx="26" cy="17" r="1.8"/>
         <circle cx="42" cy="17" r="1.8"/><circle cx="58" cy="17" r="1.8"/><circle cx="74" cy="17" r="1.8"/><circle cx="90" cy="17" r="1.8"/></g>
       <path d="M18 12 C30 2 46 2 56 10" stroke="#ED1C24" stroke-width="2.4" fill="none"/>
       <path d="M40 14 C52 4 70 6 82 14" stroke="#0F7B3E" stroke-width="2.4" fill="none"/>
+      <circle cx="56" cy="10" r="2" fill="#ED1C24"/><circle cx="82" cy="14" r="2" fill="#0F7B3E"/>
       <rect class="hl" x="-6" y="-6" width="124" height="46" rx="8" fill="none" stroke="#0057A8" stroke-width="3"/>
     </g>
+    <path d="M1036 774 C1010 784 992 770 966 772" stroke="#ED1C24" stroke-width="2" fill="none" opacity=".8"/>
   </g>
+
+  <!-- sổ tay + bút -->
+  <g class="hot" data-n="Sổ tay thực hành" data-d="Ghi chép kết quả đo, sơ đồ mạch và nhật ký thí nghiệm của nhóm">
+    <g transform="translate(922 746) rotate(-4)">
+      <rect width="110" height="42" rx="3" fill="#06121F" opacity=".14" filter="url(#fBlurSm)"/>
+      <rect width="110" height="42" rx="3" fill="#FFFDF7" stroke="#C9D6E4" stroke-width="1.2"/>
+      <path d="M14 0 v42" stroke="#EFD3D3" stroke-width="1.2"/>
+      <g stroke="#BED2E4" stroke-width="1"><path d="M22 10 h76M22 18 h68M22 26 h76M22 34 h54"/></g>
+      <path d="M0 0 h110" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+    <g transform="translate(1010 760) rotate(-28)">
+      <rect x="-2" y="-2" width="40" height="7" rx="3.5" fill="#06121F" opacity=".12"/>
+      <rect width="38" height="6" rx="3" fill="#0057A8"/>
+      <path d="M38 0 l8 3 l-8 3 z" fill="#D9E4F0"/>
+      <path d="M42 2 l3 1 l-3 1 z" fill="#22344B"/>
+    </g>
+    <rect class="hl" x="916" y="738" width="132" height="60" rx="8" fill="none" stroke="#0057A8" stroke-width="3"/>
+  </g>
+
+  <!-- cốc HUT + hơi nước -->
   <g>
-    <path d="M470 764 h64 v26 a6 6 0 0 1 -6 6 h-52 a6 6 0 0 1 -6 -6 z" fill="#FFFFFF" stroke="#9AA9BE" stroke-width="2"/>
-    <path d="M534 770 c16 0 16 18 0 18" fill="none" stroke="#9AA9BE" stroke-width="2.4"/>
-    <text x="502" y="782" font-size="11" font-weight="800" fill="#0057A8" text-anchor="middle">HUT</text>
-    <path d="M476 764 h52 v-8 a6 6 0 0 0 -6 -6 h-40 a6 6 0 0 0 -6 6 z" fill="#E8EEF6" stroke="#9AA9BE" stroke-width="2"/>
+    <ellipse cx="502" cy="792" rx="38" ry="6" fill="#06121F" opacity=".18" filter="url(#fBlurSm)"/>
+    <path d="M470 764 h64 v26 a6 6 0 0 1 -6 6 h-52 a6 6 0 0 1 -6 -6 z" fill="#FFFFFF" stroke="#A9BACC" stroke-width="2"/>
+    <path d="M534 770 c16 0 16 18 0 18" fill="none" stroke="#A9BACC" stroke-width="2.4"/>
+    <path d="M476 764 h52 v-8 a6 6 0 0 0 -6 -6 h-40 a6 6 0 0 0 -6 6 z" fill="#E8EEF6" stroke="#A9BACC" stroke-width="2"/>
+    <rect x="476" y="768" width="52" height="5" rx="2.5" fill="#EDF3FA"/>
+    <text x="502" y="786" font-size="11" font-weight="800" fill="#0057A8" text-anchor="middle">HUT</text>
+    <path d="M470 764 L534 764" stroke="#FFFFFF" stroke-width="1.4" opacity=".8"/>
+    <g class="steam" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".55">
+      <path d="M492 748 q-6 -8 0 -16 q6 -8 0 -14"/>
+      <path d="M510 752 q-6 -8 0 -16 q6 -8 0 -12"/>
+    </g>
   </g>
 </g>
 
@@ -841,7 +1393,16 @@ body.fold .dock{gap:3px; padding:6px}
   <path d="M60 940 h1600" stroke="#B4C1D2" stroke-width="3"/>
 </g>
 
-<rect class="night-tint" x="0" y="86" width="1600" height="892" fill="#0A1E3A" pointer-events="none"/>
+<rect x="0" y="86" width="1600" height="892" fill="url(#gGrade)" pointer-events="none"/>
+<rect class="night-tint" x="0" y="86" width="1600" height="892" fill="url(#gNightTint)" pointer-events="none"/>
+<g class="night-fx" opacity="0" pointer-events="none">
+  <!-- ánh trăng hắt qua cửa sổ -->
+  <path d="M1190 470 L1486 470 L1566 726 L1096 726 Z" fill="url(#gConeCool)" opacity=".30" filter="url(#fSoftBig)"/>
+  <ellipse cx="1332" cy="742" rx="256" ry="48" fill="#A6CDF4" opacity=".16" filter="url(#fSoftBig)"/>
+  <!-- ánh sáng màn hình -->
+  <ellipse cx="640" cy="778" rx="122" ry="26" fill="#6EC4FF" opacity=".20" filter="url(#fSoftBig)"/>
+  <ellipse cx="1140" cy="790" rx="80" ry="20" fill="#5AB8F0" opacity=".14" filter="url(#fSoftBig)"/>
+</g>
 <path d="M0 0 h1600 v1000 H0 z" fill="url(#gVig)" pointer-events="none"/>
 </svg>
 <div class="overlay" id="overlay"></div>
@@ -973,11 +1534,11 @@ body.fold .dock{gap:3px; padding:6px}
 .mr-root[data-eyes="wink"] .mr-eye-L .mr-eye-line,
 .mr-root[data-eyes="heart"] .mr-eye-heart{opacity:1}
 .mr-root[data-eyes="wide"] .mr-eye{transform:scale(1.16)}
-.mr-root .mr-mouth{fill:var(--mr-visor); transition:transform .18s cubic-bezier(.16,1,.3,1)}
+.mr-root .mr-mouth{fill:#8FD6FF; filter:drop-shadow(0 0 4px rgba(56,189,248,.75)); transition:transform .18s cubic-bezier(.16,1,.3,1)}
 .mr-root .mr-ball{fill:var(--mr-cyan); animation:mrPulse 1.9s ease-in-out infinite}
 .mr-root .mr-metal-stop{stop-color:var(--mr-metal-2)}
 .mr-root .mr-led{fill:var(--mr-cyan); animation:mrLed 2.2s ease-in-out infinite}
-.mr-root .mr-scan{stroke:rgba(45,120,200,.35); stroke-width:2; stroke-linecap:round}
+.mr-root .mr-scan{stroke:rgba(125,211,252,.55); stroke-width:2; stroke-linecap:round; filter:drop-shadow(0 0 3px rgba(56,189,248,.6))}
 
 @keyframes mrBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes mrHop{
@@ -1087,14 +1648,16 @@ body.fold .dock{gap:3px; padding:6px}
    * ======================================================================== */
   var uid = 0;
   function markup(gradId){
+    var vId = gradId + "-visor", lId = gradId + "-leg", cId = gradId + "-core", gId = gradId + "-glow";
     function eye(side, x){
       return '<g class="mr-eye mr-eye-' + side + '" transform="translate(' + x + ',78)">' +
         '<g class="mr-eye-normal mr-glow">' +
-          '<ellipse class="mr-white" rx="15" ry="17"/>' +
-          '<circle class="mr-pupil" r="6"/>' +
-          '<circle class="mr-glint" cx="-4.5" cy="-6" r="2.4"/>' +
+          '<ellipse class="mr-white" rx="14.5" ry="16.5"/>' +
+          '<circle class="mr-pupil" r="6.4"/>' +
+          '<circle class="mr-glint" cx="-4.4" cy="-5.8" r="2.3"/>' +
+          '<circle class="mr-glint" cx="3.4" cy="5.6" r="1.1" opacity=".45"/>' +
         '</g>' +
-        '<g class="mr-eye-line mr-glow"><rect x="-15" y="-3.4" width="30" height="6.8" rx="3.4" class="mr-white"/></g>' +
+        '<g class="mr-eye-line mr-glow"><rect x="-14.5" y="-3.2" width="29" height="6.4" rx="3.2" class="mr-white"/></g>' +
         '<g class="mr-eye-heart"><path class="mr-heart" d="' + HEART_PATH + '"/></g>' +
       '</g>';
     }
@@ -1104,38 +1667,85 @@ body.fold .dock{gap:3px; padding:6px}
       '<div class="mr-sparks" aria-hidden="true"></div>' +
       '<div class="mr-shadow" aria-hidden="true"></div>' +
       '<svg class="mr-robot" viewBox="0 0 200 260" aria-hidden="true" focusable="false">' +
+        '<defs>' +
+          '<linearGradient id="' + gradId + '" x1="0" y1="0" x2=".16" y2="1">' +
+            '<stop offset="0%" stop-color="#FFFFFF"/>' +
+            '<stop offset="38%" stop-color="#F5F9FE"/>' +
+            '<stop offset="62%" class="mr-metal-stop"/>' +
+            '<stop offset="100%" stop-color="#AEBED1"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + vId + '" x1="0" y1="0" x2=".45" y2="1">' +
+            '<stop offset="0%" stop-color="#243654"/>' +
+            '<stop offset="52%" stop-color="#0C1728"/>' +
+            '<stop offset="100%" stop-color="#050B14"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + lId + '" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#E4ECF6"/>' +
+            '<stop offset="52%" stop-color="#C0CEDF"/>' +
+            '<stop offset="100%" stop-color="#8799B0"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="' + cId + '" cx="50%" cy="42%" r="58%">' +
+            '<stop offset="0%" stop-color="#F0FCFF"/>' +
+            '<stop offset="32%" stop-color="#7CDCFC"/>' +
+            '<stop offset="72%" stop-color="#1C86BE"/>' +
+            '<stop offset="100%" stop-color="#0A4A70"/>' +
+          '</radialGradient>' +
+          '<filter id="' + gId + '" x="-80%" y="-80%" width="260%" height="260%">' +
+            '<feGaussianBlur stdDeviation="3.4" result="b"/>' +
+            '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+          '</filter>' +
+        '</defs>' +
         '<g>' +
-          '<rect class="mr-leg mr-legL" x="66" y="206" width="26" height="34" rx="12" fill="url(#' + gradId + ')"/>' +
-          '<rect class="mr-leg mr-legR" x="108" y="206" width="26" height="34" rx="12" fill="url(#' + gradId + ')"/>' +
-          '<ellipse cx="79" cy="243" rx="22" ry="9" fill="#8f9cb2"/>' +
-          '<ellipse cx="121" cy="243" rx="22" ry="9" fill="#8f9cb2"/>' +
+          '<rect class="mr-leg mr-legL" x="64" y="202" width="28" height="40" rx="13" fill="url(#' + lId + ')" stroke="#8C9DB2" stroke-width="1.6"/>' +
+          '<rect class="mr-leg mr-legR" x="108" y="202" width="28" height="40" rx="13" fill="url(#' + lId + ')" stroke="#8C9DB2" stroke-width="1.6"/>' +
+          '<path d="M70 206 v30M114 206 v30" stroke="#FFFFFF" stroke-width="2" opacity=".45" stroke-linecap="round"/>' +
+          '<ellipse cx="78" cy="243" rx="23" ry="9" fill="url(#' + lId + ')"/>' +
+          '<ellipse cx="122" cy="243" rx="23" ry="9" fill="url(#' + lId + ')"/>' +
+          '<ellipse cx="75" cy="240" rx="14" ry="3.4" fill="#FFFFFF" opacity=".35"/>' +
+          '<ellipse cx="119" cy="240" rx="14" ry="3.4" fill="#FFFFFF" opacity=".35"/>' +
         '</g>' +
-        '<rect x="52" y="140" width="96" height="74" rx="20" fill="url(#' + gradId + ')" stroke="#93a2b8" stroke-width="2"/>' +
-        '<rect x="70" y="156" width="60" height="42" rx="12" fill="#eaf0f8" stroke="#b9c5d8" stroke-width="1.5"/>' +
-        '<circle class="mr-led" cx="100" cy="172" r="7"/>' +
-        '<path class="mr-scan" d="M84 186h32"/>' +
-        '<rect x="62" y="204" width="76" height="8" rx="4" fill="#a3b0c2"/>' +
-        '<g class="mr-arm mr-armL"><rect x="30" y="152" width="20" height="54" rx="10" fill="url(#' + gradId + ')" stroke="#93a2b8" stroke-width="1.5"/></g>' +
-        '<g class="mr-arm mr-armR"><rect x="150" y="152" width="20" height="54" rx="10" fill="url(#' + gradId + ')" stroke="#93a2b8" stroke-width="1.5"/></g>' +
+        '<ellipse cx="100" cy="144" rx="42" ry="9" fill="#7E90A6" opacity=".22"/>' +
+        '<rect x="50" y="138" width="100" height="78" rx="23" fill="url(#' + gradId + ')" stroke="#8C9DB2" stroke-width="2.2"/>' +
+        '<path d="M62 147 Q100 136 138 147" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity=".6"/>' +
+        '<rect x="68" y="154" width="64" height="46" rx="14" fill="#E7EFF8" stroke="#B9C7D8" stroke-width="1.4"/>' +
+        '<rect x="74" y="160" width="52" height="34" rx="10" fill="#0C1B2C"/>' +
+        '<circle cx="100" cy="177" r="12" fill="url(#' + cId + ')" filter="url(#' + gId + ')"/>' +
+        '<circle class="mr-led" cx="100" cy="177" r="12" fill="none" stroke="#38BDF8" stroke-width="1.2" opacity=".8"/>' +
+        '<circle cx="100" cy="174" r="3.4" fill="#FFFFFF" opacity=".85"/>' +
+        '<path class="mr-scan" d="M82 189h36"/>' +
+        '<rect x="62" y="204" width="76" height="9" rx="4.5" fill="#A3B0C2"/>' +
+        '<g class="mr-arm mr-armL">' +
+          '<rect x="28" y="150" width="21" height="56" rx="10.5" fill="url(#' + lId + ')" stroke="#8C9DB2" stroke-width="1.5"/>' +
+          '<rect x="31" y="154" width="6" height="46" rx="3" fill="#FFFFFF" opacity=".45"/>' +
+          '<circle cx="38.5" cy="205" r="10.5" fill="url(#' + lId + ')" stroke="#8C9DB2" stroke-width="1.4"/>' +
+        '</g>' +
+        '<g class="mr-arm mr-armR">' +
+          '<rect x="151" y="150" width="21" height="56" rx="10.5" fill="url(#' + lId + ')" stroke="#8C9DB2" stroke-width="1.5"/>' +
+          '<rect x="154" y="154" width="6" height="46" rx="3" fill="#FFFFFF" opacity=".45"/>' +
+          '<circle cx="161.5" cy="205" r="10.5" fill="url(#' + lId + ')" stroke="#8C9DB2" stroke-width="1.4"/>' +
+        '</g>' +
         '<g class="mr-head">' +
           '<g class="mr-antenna">' +
-            '<path d="M100 34V16" stroke="#93a2b8" stroke-width="5" stroke-linecap="round"/>' +
-            '<circle class="mr-ball" cx="100" cy="12" r="8"/>' +
+            '<path d="M100 30V15" stroke="#8C9DB2" stroke-width="5" stroke-linecap="round"/>' +
+            '<path d="M100 30V15" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>' +
+            '<circle cx="100" cy="11" r="14" fill="#38BDF8" opacity=".16" filter="url(#' + gId + ')"/>' +
+            '<circle class="mr-ball" cx="100" cy="11" r="8" filter="url(#' + gId + ')"/>' +
+            '<circle cx="97" cy="8" r="2.4" fill="#FFFFFF" opacity=".7"/>' +
           '</g>' +
-          '<rect x="34" y="30" width="132" height="104" rx="30" fill="url(#' + gradId + ')" stroke="#93a2b8" stroke-width="2"/>' +
-          '<rect x="26" y="62" width="10" height="30" rx="5" fill="#c6d1e0"/>' +
-          '<rect x="164" y="62" width="10" height="30" rx="5" fill="#c6d1e0"/>' +
-          '<rect x="48" y="50" width="104" height="58" rx="22" fill="#0d1424"/>' +
+          '<rect x="32" y="28" width="136" height="108" rx="32" fill="url(#' + gradId + ')" stroke="#8C9DB2" stroke-width="2.2"/>' +
+          '<path d="M46 37 Q100 23 154 37" fill="none" stroke="#FFFFFF" stroke-width="2.6" opacity=".7"/>' +
+          '<rect x="24" y="60" width="10" height="34" rx="5" fill="url(#' + lId + ')" stroke="#8C9DB2" stroke-width="1.2"/>' +
+          '<rect x="166" y="60" width="10" height="34" rx="5" fill="url(#' + lId + ')" stroke="#8C9DB2" stroke-width="1.2"/>' +
+          '<circle cx="29" cy="77" r="2.6" fill="#38BDF8" opacity=".9"/>' +
+          '<circle cx="171" cy="77" r="2.6" fill="#38BDF8" opacity=".9"/>' +
+          '<rect x="46" y="46" width="108" height="84" rx="27" fill="url(#' + vId + ')" stroke="#25344C" stroke-width="1.4"/>' +
+          '<rect x="46" y="46" width="108" height="30" rx="22" fill="#FFFFFF" opacity=".05"/>' +
+          '<path d="M56 56 Q100 48 144 56" stroke="#FFFFFF" stroke-width="2" opacity=".10" fill="none"/>' +
           eye("L", 78) + eye("R", 122) +
           '<path class="mr-mouth" d="' + MOODS.idle.mouth + '"/>' +
-          '<circle cx="52" cy="112" r="6" fill="#f7c9d9" opacity=".5"/>' +
-          '<circle cx="148" cy="112" r="6" fill="#f7c9d9" opacity=".5"/>' +
+          '<circle cx="58" cy="120" r="7" fill="#F472B6" opacity=".14"/>' +
+          '<circle cx="142" cy="120" r="7" fill="#F472B6" opacity=".14"/>' +
         '</g>' +
-        '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="#ffffff"/>' +
-          '<stop offset="55%" class="mr-metal-stop"/>' +
-          '<stop offset="100%" stop-color="#b9c5d8"/>' +
-        '</linearGradient></defs>' +
       '</svg>';
   }
 

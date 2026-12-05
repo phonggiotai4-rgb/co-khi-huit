@@ -91,24 +91,253 @@
 @media (max-width:768px){
   .lab{padding:12px;border-radius:var(--r-lg)}
   .lab-head{padding:2px 2px 12px;gap:10px}
-  .lab-acts{width:100%}
+  .lab-acts{width:100%;gap:8px}
+  /* Nút điều khiển lab giữ nguyên nhãn chữ, không bị ép thành ô 40px của nav. */
+  .lab-acts .ck-icon-btn{
+    width:auto;height:auto;min-height:38px;padding:8px 12px;
+    border-radius:var(--r-full);background:var(--glass-1-bg);
+    white-space:nowrap;font-size:12px;
+  }
   .lab-frame{aspect-ratio:auto;height:68vh;min-height:460px}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   HIỆU ỨNG TRANG TÍNH NĂNG
+   ------------------------------------------------------------------
+   Dùng đúng token của app.css: 1 màu nhấn, kính trắng, bóng pha brand.
+   Mọi chuyển động tắt theo prefers-reduced-motion.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* --- Thanh tiến trình đọc trang ---------------------------------- */
+.scroll-progress{
+  position:fixed;inset:0 0 auto;height:3px;z-index:80;pointer-events:none;
+}
+.scroll-progress i{
+  display:block;height:100%;width:0;border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,var(--brand-deep),var(--brand) 55%,#6FA8E8);
+  box-shadow:0 0 12px rgba(3,78,162,.55);
+  transition:width 80ms linear;
+}
+
+/* --- Đầu trang --------------------------------------------------- */
+.fx-head{position:relative;isolation:isolate;padding:4px 0 2px}
+.fx-head::before{
+  content:"";position:absolute;left:-30px;top:-46px;width:360px;height:220px;
+  background:radial-gradient(ellipse at 24% 34%,rgba(3,78,162,.14),transparent 68%);
+  filter:blur(24px);pointer-events:none;z-index:-1;
+}
+.fx-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  margin:0 0 12px;padding:6px 12px;border-radius:var(--r-full);
+  background:var(--glass-1-bg);border:1px solid var(--brand-25);
+  box-shadow:var(--sh-xs);
+  font:600 10.5px/1 var(--font-display);letter-spacing:.13em;
+  text-transform:uppercase;color:var(--text-strong);
+}
+.fx-eyebrow .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--brand);flex:none;
+  animation:fxDot 2.4s infinite;
+}
+@keyframes fxDot{
+  0%{box-shadow:0 0 0 0 rgba(3,78,162,.42)}
+  70%{box-shadow:0 0 0 7px rgba(3,78,162,0)}
+  100%{box-shadow:0 0 0 0 rgba(3,78,162,0)}
+}
+.fx-head .ck-page-title{
+  position:relative;display:block;padding-bottom:9px;
+}
+.fx-head .ck-page-title::after{
+  content:"";position:absolute;left:0;bottom:0;width:64px;height:3px;
+  border-radius:var(--r-full);background:var(--grad-brand);
+  transform:scaleX(0);transform-origin:left;
+  animation:fxLine .8s var(--ease-out) .18s forwards;
+}
+@keyframes fxLine{to{transform:scaleX(1)}}
+
+.fx-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fx-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:var(--r-full);
+  background:var(--glass-1-bg);border:1px solid var(--glass-1-br);
+  box-shadow:var(--sh-xs);
+  font:600 11.5px/1 var(--font-display);color:var(--text);
+}
+.fx-chip svg{width:13px;height:13px;flex:none;color:var(--brand)}
+@media (prefers-reduced-motion:no-preference){
+  .fx-head .fx-eyebrow,.fx-head .ck-page-title,.fx-head .ck-page-sub,.fx-chips{
+    animation:fxIn .8s var(--ease-out) both;
+  }
+  .fx-head .fx-eyebrow{animation-delay:.04s}
+  .fx-head .ck-page-title{animation-delay:.10s}
+  .fx-head .ck-page-sub{animation-delay:.18s}
+  .fx-chips{animation-delay:.26s}
+}
+@keyframes fxIn{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:none}
+}
+
+/* --- Reveal khi cuộn (JS thêm .rv) -------------------------------- */
+.rv{
+  opacity:0;transform:translateY(18px);
+  transition:opacity .55s var(--ease-out),transform .7s var(--ease-out);
+  transition-delay:var(--d,0ms);
+}
+.rv.in{opacity:1;transform:none}
+
+/* --- Nhóm công cụ ------------------------------------------------ */
+.group-head .bar{
+  transform-origin:left;
+  transition:transform .9s var(--ease-out) .1s;
+}
+/* Chỉ ẩn thanh khi JS đã bật reveal — không JS vẫn thấy thanh bình thường. */
+.group-head.rv .bar{transform:scaleX(0)}
+.group-head.in .bar{transform:scaleX(1)}
+.group-head.in .ck-pill{animation:fxPop .5s var(--ease-out) .16s both}
+@keyframes fxPop{
+  from{opacity:0;transform:scale(.62)}
+  to{opacity:1;transform:none}
+}
+
+/* --- Thẻ công cụ: đèn rọi + icon sống ----------------------------- */
+.tool{isolation:isolate;overflow:hidden}
+.tool::before{
+  content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),
+             var(--brand-20),transparent 66%);
+  opacity:0;transition:opacity .28s var(--ease-out);pointer-events:none;
+}
+.tool::after{
+  content:"";position:absolute;top:0;left:20px;right:20px;height:1px;z-index:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);
+  opacity:0;transition:opacity .28s var(--ease-out);pointer-events:none;
+}
+.tool:hover::before,.tool:hover::after{opacity:1}
+.tool > *{position:relative;z-index:1}
+.tool:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--sh-md),0 0 0 1px var(--brand-20),inset 0 1px 0 var(--hi);
+  background:var(--glass-3-bg);
+}
+.tool .ico{
+  transition:transform .38s var(--ease-out),box-shadow .38s var(--ease-out);
+}
+.tool:hover .ico{
+  transform:translateY(-3px) rotate(-5deg) scale(1.06);
+  box-shadow:0 12px 28px rgba(3,78,162,.36);
+}
+.tool .num{transition:color var(--dur-fast) var(--ease-out)}
+.tool:hover .num{color:var(--brand)}
+
+/* --- Dùng nhanh -------------------------------------------------- */
+.quick a{isolation:isolate;overflow:hidden;position:relative}
+.quick a::before{
+  content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;
+  background:radial-gradient(190px circle at var(--mx,50%) var(--my,0%),
+             var(--brand-20),transparent 68%);
+  opacity:0;transition:opacity .28s var(--ease-out);pointer-events:none;
+}
+.quick a:hover::before{opacity:1}
+.quick a > *{position:relative;z-index:1}
+.quick a:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--sh-sm),0 0 0 1px var(--brand-20),inset 0 1px 0 var(--hi);
+}
+.quick .qi{transition:transform .38s var(--ease-out),box-shadow .38s var(--ease-out)}
+.quick a:hover .qi{
+  transform:scale(1.08) rotate(-4deg);
+  box-shadow:0 6px 16px rgba(3,78,162,.22);
+}
+
+/* --- Phòng thí nghiệm -------------------------------------------- */
+.lab{overflow:hidden}
+.lab::before{
+  content:"";position:absolute;top:0;left:34px;right:34px;height:2px;
+  border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--brand-20),transparent);
+}
+.lab-frame::after{
+  content:"";position:absolute;inset:10px;z-index:3;pointer-events:none;
+  border-radius:12px;
+  background:
+    linear-gradient(var(--brand-25),var(--brand-25)) left  top   /22px 2px no-repeat,
+    linear-gradient(var(--brand-25),var(--brand-25)) left  top   /2px 22px no-repeat,
+    linear-gradient(var(--brand-25),var(--brand-25)) right top   /22px 2px no-repeat,
+    linear-gradient(var(--brand-25),var(--brand-25)) right top   /2px 22px no-repeat,
+    linear-gradient(var(--brand-25),var(--brand-25)) left  bottom/22px 2px no-repeat,
+    linear-gradient(var(--brand-25),var(--brand-25)) left  bottom/2px 22px no-repeat,
+    linear-gradient(var(--brand-25),var(--brand-25)) right bottom/22px 2px no-repeat,
+    linear-gradient(var(--brand-25),var(--brand-25)) right bottom/2px 22px no-repeat;
+}
+.lab-loader{overflow:hidden}
+.lab-loader::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+  transform:translateX(-100%);animation:labShine 1.7s linear infinite;
+}
+@keyframes labShine{to{transform:translateX(100%)}}
+#labPill .dot{transition:background var(--dur-fast) var(--ease-out)}
+#labPill.solid .dot,
+#labPill.mid .dot{animation:labDot 1.9s infinite}
+@keyframes labDot{
+  0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}
+  70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}
+}
+
+/* Nút điều khiển lab trên nền tối: tránh nền trắng mờ làm chữ khó đọc. */
+:root[data-theme="dark"] .lab-acts .ck-icon-btn{
+  background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  border-color:rgba(255,255,255,.14);
+}
+:root[data-theme="dark"] .lab-acts .ck-icon-btn:hover{
+  background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.07));
+}
+
+/* --- Màn hình nhỏ ------------------------------------------------ */
+@media (max-width:768px){
+  .fx-head::before{left:-20px;top:-30px;width:260px;height:170px}
+  .fx-chips{gap:6px}
+  .fx-chip{font-size:11px;padding:6px 10px}
+  .lab::before{left:16px;right:16px}
+  .lab-frame::after{inset:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none}
+  .fx-head .ck-page-title::after{animation:none;transform:scaleX(1)}
 }
 </style>
 </head>
 <body data-depth="0">
 
+<div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+
 <div data-ck-nav="features"></div>
 
 <main class="ck-wrap">
 
-  <header class="page-head">
+  <header class="page-head fx-head">
+    <p class="fx-eyebrow"><i class="dot" aria-hidden="true"></i>Bộ công cụ sinh viên Cơ khí HUIT</p>
     <h1 class="ck-page-title">Tính năng</h1>
     <p class="ck-page-sub">
       Những công cụ hỗ trợ việc học cho anh em — mô phỏng robot, quy đổi điểm, tính GPA,
       xếp lịch đăng ký học phần, học phí và tra cứu giảng viên.
       Tất cả chạy ngay trong trình duyệt, không cần cài đặt, không thu phí.
     </p>
+    <div class="fx-chips" aria-label="Đặc điểm của bộ công cụ">
+      <span class="fx-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M7 6.8h.01M10 6.8h.01"/></svg>
+        Chạy trong trình duyệt
+      </span>
+      <span class="fx-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19.5h14"/></svg>
+        Không cần cài đặt
+      </span>
+      <span class="fx-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.6 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg>
+        Miễn phí 100%
+      </span>
+    </div>
   </header>
 
   <section class="lab glass g2" id="robot-widget" aria-label="Phòng thí nghiệm robot 6 trục — HUIT">
@@ -364,6 +593,132 @@
   document.addEventListener("visibilitychange", function () {
     if (document.hidden && running) pauseLab();
   });
+})();
+</script>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   HIỆU ỨNG TRANG TÍNH NĂNG — tiến trình đọc, reveal, đếm công cụ,
+   đèn rọi theo con trỏ. Tách riêng để không đụng logic lab/robot.
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia &&
+    window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  /* ---------- 1. Thanh tiến trình đọc trang ---------- */
+  var progress = document.getElementById("scrollProgress");
+  var progressTick = false;
+  function paintProgress() {
+    progressTick = false;
+    if (!progress) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    progress.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + "%";
+  }
+  function onScrollProgress() {
+    if (progressTick) return;
+    progressTick = true;
+    window.requestAnimationFrame(paintProgress);
+    /* rAF có thể bị hoãn ở tab nền; hẹn giờ để cờ không bị kẹt và thanh vẫn cập nhật */
+    window.setTimeout(function () { if (progressTick) paintProgress(); }, 160);
+  }
+  window.addEventListener("scroll", onScrollProgress, { passive: true });
+  window.addEventListener("resize", onScrollProgress);
+  paintProgress();
+
+  /* ---------- 2. Reveal khi cuộn ---------- */
+  var revealIO = null;
+  if ("IntersectionObserver" in window) {
+    revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add("in");
+        revealIO.unobserve(el);
+        window.setTimeout(function () { el.classList.remove("rv"); }, 1250);
+      });
+    }, { threshold: 0.06, rootMargin: "0px 0px -6% 0px" });
+  }
+
+  function bindReveal(el, delay) {
+    if (!el || el.getAttribute("data-rv") === "1") return;
+    el.setAttribute("data-rv", "1");
+    if (delay) el.style.setProperty("--d", delay + "ms");
+    if (!revealIO) { el.classList.add("in"); return; }
+    el.classList.add("rv");
+    revealIO.observe(el);
+  }
+
+  bindReveal(document.querySelector(".lab"));
+
+  Array.prototype.forEach.call(document.querySelectorAll(".group-head"), function (head) {
+    bindReveal(head);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tool-grid"), function (grid) {
+    Array.prototype.forEach.call(grid.querySelectorAll(".tool"), function (card, i) {
+      bindReveal(card, Math.min(i, 8) * 55);
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".quick a"), function (link, i) {
+    bindReveal(link, Math.min(i, 6) * 50);
+  });
+
+  /* ---------- 3. Đếm số công cụ ---------- */
+  function animateCount(el) {
+    var target = parseInt(el.getAttribute("data-target"), 10);
+    if (isNaN(target)) return;
+    var suffix = el.getAttribute("data-suffix") || "";
+    if (reduceMotion || document.visibilityState === "hidden" || !window.requestAnimationFrame) {
+      el.textContent = target + suffix;
+      return;
+    }
+    var start = null;
+    function step(now) {
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / 900);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (t < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+    window.setTimeout(function () { el.textContent = target + suffix; }, 1300);
+  }
+
+  var countPills = Array.prototype.slice.call(
+    document.querySelectorAll("#toolCount,#extToolCount,#aiToolCount,#coolToolCount")
+  );
+  countPills.forEach(function (pill) {
+    var m = pill.textContent.match(/^(\d+)([\s\S]*)$/);
+    if (!m) return;
+    pill.setAttribute("data-target", m[1]);
+    pill.setAttribute("data-suffix", m[2]);
+    if (!window.IntersectionObserver) { animateCount(pill); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        animateCount(pill);
+      });
+    }, { threshold: 0.6 });
+    io.observe(pill);
+  });
+
+  /* ---------- 4. Đèn rọi theo con trỏ ---------- */
+  if (finePointer) {
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".tool,.quick a") : null;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+    }, { passive: true });
+  }
 })();
 </script>
 </body>
