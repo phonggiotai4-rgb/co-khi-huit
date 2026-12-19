@@ -1705,9 +1705,15 @@ $("copyBtn").addEventListener("click", async () => {
       onPart: function (sub, p, m) {
         var f = CK.partFile && CK.partFile(sub.slug, p.id);
         if (m === "learn" && f) { location.href = CK.url(f); return; }
-        /* Xem đề cương cũng mở thẳng trang riêng, giống hệt Luyện tập */
+        /* Xem đề cương cũng mở thẳng trang riêng, giống hệt Luyện tập.
+           Link ngoài (vd video bài giảng YouTube) mở tab mới để còn nguyên
+           trang chủ + popup; trang nội bộ vẫn điều hướng cùng tab như cũ. */
         var sf = CK.partSyllabus && CK.partSyllabus(sub.slug, p.id);
-        if (m === "sylabus" && sf) { location.href = CK.url(sf); return; }
+        if (m === "sylabus" && sf) {
+          if (/^https?:\/\//i.test(sf)) { window.open(sf, "_blank", "noopener"); }
+          else { location.href = CK.url(sf); }
+          return;
+        }
         showCard(sub, p, m);
       },
       /* Nút "Mở trang thi thử" — chỉ hiện ở chế độ Thi thử.

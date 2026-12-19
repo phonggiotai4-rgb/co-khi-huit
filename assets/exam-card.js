@@ -164,7 +164,11 @@
      thì KHÔNG hiện danh sách đề — chỉ một nút mở thẳng trang thi đó.        */
   function partsHTML(subject, o) {
     var mode = o.mode || "learn";
-    var parts = CK.partsOf(subject);
+    /* Ẩn các bài thi không thuộc chế độ đang mở (vd. chương chỉ có bài giảng
+       — `onlyModes: ["sylabus"]` — không hiện ở Luyện tập / Thi thử). */
+    var parts = CK.partsOf(subject).filter(function (p) {
+      return !p.onlyModes || p.onlyModes.indexOf(mode) !== -1;
+    });
     var pl = (parts[0] && parts[0].label) || "Đề";
     var modes = modesOf(subject);
     var cur = modes.filter(function (m) { return m.id === mode; })[0] || modes[1];

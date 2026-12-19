@@ -215,11 +215,24 @@
         names: ["Chương 1", "Chương 2", "Chương 3", "Chương 4", "Chương 5", "Chương 6", "Chương 7", "Chương 8", "File 2"]
       },
       /* Vật lí kĩ thuật: popup chọn cách học giống Chứng chỉ Kỹ năng số.
-         Chương nào đã có slide bài giảng thì khai ở đây + PART_SYLLABUS. */
+         6 chương bài giảng là video trên YouTube — khai ở đây + PART_SYLLABUS. */
       "vat-li-ki-thuat": {
         label: "Chương",
-        names: ["Chương 1", "Chương 3"],
-        descs: ["Mở đầu", "Ánh sáng và Quang học"]
+        names: ["Chương 1", "Chương 2", "Chương 3", "Chương 4", "Chương 5", "Chương 6"],
+        descs: [
+          "Mở đầu",
+          "Trường điện từ",
+          "Ánh sáng và Quang học",
+          "Vật lý lượng tử",
+          "Những chuyên đề của Vật lý hiện đại",
+          "Các chuyên đề Vật lí tự chọn Tàu đệm từ"
+        ],
+        /* Chương chỉ có bài giảng (chưa có ngân hàng câu hỏi) nên chỉ hiện ở
+           chế độ Xem bài giảng; Luyện tập / Thi thử lọc còn Chương 2–5. */
+        onlyModes: {
+          "chuong-1": ["sylabus"],
+          "chuong-6": ["sylabus"]
+        }
       },
       /* Chứng chỉ Kỹ năng số: 6 mô đun theo khung năng lực số + 2 đề thi thử
          độc lập (mỗi đề 60 câu, trang riêng có chấm điểm). `descs` là tên
@@ -270,6 +283,9 @@
             var part = { id: slug(n), name: n, label: p.label, index: k };
             /* Tên chuyên đề (tuỳ chọn) — hiển thị nhỏ dưới tên bài thi. */
             if (p.descs && p.descs[k]) part.desc = p.descs[k];
+            /* Chế độ được hiện bài thi này (tuỳ chọn) — vd. chương chỉ có
+               bài giảng thì ẩn ở Luyện tập / Thi thử. */
+            if (p.onlyModes && p.onlyModes[part.id]) part.onlyModes = p.onlyModes[part.id];
             return part;
           });
         }
@@ -302,6 +318,15 @@
       "mo-dun-6": "ky-nang-so/luyen-tap.html?d=mo-dun-6",
       "de-thi-thu-1": "ky-nang-so/de-thi-thu-1-quiz.html",
       "de-thi-thu-2": "ky-nang-so/de-thi-thu-2-quiz.html"
+    },
+    /* Vật lí kĩ thuật: 4 chương có ngân hàng câu hỏi (Chương 2–5) dùng chung
+       MỘT trang luyện tập — bài thi nào thì nạp tham số `?d=chuong-N`.
+       Chương 1 và Chương 6 chỉ có bài giảng (xem PART_SYLLABUS + onlyModes). */
+    "vat-li-ki-thuat": {
+      "chuong-2": "vat-li-ki-thuat/luyen-tap.html?d=chuong-2",
+      "chuong-3": "vat-li-ki-thuat/luyen-tap.html?d=chuong-3",
+      "chuong-4": "vat-li-ki-thuat/luyen-tap.html?d=chuong-4",
+      "chuong-5": "vat-li-ki-thuat/luyen-tap.html?d=chuong-5"
     },
     "qpan1": {
       "de-1": "qp-an/qpan1-de-1-quiz.html",
@@ -477,11 +502,16 @@
       "mo-dun-5": "ky-nang-so/MODULE_5_GIẢI_QUYẾT_VẤN_ĐỀ.html",
       "mo-dun-6": "ky-nang-so/MODULE_6_ỨNG_DỤNG_TRÍ_TUỆ_NHÂN_TẠO.html"
     },
-    /* Vật lí kĩ thuật: mỗi chương một file slide bài giảng riêng trong
-       thư mục vat-li-ki-thuat/. Chương chưa có file thì bỏ trống, thêm sau. */
+    /* Vật lí kĩ thuật: mỗi chương một video bài giảng trên YouTube.
+       Link ngoài nên trang chủ mở ở tab mới (xem onPart trong index.html);
+       CK.partSyllabus trả nguyên link, không gắn thêm ?d=. */
     "vat-li-ki-thuat": {
-      "chuong-1": "vat-li-ki-thuat/Chuong_1_Mo_dau_Slide.html",
-      "chuong-3": "vat-li-ki-thuat/Chuong3_AnhSang_QuangHoc_Slide.html"
+      "chuong-1": "https://youtu.be/3X9yW7fUuAs?si=Z-4l34ZqDd3PBu6N",
+      "chuong-2": "https://youtu.be/y2mck5lKFAY?si=VNADwK62PhD65kEW",
+      "chuong-3": "https://youtu.be/1sPd1Tl-uEU?si=aDNEWF44UX3ObU07",
+      "chuong-4": "https://youtu.be/Fy0h8o5Mvdc?si=z9CQdZ62OEWmddJ8",
+      "chuong-5": "https://youtu.be/zVmpLpUNthw?si=Iq3W7HjK5U2QlI33",
+      "chuong-6": "https://youtu.be/FY3QuIFWMAU?si=uNOKhGvp-BOMRs-O"
     },
     "qpan1": "qp-an/qpan1-de-cuong.html",
     "qpan2": "qp-an/qpan2-de-cuong.html",
@@ -552,7 +582,10 @@
      "logic-hoc-dai-cuong": "pmt-ems/pmt-ems.html",
       "phuong-phap-nghien-cuu-khoa-hoc": "pmt-ems/pmt-ems.html",
       "he-dieu-hanh": "pmt-ems/pmt-ems.html",
-      "quan-tri-he-thong-mang-k14": "pmt-ems/pmt-ems.html"
+      "quan-tri-he-thong-mang-k14": "pmt-ems/pmt-ems.html",
+      /* Vật lí kĩ thuật: đi qua pmt-ems rồi sang trang thi thử ngẫu nhiên
+         40 câu / 60 phút (rút từ 290 câu luyện tập của Chương 2–5). */
+      "vat-li-ki-thuat": "pmt-ems/pmt-ems.html"
    };
 
   /* Đường dẫn tới trang LÀM BÀI của một môn — nơi nút "LÀM BÀI" ở màn chọn lớp
@@ -585,7 +618,9 @@
      "logic-hoc-dai-cuong": "logic-hoc-dai-cuong/thi-logic-hoc-dai-cuong-ngau-nhien.html",
       "phuong-phap-nghien-cuu-khoa-hoc": "phuong-phap-nghien-cuu-khoa-hoc/thi-phuong-phap-nghien-cuu-khoa-hoc-ngau-nhien.html",
       "he-dieu-hanh": "he-dieu-hanh/thi-he-dieu-hanh-ngau-nhien.html",
-      "quan-tri-he-thong-mang-k14": "quan-tri-he-thong-mang-k14/thi-quan-tri-he-thong-mang-k14-ngau-nhien.html"
+      "quan-tri-he-thong-mang-k14": "quan-tri-he-thong-mang-k14/thi-quan-tri-he-thong-mang-k14-ngau-nhien.html",
+      /* Vật lí kĩ thuật: trang làm bài = đề thi thử ngẫu nhiên (40 câu / 60 phút). */
+      "vat-li-ki-thuat": "vat-li-ki-thuat/thi-vat-li-ki-thuat-ngau-nhien.html"
    };
 
   /* Đường dẫn tới trang làm bài của một bài thi (null nếu bài thi đó không có
