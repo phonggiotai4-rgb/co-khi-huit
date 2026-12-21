@@ -576,6 +576,102 @@ body::before {
   .site-nav-logo .nvname { font-size: 13px; }
 }
 
+/* ── Thanh tab đáy (mobile-only) ──────────────────────────────────────
+   Do assets/app.js chèn vào khi trang có thanh điều hướng site.
+   - Cố định ở đáy, chừa vùng an toàn cho tai thỏ / thanh home iOS.
+   - Nền kính theo tokens nên tự đúng ở chế độ sáng lẫn tối.
+   - body.ck-has-bottom-nav được JS gắn để chừa chỗ, không che nội dung. */
+.ck-bottom-nav { display: none; }
+
+@media (max-width: 768px) {
+  .ck-bottom-nav {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 39;
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+    pointer-events: none;
+  }
+  .ck-bottom-nav-inner {
+    pointer-events: auto;
+    max-width: 520px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    padding: 6px;
+    border-radius: 22px;
+    background: var(--glass-3-bg);
+    border: 1px solid var(--glass-3-br);
+    box-shadow: var(--sh-lg), inset 0 1px 0 var(--hi);
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    .ck-bottom-nav-inner {
+      backdrop-filter: blur(var(--blur-3)) saturate(140%);
+      -webkit-backdrop-filter: blur(var(--blur-3)) saturate(140%);
+    }
+  }
+  .ck-bottom-tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 52px;
+    padding: 6px 2px 5px;
+    border-radius: 16px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font: 600 10.5px/1 var(--font-display);
+    letter-spacing: .01em;
+    -webkit-tap-highlight-color: transparent;
+    transition: color      var(--dur-fast) var(--ease-out),
+                background var(--dur-fast) var(--ease-out),
+                transform  var(--dur-fast) var(--ease-out);
+  }
+  .ck-bottom-tab svg { width: 22px; height: 22px; }
+  .ck-bottom-tab:active { transform: scale(.94); }
+  .ck-bottom-tab[aria-current="page"] {
+    color: var(--brand);
+    background: linear-gradient(135deg, rgba(255, 255, 255, .95) 0%, rgba(3, 78, 162, .10) 100%);
+    box-shadow: var(--sh-xs), inset 0 1px 0 var(--hi);
+  }
+  :root[data-theme="dark"] .ck-bottom-tab[aria-current="page"] {
+    background: rgba(255, 255, 255, .14);
+  }
+  .ck-bottom-tab[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    width: 18px;
+    height: 3px;
+    border-radius: var(--r-full);
+    background: var(--brand);
+  }
+
+  body.ck-has-bottom-nav {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+  /* Menu mobile mở: thanh tab nhường chỗ cho drawer + lớp phủ */
+  body.ck-has-bottom-nav.nav-open .ck-bottom-nav {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--dur-fast) var(--ease-out),
+                visibility var(--dur-fast) step-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ck-bottom-tab { transition: none; }
+}
+
+@media print {
+  .ck-bottom-nav { display: none !important; }
+}
+
 /* Nút "quay lại trang trước" cho các trang đầy đủ màn hình */
 .ck-backbar {
   position: fixed;

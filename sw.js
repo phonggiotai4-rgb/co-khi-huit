@@ -16,7 +16,7 @@
    Không sửa tay khối giữa hai marker: gen-sw-precache.js sẽ ghi đè.
    ─────────────────────────────────────────────────────────────────────────── */
 // BEGIN GENERATED
-const CACHE_VERSION = "huit-0a62c58002";
+const CACHE_VERSION = "huit-5c90f89f10";
 const PRECACHE = [
   "anh-van-2/Luyentap-Extra-Activities-Unit_07.html",
   "anh-van-2/Luyentap-Extra-Activities-Unit_08.html",

@@ -292,6 +292,82 @@
     }
   };
 
+  /* ── Thanh tab đáy (chỉ hiện trên mobile) ─────────────────────────────
+     Chèn sau thanh điều hướng site; CSS ẩn hoàn toàn ở desktop.
+     Tab "Luyện tập" trỏ về #lb của trang chủ nên trạng thái active phải
+     xét cả hash lẫn tham số ?m= (mở thẳng một đề từ trang khác).          */
+  CK.BOTTOM_TABS = [
+    { id: "home",     href: "index.html",           label: "Trang chủ", icon: "M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" },
+    { id: "features", href: "tinh-nang.html",       label: "Tính năng", icon: "M12 3.2 4.5 7.4v9.2L12 20.8l7.5-4.2V7.4zM4.5 7.4 12 11.6l7.5-4.2M12 11.6v9.2" },
+    { id: "practice", href: "index.html#lb",        label: "Luyện tập", icon: "M5 4.5h14v15H5zM8.5 9h7M8.5 12.5h7M8.5 16h4" },
+    { id: "history",  href: "lich-su-lam-bai.html", label: "Lịch sử",   icon: "M12 7v5l3.2 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" },
+    { id: "profile",  href: "ca-nhan.html",         label: "Cá nhân",   icon: "M12 11.6a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2zM4.8 20a7.4 7.4 0 0 1 14.4 0" }
+  ];
+
+  CK.renderBottomNav = function () {
+    if (document.querySelector(".ck-bottom-nav")) return;
+    if (!document.querySelector(".site-nav")) return;
+
+    /* Đường dẫn tuyệt đối của từng tab, để so với location.pathname */
+    var resolve = function (href) {
+      var a = document.createElement("a");
+      a.href = CK.url(href);
+      return a.pathname;
+    };
+    var tabs = CK.BOTTOM_TABS.map(function (t) {
+      return { id: t.id, href: t.href, label: t.label, icon: t.icon,
+               path: resolve(t.href.split("#")[0]) };
+    });
+    var homePath = resolve("index.html");
+
+    var nav = document.createElement("nav");
+    nav.className = "ck-bottom-nav";
+    nav.setAttribute("aria-label", "Điều hướng nhanh");
+    nav.innerHTML = '<div class="ck-bottom-nav-inner">' + tabs.map(function (t) {
+      return '<a class="ck-bottom-tab" data-tab="' + t.id + '" href="' + CK.url(t.href) + '">' +
+             svg(t.icon) + '<span>' + t.label + '</span></a>';
+    }).join("") + '</div>';
+
+    document.body.appendChild(nav);
+    document.body.classList.add("ck-has-bottom-nav");
+
+    var byId = {};
+    tabs.forEach(function (t) { byId[t.id] = t; });
+
+    var sync = function () {
+      var path = location.pathname;
+      var practicing = location.hash === "#lb" || /(?:^|[?&])m=/.test(location.search);
+      Array.prototype.forEach.call(nav.querySelectorAll(".ck-bottom-tab"), function (a) {
+        var t = byId[a.getAttribute("data-tab")];
+        if (!t) return;
+        var on;
+        if (t.id === "practice")     on = path === homePath && practicing;
+        else if (t.id === "home")    on = path === homePath && !practicing;
+        else                        on = path === t.path;
+        if (on) a.setAttribute("aria-current", "page");
+        else    a.removeAttribute("aria-current");
+      });
+    };
+    sync();
+    global.addEventListener("hashchange", sync);
+    global.addEventListener("popstate", sync);
+
+    /* Bấm lại tab đang active: cuộn lên đầu (hoặc tới #lb) thay vì tải lại */
+    nav.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest(".ck-bottom-tab") : null;
+      if (!a || a.getAttribute("aria-current") !== "page") return;
+      var t = byId[a.getAttribute("data-tab")];
+      if (!t) return;
+      e.preventDefault();
+      var id = t.href.split("#")[1] || "";
+      var target = id && document.getElementById(id);
+      var smooth = !(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      var behavior = smooth ? "smooth" : "auto";
+      if (target) target.scrollIntoView({ behavior: behavior, block: "start" });
+      else global.scrollTo({ top: 0, behavior: behavior });
+    });
+  };
+
   /* ══════════════════════════════════════════════════════════════════
    TÌM KIẾM TRONG THANH ĐIỀU HƯỚNG
    Quét chéo 4 trang + các công cụ + toàn bộ môn học ôn tập.
@@ -893,6 +969,7 @@
   /* ── Khởi động ─────────────────────────────────────────────────────── */
   CK.initShell = function () {
     CK.renderNav();
+    CK.renderBottomNav();
     CK.renderFooter();
     if (CK.theme.current() === "dark" && document.getElementById("ckThemeBtn")) {
       document.getElementById("ckThemeBtn").innerHTML = svg(SUN);
