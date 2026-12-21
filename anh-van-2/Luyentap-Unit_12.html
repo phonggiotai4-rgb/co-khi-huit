@@ -1726,6 +1726,211 @@ flex-shrink: 0;
         }
         .q-card, .check-row, .match-row, .opt-btn, .read-passage { background: rgba(255,255,255,.90) !important; }
     }
+
+    /* ---------- Áp dụng từ Unit 07: tab SUMMARY BOARD + nút footer (ghi đè bản cũ) ---------- */
+    #testApp header { position: relative; }
+    .sidebar-tab {
+        background: linear-gradient(160deg, var(--brand), var(--brand-deep));
+        border: 1px solid var(--brand-deep); border-right: 0;
+        color: #fff; padding: 26px 7px;
+        border-radius: 22px 0 0 22px;
+        letter-spacing: .08em;
+        box-shadow: -3px 0 10px rgba(3, 78, 162, .25);
+        backdrop-filter: none; -webkit-backdrop-filter: none;
+    }
+    .sidebar-tab:hover { background: var(--brand-deep); color: #fff; }
+    .sidebar-tab .tab-badge { background: #fff; color: var(--brand-deep); }
+    .nav-btn { background: transparent; border: 1.5px solid rgba(255, 255, 255, .85); }
+    #testApp footer .nav #sec-name { font-weight: 700; color: #fff; }
+    /* ---------- Part 1 Listening: bố cục giống ảnh mẫu, màu giữ palette cũ ---------- */
+    /* Thanh Instructions thu gọn + trạng thái audio (Paused/Playing) trên header */
+    .instr-toggle {
+        display: inline-flex; align-items: center; gap: 7px;
+        background: transparent; border: 0; border-radius: var(--r-md);
+        color: #fff; font-family: inherit; font-size: 14px; font-weight: 700;
+        padding: 7px 10px; cursor: pointer; white-space: nowrap;
+        transition: background var(--dur-fast) var(--ease-out);
+    }
+    .instr-toggle:hover { background: rgba(255, 255, 255, .16); }
+    .instr-caret {
+        width: 8px; height: 8px; flex: 0 0 auto;
+        border-right: 2px solid #fff; border-bottom: 2px solid #fff;
+        transform: rotate(225deg); margin-bottom: -3px;
+        transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .instr-toggle.collapsed .instr-caret { transform: rotate(45deg); margin-bottom: 3px; }
+    .instruction-bar.collapsed { display: none; }
+    .audio-status {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+    /* Cột câu hỏi ở giữa, card phẳng viền mảnh như ảnh mẫu (chỉ Part 1) */
+    @media (max-width: 1200px) { #part1 { padding-right: 64px; } } /* màn hẹp: chừa chỗ cho tab SUMMARY BOARD, khỏi che chevron */
+    #part1 .transcript { max-width: 920px; margin: 0 auto 18px; border-radius: 8px; }
+    #part1 .q-card {
+        max-width: 920px; margin: 0 auto 18px;
+        background: rgba(255, 255, 255, .92);
+        border: 1px solid var(--brand-25);
+        border-radius: 8px;
+        box-shadow: var(--sh-xs);
+    }
+    #part1 .q-line { align-items: flex-start; gap: 12px; padding: 16px 18px 8px 20px; }
+    #part1 .q-line .sentence { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.5; }
+    #part1 .q-line .blank { min-width: 110px; border-bottom: 1.5px solid var(--gray-400); }
+    #part1 .opt-toggle { padding: 4px 2px 8px 8px; margin-left: auto; }
+    #part1 .opt-chev { width: 12px; height: 12px; border-right-width: 2.5px; border-bottom-width: 2.5px; border-color: var(--gray-600); }
+    #part1 .opt-box { margin: 0 20px 16px; border-radius: 8px; }
+    /* Chỉ hiện dòng đáp án khi đã chọn / đã chấm — "Correct Answer: …" như ảnh mẫu */
+    #part1 .q-answer { display: none; padding: 0 20px 16px; font-size: 15px; }
+    #part1 .q-answer.has-answer, #part1 .q-answer.ok, #part1 .q-answer.no { display: block; }
+    #part1 .q-answer::before { display: none; }
+    /* Tab SUMMARY BOARD: nền brand đặc như ảnh mẫu (giữ màu cũ), badge trắng trên nền brand */
+    .sidebar-tab .tab-badge { background: #fff; color: var(--brand-deep); }
+    /* Footer: tên phần đậm + nút mũi tên vòng trong suốt như ảnh mẫu */
+    #testApp footer .nav #sec-name { font-weight: 700; color: #fff; }
+    @media (max-width: 760px) {
+        #part1 .q-line { flex-direction: row; align-items: flex-start; }
+        #part1 .q-line .sentence { font-size: 15px; }
+        #part1 .q-line .blank { min-width: 72px; }
+        .audio-status { display: none; }
+    }
+
+
+    /* Phần 1 dạng điền từ (gõ vào): card câu như ảnh mẫu, đáp án hiện dưới câu */
+    #part1 .g-list { max-width: 920px; margin: 0 auto; }
+    #part1 .g-row {
+        display: block;
+        background: rgba(255, 255, 255, .92);
+        border: 1px solid var(--brand-25);
+        border-radius: 8px;
+        padding: 16px 20px; margin-bottom: 18px;
+        box-shadow: var(--sh-xs);
+    }
+    #part1 .g-prompt { width: auto; text-align: left; font-weight: 700; font-size: 16px; color: var(--text); margin-bottom: 8px; }
+    #part1 .g-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    #part1 .g-box input { width: min(300px, 100%); min-width: 0; }
+    #part1 .mark:empty { display: none; }
+    #part1 .mark { display: block; margin-top: 8px; font-size: 15px; }
+    #part1 .mark::before { display: none; }
+    #part1 .mark.ok { color: var(--brand-deep); }
+    /* ---------- Popup player khi bấm loa: bố cục như ảnh mẫu, màu giữ brand cũ ---------- */
+    #testApp header { position: relative; }
+    .audio-pop {
+        position: absolute; top: calc(100% + 8px); left: 12px;
+        width: 368px; max-width: calc(100vw - 24px);
+        background: var(--white);
+        border: 1px solid var(--glass-3-br);
+        border-radius: 18px;
+        box-shadow: 0 14px 36px rgba(3, 78, 162, .24);
+        padding: 14px 18px 10px;
+        z-index: 120;
+        animation: riseIn 180ms var(--ease-out) both;
+    }
+    .audio-pop-row { display: flex; align-items: center; gap: 10px; }
+    .pop-play {
+        flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;
+        border: 0; cursor: pointer; padding: 0;
+        background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+        display: inline-flex; align-items: center; justify-content: center;
+        box-shadow: var(--sh-sm);
+        transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+    }
+    .pop-play:hover { background: var(--brand-deep); }
+    .pop-play:active { transform: scale(.94); }
+    .pop-play svg { width: 19px; height: 19px; display: block; }
+    .audio-time { font-size: 14px; color: var(--text); min-width: 36px; font-variant-numeric: tabular-nums; }
+    .audio-pop-sep { flex: 0 0 auto; width: 1px; height: 20px; background: var(--gray-100); margin: 0 2px; }
+    .vol-icon { flex: 0 0 auto; color: var(--brand); display: inline-flex; }
+    .vol-icon svg { width: 21px; height: 21px; display: block; }
+    .vol-step {
+        flex: 0 0 auto; width: 24px; height: 28px; padding: 0;
+        border: 0; background: transparent; cursor: pointer;
+        color: var(--brand); font-size: 19px; line-height: 1; font-family: inherit;
+        border-radius: var(--r-sm);
+    }
+    .vol-step:hover { background: var(--brand-06); }
+    .vol-slider {
+        -webkit-appearance: none; appearance: none;
+        flex: 1 1 auto; min-width: 72px; height: 5px; border-radius: var(--r-full);
+        background: var(--brand); outline: none; cursor: pointer; margin: 0;
+    }
+    .vol-slider::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none;
+        width: 16px; height: 16px; border-radius: 50%;
+        background: var(--brand); border: 2px solid #fff;
+        box-shadow: 0 1px 4px rgba(3, 78, 162, .35); cursor: pointer;
+    }
+    .vol-slider::-moz-range-thumb {
+        width: 12px; height: 12px; border-radius: 50%;
+        background: var(--brand); border: 2px solid #fff; cursor: pointer;
+    }
+    .vol-slider::-moz-range-track { height: 5px; border-radius: var(--r-full); background: var(--gray-100); }
+    .vol-slider::-moz-range-progress { height: 5px; border-radius: var(--r-full); background: var(--brand); }
+    .tapescript-link {
+        display: flex; align-items: center; justify-content: center; gap: 7px;
+        margin: 8px auto 2px; padding: 4px 8px;
+        border: 0; background: transparent; cursor: pointer;
+        color: var(--brand); font-family: inherit; font-size: 14.5px; font-weight: 600;
+        text-decoration: underline; text-underline-offset: 3px;
+        border-radius: var(--r-sm);
+    }
+    .tapescript-link:hover { color: var(--brand-deep); }
+    .tapescript-link svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+    /* ---------- Modal Tapescript: như ảnh mẫu (nền mờ cả trang, hộp xám cuộn bên trong) ---------- */
+    .tape-backdrop {
+        position: fixed; inset: 0; z-index: 250;
+        background: var(--brand-45);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        display: flex; align-items: center; justify-content: center;
+        padding: 20px;
+    }
+    .tape-modal {
+        width: min(660px, 100%);
+        max-height: calc(100vh - 40px);
+        display: flex; flex-direction: column;
+        background: var(--white);
+        border: 1px solid var(--glass-3-br);
+        border-radius: 10px;
+        box-shadow: 0 24px 56px rgba(3, 78, 162, .20);
+        overflow: hidden;
+        animation: riseIn 180ms var(--ease-out) both;
+    }
+    .tape-head {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 15px 18px 2px;
+    }
+    .tape-title {
+        display: inline-flex; align-items: center; gap: 8px;
+        color: var(--brand); font-size: 17px; font-weight: 700;
+    }
+    .tape-title svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .tape-close {
+        flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+        border: 1.5px solid var(--gray-300); background: #fff; color: var(--gray-400);
+        display: inline-flex; align-items: center; justify-content: center;
+        cursor: pointer; padding: 0;
+        transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+    .tape-close svg { width: 11px; height: 11px; display: block; }
+    .tape-close:hover { background: linear-gradient(135deg, var(--brand), var(--brand-deep)); border-color: var(--brand); color: #fff; }
+    .tape-body {
+        position: relative;
+        margin: 12px 18px 18px;
+        background: var(--off-white);
+        border-radius: 8px;
+        padding: 16px 18px;
+        max-height: min(380px, calc(100vh - 165px));
+        overflow-y: auto;
+        font-size: 15.5px; line-height: 1.55; color: var(--text);
+    }
+    .tape-body p { margin: 0 0 3px; padding: 2px 7px; border-radius: 6px; }
+    .tape-body p.speaking { background: var(--brand-06); box-shadow: inset 0 0 0 1px var(--brand-25); }
+    @media (max-width: 560px) {
+        .tape-backdrop { padding: 12px; }
+        .tape-body { margin: 10px 12px 12px; font-size: 14.5px; }
+    }
 </style>
 </head>
 <body>
@@ -1888,6 +2093,8 @@ flex-shrink: 0;
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <button class="speaker-btn" id="audioBtn" onclick="toggleAudio()" title="Nghe đoạn hội thoại"><span id="audioIcon"></span></button>
+        <span class="audio-status" aria-live="polite"><span id="audioStatusText">Paused</span></span>
+        <button class="instr-toggle" id="instrToggle" type="button" aria-expanded="true" aria-controls="instruction-text" title="Ẩn/hiện hướng dẫn">Instructions<span class="instr-caret" aria-hidden="true"></span></button>
     </div>
     <div class="timer" id="timer">45:00</div>
     <div class="hdr-right">
@@ -1896,7 +2103,22 @@ flex-shrink: 0;
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>
         </button>
     </div>
-</header>
+<div class="audio-pop" id="audioPop" hidden role="dialog" aria-label="Trình phát âm thanh" aria-hidden="true">
+        <div class="audio-pop-row">
+            <button class="pop-play" id="popPlayBtn" type="button" title="Phát / tạm dừng" aria-label="Phát hoặc tạm dừng đoạn hội thoại"><span id="popPlayIcon"></span></button>
+            <span class="audio-time" id="audioTime">--:--</span>
+            <span class="audio-pop-sep" aria-hidden="true"></span>
+            <span class="vol-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z" fill="currentColor"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.2 6.6a8 8 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <button class="vol-step" id="volDown" type="button" aria-label="Giảm âm lượng">&minus;</button>
+            <input class="vol-slider" id="volSlider" type="range" min="0" max="100" step="1" value="100" aria-label="Âm lượng">
+            <button class="vol-step" id="volUp" type="button" aria-label="Tăng âm lượng">+</button>
+        </div>
+        <button class="tapescript-link" id="viewTapeBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8L19 7v13.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20.5v-16A1.5 1.5 0 0 1 6 2.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 2.8V8H19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13h7M8.5 16.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>View tapescript</span>
+        </button>
+    </div>
+    </header>
   <div class="more-menu" id="moreMenu" role="menu">
     <button class="more-item" type="button" role="menuitem" onclick="exitTest()">
       <span class="x"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span>
@@ -1995,6 +2217,30 @@ flex-shrink: 0;
 
 <div class="sidebar-tab" id="sidebarTab" onclick="toggleSummary()" title="Xem bảng tổng hợp kết quả">BẢNG TỔNG HỢP</div>
 
+<div class="tape-backdrop" id="tapeBackdrop" hidden>
+    <div class="tape-modal" role="dialog" aria-modal="true" aria-labelledby="tapeTitle">
+        <div class="tape-head">
+            <span class="tape-title" id="tapeTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8L19 7v13.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20.5v-16A1.5 1.5 0 0 1 6 2.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 2.8V8H19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13h7M8.5 16.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Tapescript</span>
+            <button class="tape-close" id="tapeClose" type="button" title="Đóng" aria-label="Đóng tapescript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="tape-body" id="tapeBody">
+            <p class="tape-line">Sharon: Hi Craig! How was your weekend?</p>
+            <p class="tape-line">Craig: It was great, thanks. I had a very good weekend.</p>
+            <p class="tape-line">Sharon: What did you do?</p>
+            <p class="tape-line">Craig: I saw my favorite band on Saturday night.</p>
+            <p class="tape-line">Sharon: Oh, nice! Was it in a big stadium?</p>
+            <p class="tape-line">Craig: No, the place was very small. There were only about a hundred people.</p>
+            <p class="tape-line">Sharon: That sounds fun. Was it crowded?</p>
+            <p class="tape-line">Craig: Yes, and after the concert I was very hot. I needed some fresh air!</p>
+            <p class="tape-line">Sharon: I can imagine. I went for a long walk on Sunday morning.</p>
+            <p class="tape-line">Craig: Did you enjoy it?</p>
+            <p class="tape-line">Sharon: I did, but I was very cold afterward. Luckily, my sister had made a cake.</p>
+            <p class="tape-line">Craig: Really? How was it?</p>
+            <p class="tape-line">Sharon: It was very tasty. I ate two pieces!</p>
+        </div>
+    </div>
+</div>
+
 <div class="summary-backdrop" id="summaryBackdrop" onclick="closeSummary()"></div>
 
 <aside class="summary-panel" id="summaryPanel">
@@ -2023,7 +2269,7 @@ flex-shrink: 0;
         <span id="sec-name">Listening</span>
         <span class="nav-sep">|</span>
         <button class="nav-btn" id="prevBtn" onclick="prev()" title="Trước" aria-label="Câu trước">&#8592;</button>
-        <span id="q-count">Câu hỏi 1-5 của 40</span>
+        <span id="q-count">Questions 1-5 of 40</span>
         <button class="nav-btn" id="nextBtn" onclick="next()" title="Sau" aria-label="Câu sau">&#8594;</button>
     </div>
 </footer>
@@ -2238,7 +2484,7 @@ const SEL = {
 };
 
 const PART_INFO = {
-    1: { name:'Listening', count:'Câu hỏi 1-5 của 40', ins:'Listen and complete the sentences with the correct words.' },
+    1: { name:'Listening', count:'Questions 1-5 of 40', ins:'Listen and complete the sentences with the correct words.' },
     2: { name:'Vocabulary: entertainment', count:'Câu hỏi 6-10 của 40', ins:'Match the words with the correct categories.' },
     3: { name:'Vocabulary: music', count:'Câu hỏi 11-15 của 40', ins:'Write the name of the instrument.' },
     4: { name:'Vocabulary: gradable and extreme adjectives', count:'Câu hỏi 16-20 của 40', ins:'Match the adjectives with phrases with similar meanings.' },
@@ -2377,6 +2623,15 @@ document.querySelectorAll('.opt-toggle').forEach(tg => {
     });
 });
 
+/* Nút Instructions trên header: ẩn/hiện thanh hướng dẫn */
+const instrToggle = document.getElementById('instrToggle');
+if (instrToggle) instrToggle.addEventListener('click', function () {
+    const bar = document.getElementById('instruction-text');
+    const collapsed = bar.classList.toggle('collapsed');
+    this.classList.toggle('collapsed', collapsed);
+    this.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+});
+
 /* Bấm nút để chọn / bỏ chọn */
 document.querySelectorAll('.opt-btn').forEach(btn => {
     btn.addEventListener('click', function () {
@@ -2388,6 +2643,7 @@ document.querySelectorAll('.opt-btn').forEach(btn => {
 
         const el = document.getElementById((box.dataset.p1 ? 'ans-' : 'r-') + (box.dataset.p1 || box.dataset.read));
         el.className = 'q-answer';
+        el.classList.toggle('has-answer', !wasSel);
         el.textContent = 'Đáp án của bạn: ' +
             (wasSel ? '—' : this.querySelector('.opt-text').textContent);
         updateProgress();
@@ -2637,6 +2893,73 @@ let audioToken = 0;       // chống lỗi khi bấm nhanh liên tiếp
 /* Icon dùng currentColor nên tự đổi theo trạng thái của nút (design.md: 1 màu nhấn) */
 const ICON_PLAY = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z" fill="currentColor"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.2 6.6a8 8 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const ICON_STOP = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="3" fill="currentColor"/></svg>';
+const ICON_POP_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg>';
+const ICON_POP_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="#fff"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="#fff"/></svg>';
+
+/* --- Popup player (bấm loa): tạm dừng / tiếp tục, âm lượng, thời gian --- */
+let audioPaused = false;          // đang tạm dừng giữa hội thoại (popup)
+let audioVolume = 1;              // âm lượng 0..1, áp dụng từ câu TTS tiếp theo
+let audioStartedAt = 0;           // mốc bắt đầu đoạn đang phát (đồng hồ)
+let audioElapsedBefore = 0;       // số giây đã tích lũy trước đoạn đang phát
+let audioTimer = null;
+const AUDIO_TOTAL_SEC = Math.max(1, Math.round(DIALOGUE.join(' ').split(/\s+/).filter(Boolean).length / (150 * 0.92) * 60));
+
+function fmtAudioTime(s) {
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+function audioElapsed() {
+    return audioElapsedBefore + ((audioOn && !audioPaused && audioStartedAt) ? (Date.now() - audioStartedAt) / 1000 : 0);
+}
+function refreshAudioTime() {
+    const el = document.getElementById('audioTime');
+    if (!el) return;
+    const elapsed = audioElapsed();
+    /* Chưa phát / đã phát xong: hiện tổng thời lượng như ảnh mẫu; đang phát/dừng giữa chừng: giờ đã trôi */
+    el.textContent = fmtAudioTime((!audioOn && !audioPaused && elapsed < 0.5) ? AUDIO_TOTAL_SEC : Math.min(elapsed, AUDIO_TOTAL_SEC));
+}
+function refreshAudioPop() {
+    const icon = document.getElementById('popPlayIcon');
+    if (icon) icon.innerHTML = (audioOn && !audioPaused) ? ICON_POP_PAUSE : ICON_POP_PLAY;
+    refreshAudioTime();
+}
+function startAudioClock() {
+    stopAudioClock();
+    audioTimer = setInterval(refreshAudioTime, 250);
+}
+function stopAudioClock() {
+    if (audioTimer) { clearInterval(audioTimer); audioTimer = null; }
+}
+function setVolume(v) {
+    audioVolume = Math.round(Math.min(1, Math.max(0, v)) * 100) / 100;
+    const slider = document.getElementById('volSlider');
+    if (slider) {
+        slider.value = String(Math.round(audioVolume * 100));
+        const pct = Math.round(audioVolume * 100);
+        slider.style.background = 'linear-gradient(90deg, var(--brand) ' + pct + '%, var(--gray-100) ' + pct + '%)';
+    }
+}
+function closeAudioPop() {
+    const pop = document.getElementById('audioPop');
+    if (pop) { pop.hidden = true; pop.setAttribute('aria-hidden', 'true'); }
+}
+function openTapescript() {
+    closeAudioPop();
+    const bd = document.getElementById('tapeBackdrop');
+    const body = document.getElementById('tapeBody');
+    if (!bd) return;
+    bd.hidden = false;
+    if (body) {
+        const speaking = body.querySelector('.tape-line.speaking');
+        body.scrollTop = (audioOn && speaking) ? Math.max(0, speaking.offsetTop - 10) : 0;
+    }
+    const closeBtn = document.getElementById('tapeClose');
+    if (closeBtn) closeBtn.focus();
+}
+function closeTapescript() {
+    const bd = document.getElementById('tapeBackdrop');
+    if (bd) bd.hidden = true;
+}
 
 function setAudioUI(playing) {
     const btn = document.getElementById('audioBtn');
@@ -2648,21 +2971,59 @@ function setAudioUI(playing) {
         btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     }
     if (icon) icon.innerHTML = playing ? ICON_STOP : ICON_PLAY;
+    const st = document.getElementById('audioStatusText');
+    if (st) st.textContent = playing ? 'Playing' : 'Paused';
+    refreshAudioPop();
 }
 
 function highlightLine(i) {
     const lines = document.querySelectorAll('.transcript .box p');
     lines.forEach((p, k) => p.classList.toggle('speaking', k === i));
-    if (lines[i] && lines[i].scrollIntoView) lines[i].scrollIntoView({ block: 'nearest' });
+    const tr = document.querySelector('.transcript');
+    if (tr && tr.open && lines[i] && lines[i].scrollIntoView) lines[i].scrollIntoView({ block: 'nearest' });
+    /* Đồng bộ highlight trong modal Tapescript (cuộn riêng khung xám, không cuộn trang nền) */
+    const tapeLines = document.querySelectorAll('.tape-line');
+    tapeLines.forEach((p, k) => p.classList.toggle('speaking', k === i));
+    const bd = document.getElementById('tapeBackdrop');
+    const tapeBody = document.getElementById('tapeBody');
+    if (bd && !bd.hidden && tapeBody && tapeLines[i]) {
+        tapeBody.scrollTop = Math.max(0, tapeLines[i].offsetTop - tapeBody.clientHeight / 2 + tapeLines[i].clientHeight / 2);
+    }
 }
 
 function clearHighlight() {
-    document.querySelectorAll('.transcript .box p.speaking').forEach(p => p.classList.remove('speaking'));
+    document.querySelectorAll('.transcript .box p.speaking, .tape-line.speaking').forEach(p => p.classList.remove('speaking'));
 }
 
+/* Bấm loa trên header: mở/đóng popup player; mở lần đầu (hoặc khi đã dừng hẳn) thì phát hội thoại */
 function toggleAudio() {
-    if (audioOn) stopAudio();
-    else startAudio();
+    const pop = document.getElementById('audioPop');
+    if (!pop) { if (audioOn) stopAudio(); else startAudio(); return; }
+    const willOpen = pop.hidden;
+    pop.hidden = !willOpen;
+    pop.setAttribute('aria-hidden', String(!willOpen));
+    refreshAudioPop();
+    if (willOpen && !audioOn) startAudio();
+}
+
+/* Nút tròn trong popup: phát / tạm dừng tại chỗ */
+function togglePauseAudio() {
+    if (!audioOn) { startAudio(); return; }
+    if (audioPaused) {
+        audioPaused = false;
+        audioStartedAt = Date.now();
+        if (hasTTS) window.speechSynthesis.resume();
+        setAudioUI(true);
+        startAudioClock();
+    } else {
+        audioElapsedBefore = audioElapsed();
+        audioStartedAt = 0;
+        audioPaused = true;
+        if (hasTTS) window.speechSynthesis.pause();
+        setAudioUI(false);
+        stopAudioClock();
+    }
+    refreshAudioPop();
 }
 
 function startAudio() {
@@ -2671,12 +3032,15 @@ function startAudio() {
         return;
     }
     stopAudio();
-    const tr = document.querySelector('.transcript');
-    if (tr) tr.open = true;          // mở transcript để theo dõi câu đang đọc
+    /* Không tự mở transcript nữa — người dùng bấm "View tapescript" trong popup khi muốn xem */
     audioToken++;
     audioOn = true;
+    audioPaused = false;
+    audioElapsedBefore = 0;
+    audioStartedAt = Date.now();
     audioLine = 0;
     setAudioUI(true);
+    startAudioClock();
     speakLine();
 }
 
@@ -2687,12 +3051,13 @@ function speakLine() {
 
     const u = new SpeechSynthesisUtterance(DIALOGUE[audioLine]);
     u.lang = 'en-US';
+    u.volume = audioVolume;
     u.rate = 0.92;
     u.pitch = (audioLine % 2 === 0) ? 1.15 : 0.9;
     u.onend = function () {
         if (token !== audioToken) return;
-        // Chrome đôi khi tự dừng sau ~15 giây
-        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        // Chrome đôi khi tự dừng sau ~15 giây (trừ khi người dùng đang tạm dừng ở popup)
+        if (window.speechSynthesis.paused && !audioPaused) window.speechSynthesis.resume();
         audioLine++;
         speakLine();
     };
@@ -2707,6 +3072,10 @@ function speakLine() {
 
 function stopAudio() {
     audioOn = false;
+    audioPaused = false;
+    audioElapsedBefore = 0;
+    audioStartedAt = 0;
+    stopAudioClock();
     audioToken++;
     if (hasTTS) window.speechSynthesis.cancel();
     clearHighlight();
@@ -2721,6 +3090,41 @@ function stopAudio() {
         btn.title = 'Trình duyệt của bạn không hỗ trợ phát audio';
     }
     setAudioUI(false);
+    setVolume(1);
+})();
+
+/* --- Gắn sự kiện cho popup player --- */
+(function initAudioPop() {
+    const playBtn = document.getElementById('popPlayBtn');
+    if (playBtn) playBtn.addEventListener('click', togglePauseAudio);
+
+    const slider = document.getElementById('volSlider');
+    if (slider) slider.addEventListener('input', function () { setVolume(Number(this.value) / 100); });
+    const volDown = document.getElementById('volDown');
+    if (volDown) volDown.addEventListener('click', function () { setVolume(audioVolume - 0.1); });
+    const volUp = document.getElementById('volUp');
+    if (volUp) volUp.addEventListener('click', function () { setVolume(audioVolume + 0.1); });
+
+    const tapeBtn = document.getElementById('viewTapeBtn');
+    if (tapeBtn) tapeBtn.addEventListener('click', openTapescript);
+
+    const tapeClose = document.getElementById('tapeClose');
+    if (tapeClose) tapeClose.addEventListener('click', closeTapescript);
+    const tapeBackdrop = document.getElementById('tapeBackdrop');
+    if (tapeBackdrop) tapeBackdrop.addEventListener('click', function (e) {
+        if (e.target === tapeBackdrop) closeTapescript();
+    });
+
+    /* Bấm ra ngoài popup / nút loa thì đóng (audio vẫn tiếp tục nếu đang phát) */
+    document.addEventListener('click', function (e) {
+        const pop = document.getElementById('audioPop');
+        if (!pop || pop.hidden) return;
+        if (e.target.closest('#audioPop') || e.target.closest('#audioBtn')) return;
+        closeAudioPop();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closeAudioPop(); closeTapescript(); }
+    });
 })();
 
 /* ============================================================
@@ -2778,8 +3182,9 @@ function gradeInputs(attr, items, markPrefix, mark) {
             const right = items[i - 1].keys[0];
             el.className = 'mark';
             if (!ok) inp.value = right;
-            if (ok) { el.textContent = ''; el.classList.add('ok'); }
-            else { el.textContent = (val ? val + '  ·  ' : '') + 'Đáp án đúng: ' + right; el.classList.add('no'); }
+            const isListeningInput = (typeof P1 !== 'undefined' && items === P1);
+            if (ok) { el.textContent = (isListeningInput ? 'Correct Answer: ' + right : ''); el.classList.add('ok'); }
+            else { el.textContent = isListeningInput ? ((val ? 'Your answer: ' + val + '  ·  ' : '') + 'Correct Answer: ' + right) : ((val ? val + '  ·  ' : '') + 'Đáp án đúng: ' + right); el.classList.add('no'); }
         }
     });
     return { done: done, answered: answered, total: items.length };
@@ -2800,14 +3205,15 @@ function gradeMC(list, mark) {
             const right = box.querySelector('.opt-btn[data-value="' + item.answer + '"] .opt-text');
             const el = document.getElementById('r-' + item.num);
             el.className = 'q-answer';
+            const isListening = (typeof MC1 !== 'undefined' && list === MC1);
             if (ok) {
-                el.textContent = '✔ Đáp án của bạn: ' + chosen;
+                el.textContent = isListening ? 'Correct Answer: ' + right.textContent : '✔ Đáp án của bạn: ' + chosen;
                 el.classList.add('ok');
             } else if (val) {
-                el.textContent = '✘ Đáp án của bạn: ' + chosen + '  ·  Đáp án đúng: ' + right.textContent;
+                el.textContent = isListening ? 'Your answer: ' + chosen + '  ·  Correct Answer: ' + right.textContent : '✘ Đáp án của bạn: ' + chosen + '  ·  Đáp án đúng: ' + right.textContent;
                 el.classList.add('no');
             } else {
-                el.textContent = '→ Đáp án đúng: ' + right.textContent;
+                el.textContent = isListening ? 'Correct Answer: ' + right.textContent : '→ Đáp án đúng: ' + right.textContent;
                 el.classList.add('ok');
             }
             box.querySelectorAll('.opt-btn').forEach(b => {

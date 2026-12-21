@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tính năng — CƠ KHÍ HUIT</title>
-<meta name="description" content="Các công cụ hỗ trợ việc học: robot widget, quy đổi điểm số, tính điểm học phần, GPA tích lũy, mô phỏng đăng ký học phần, tính học phí và danh sách giảng viên.">
+<meta name="description" content="Các công cụ hỗ trợ việc học: quy đổi điểm số, tính điểm học phần, GPA tích lũy, mô phỏng đăng ký học phần, tính học phí và danh sách giảng viên.">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=20261017g">
+<link rel="stylesheet" href="assets/app.css?v=20261214b">
 <style>
 .page-head{margin-bottom:var(--gutter)}
 .page-head .ck-page-sub{max-width:78ch}
@@ -67,40 +67,6 @@
 .quick b{display:block;font:600 13.5px/1.35 var(--font-display);color:var(--text-strong)}
 .quick span{display:block;font:400 12px/1.45 var(--font-display);color:var(--text-muted);margin-top:2px}
 @media (max-width:768px){.quick a{background:rgba(255,255,255,.88);backdrop-filter:none}}
-/* ══ ROBOT WIDGET — nhúng trực tiếp, luôn chạy trên trang này ══ */
-.lab{margin-bottom:var(--gutter);padding:18px;border-radius:var(--r-xl);
-  box-shadow:var(--sh-md),inset 0 1px 0 var(--hi);scroll-margin-top:96px}
-.lab-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  justify-content:flex-end;padding:4px 6px 16px}
-.lab-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-
-.lab-frame{position:relative;aspect-ratio:16/10;min-height:440px;
-  border-radius:var(--r-lg);overflow:hidden;background:#E9ECF3;
-  border:1px solid var(--brand-06);box-shadow:inset 0 1px 3px var(--brand-06)}
-.lab-frame iframe{display:block;width:100%;height:100%;border:0;background:#E9ECF3}
-.lab-frame:fullscreen{aspect-ratio:auto;height:100vh;min-height:100vh;border:0;border-radius:0}
-
-.lab-loader{position:absolute;inset:0;z-index:2;display:grid;place-items:center;align-content:center;
-  gap:12px;padding:18px;text-align:center;background:rgba(255,255,255,.72);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  font:600 13.5px/1.5 var(--font-display);color:var(--text-strong)}
-.lab-loader[hidden]{display:none}
-.lab-loader svg{width:28px;height:28px;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-@media (max-width:768px){
-  .lab{padding:12px;border-radius:var(--r-lg)}
-  .lab-head{padding:2px 2px 12px;gap:10px}
-  .lab-acts{width:100%;gap:8px}
-  /* Nút điều khiển lab giữ nguyên nhãn chữ, không bị ép thành ô 40px của nav. */
-  .lab-acts .ck-icon-btn{
-    width:auto;height:auto;min-height:38px;padding:8px 12px;
-    border-radius:var(--r-full);background:var(--glass-1-bg);
-    white-space:nowrap;font-size:12px;
-  }
-  .lab-frame{aspect-ratio:auto;height:68vh;min-height:460px}
-}
-
 /* ══════════════════════════════════════════════════════════════════
    HIỆU ỨNG TRANG TÍNH NĂNG
    ------------------------------------------------------------------
@@ -249,58 +215,11 @@
   box-shadow:0 6px 16px rgba(3,78,162,.22);
 }
 
-/* --- Phòng thí nghiệm -------------------------------------------- */
-.lab{overflow:hidden}
-.lab::before{
-  content:"";position:absolute;top:0;left:34px;right:34px;height:2px;
-  border-radius:2px;pointer-events:none;
-  background:linear-gradient(90deg,transparent,var(--brand-20),transparent);
-}
-.lab-frame::after{
-  content:"";position:absolute;inset:10px;z-index:3;pointer-events:none;
-  border-radius:12px;
-  background:
-    linear-gradient(var(--brand-25),var(--brand-25)) left  top   /22px 2px no-repeat,
-    linear-gradient(var(--brand-25),var(--brand-25)) left  top   /2px 22px no-repeat,
-    linear-gradient(var(--brand-25),var(--brand-25)) right top   /22px 2px no-repeat,
-    linear-gradient(var(--brand-25),var(--brand-25)) right top   /2px 22px no-repeat,
-    linear-gradient(var(--brand-25),var(--brand-25)) left  bottom/22px 2px no-repeat,
-    linear-gradient(var(--brand-25),var(--brand-25)) left  bottom/2px 22px no-repeat,
-    linear-gradient(var(--brand-25),var(--brand-25)) right bottom/22px 2px no-repeat,
-    linear-gradient(var(--brand-25),var(--brand-25)) right bottom/2px 22px no-repeat;
-}
-.lab-loader{overflow:hidden}
-.lab-loader::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
-  transform:translateX(-100%);animation:labShine 1.7s linear infinite;
-}
-@keyframes labShine{to{transform:translateX(100%)}}
-#labPill .dot{transition:background var(--dur-fast) var(--ease-out)}
-#labPill.solid .dot,
-#labPill.mid .dot{animation:labDot 1.9s infinite}
-@keyframes labDot{
-  0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}
-  70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}
-  100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}
-}
-
-/* Nút điều khiển lab trên nền tối: tránh nền trắng mờ làm chữ khó đọc. */
-:root[data-theme="dark"] .lab-acts .ck-icon-btn{
-  background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
-  border-color:rgba(255,255,255,.14);
-}
-:root[data-theme="dark"] .lab-acts .ck-icon-btn:hover{
-  background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.07));
-}
-
 /* --- Màn hình nhỏ ------------------------------------------------ */
 @media (max-width:768px){
   .fx-head::before{left:-20px;top:-30px;width:260px;height:170px}
   .fx-chips{gap:6px}
   .fx-chip{font-size:11px;padding:6px 10px}
-  .lab::before{left:16px;right:16px}
-  .lab-frame::after{inset:8px}
 }
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none}
@@ -339,34 +258,6 @@
       </span>
     </div>
   </header>
-
-  <section class="lab glass g2" id="robot-widget" aria-label="Phòng thí nghiệm robot 6 trục — HUIT">
-    <div class="lab-head">
-      <div class="lab-acts">
-        <span class="ck-pill mid" id="labPill"><i class="dot"></i><span id="labPillText">Đang tải</span></span>
-        <button class="ck-icon-btn" id="labToggle" type="button" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9.5 9v6M14.5 9v6"/></svg>
-          Tạm dừng
-        </button>
-        <button class="ck-icon-btn" id="labFs" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5H4.5a1 1 0 0 0-1 1V8M16 3.5h3.5a1 1 0 0 1 1 1V8M8 20.5H4.5a1 1 0 0 1-1-1V16M16 20.5h3.5a1 1 0 0 0 1-1V16"/></svg>
-          Toàn màn hình
-        </button>
-        <a class="ck-icon-btn" href="tools/lab-robot.html" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8.5 8.5M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
-          Mở tab riêng
-        </a>
-      </div>
-    </div>
-    <div class="lab-frame" id="labFrame">
-      <div class="lab-loader" id="labLoader">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>
-        <span id="labMsg">Đang nạp phòng thí nghiệm…</span>
-      </div>
-      <iframe id="labFrameEl" src="tools/lab-robot.html" title="Phòng thí nghiệm robot — HUIT"
-              loading="lazy" allow="fullscreen" allowfullscreen></iframe>
-    </div>
-  </section>
 
   <section aria-labelledby="g1">
     <div class="group-head">
@@ -433,13 +324,11 @@
 
 <div data-ck-footer></div>
 
-<script src="assets/app.js?v=20261129c"></script>
+<script src="assets/app.js?v=20261221a"></script>
 <script>
 (function () {
   "use strict";
-  /* ROBOT không có thẻ: phòng thí nghiệm đã nhúng chạy thẳng trên trang này,
-     bấm vào thẻ chỉ cuộn xuống chỗ vốn đã hiện → thừa. */
-  var LIST = CK.TOOLS.filter(function (t) { return t.id !== "robot"; });
+  var LIST = CK.TOOLS;
   document.getElementById("toolCount").textContent = LIST.length + " công cụ";
 
   document.getElementById("tools").innerHTML = LIST.map(function (t, i) {
@@ -495,111 +384,13 @@
       '</span>' +
     '</a>';
   }).join("");
-
-  /* ══ Phòng thí nghiệm — luôn chạy, chỉ tạm dừng khi người dùng yêu cầu ══ */
-  var LAB = "tools/lab-robot.html";
-  var frame  = document.getElementById("labFrameEl");
-  var box    = document.getElementById("labFrame");
-  var loader = document.getElementById("labLoader");
-  var msg    = document.getElementById("labMsg");
-  var pill   = document.getElementById("labPill");
-  var pillTx = document.getElementById("labPillText");
-  var toggle = document.getElementById("labToggle");
-  var fsBtn  = document.getElementById("labFs");
-
-  var ICON_STOP  = CK.svg("M9.5 9v6M14.5 9v6");
-  var ICON_PLAY  = CK.svg("M8 5.5v13l11-6.5z");
-  var running = true;
-  var ready   = false;
-
-  function setPill(text, level) {
-    pillTx.textContent = text;
-    pill.className = "ck-pill " + level;
-  }
-
-  /* ── Sẵn sàng ────────────────────────────────────────────────────────
-     iframe có src sẵn trong HTML nên có thể nạp xong TRƯỚC khi script này chạy,
-     lúc đó sự kiện "load" đã nổ xong và không bắt được. Vì vậy kiểm tra trực tiếp
-     trạng thái tài liệu con, thay vì chỉ trông vào sự kiện.                      */
-  function markReady() {
-    if (ready) return;
-    ready = true;
-    loader.hidden = true;
-    running = true;
-    setPill("Đang chạy", "solid");
-    toggle.innerHTML = ICON_STOP + "Tạm dừng";
-    toggle.setAttribute("aria-pressed", "false");
-  }
-
-  function labReady() {
-    try {
-      var d = frame.contentDocument;
-      return !!(d && d.querySelector(".mr-root"));
-    } catch (e) { return false; }
-  }
-
-  var t0 = Date.now();
-  (function poll() {
-    if (labReady()) { markReady(); return; }
-    /* Hết giờ thì cứ bỏ lớp đè — nội dung đã tương tác được */
-    if (Date.now() - t0 > 15000) { markReady(); return; }
-    setTimeout(poll, 200);
-  })();
-
-  frame.addEventListener("load", function () {
-    var src = frame.getAttribute("src") || "";
-    if (src.indexOf("lab-robot") !== -1) markReady();
-  });
-
-  function pauseLab() {
-    if (!running) return;
-    frame.setAttribute("src", "about:blank");   /* dừng vòng lặp render, trả CPU về nền */
-    running = false;
-    ready = false;
-    msg.textContent = "Đã tạm dừng. Bấm “Tiếp tục” để chạy lại phòng thí nghiệm.";
-    loader.hidden = false;
-    setPill("Đã tạm dừng", "light");
-    toggle.innerHTML = ICON_PLAY + "Tiếp tục";
-    toggle.setAttribute("aria-pressed", "true");
-  }
-
-  function resumeLab() {
-    if (running) return;
-    msg.textContent = "Đang nạp phòng thí nghiệm…";
-    loader.hidden = false;
-    setPill("Đang tải", "mid");
-    toggle.innerHTML = ICON_STOP + "Tạm dừng";
-    toggle.setAttribute("aria-pressed", "false");
-    frame.setAttribute("src", LAB);
-    t0 = Date.now();
-    (function poll() {
-      if (labReady()) { markReady(); return; }
-      if (Date.now() - t0 > 15000) { markReady(); return; }
-      setTimeout(poll, 200);
-    })();
-  }
-
-  toggle.addEventListener("click", function () { running ? pauseLab() : resumeLab(); });
-
-  fsBtn.addEventListener("click", function () {
-    if (document.fullscreenElement) { document.exitFullscreen(); return; }
-    if (box.requestFullscreen) box.requestFullscreen().catch(function () {
-      CK.toast("Trình duyệt không cho phép toàn màn hình ở đây.");
-    });
-    else CK.toast("Trình duyệt của bạn không hỗ trợ toàn màn hình.");
-  });
-
-  /* Rời khỏi tab thì dừng lab cho đỡ tốn CPU */
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden && running) pauseLab();
-  });
 })();
 </script>
 
 <script>
 /* ══════════════════════════════════════════════════════════════════
    HIỆU ỨNG TRANG TÍNH NĂNG — tiến trình đọc, reveal, đếm công cụ,
-   đèn rọi theo con trỏ. Tách riêng để không đụng logic lab/robot.
+   đèn rọi theo con trỏ.
    ══════════════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
@@ -652,8 +443,6 @@
     el.classList.add("rv");
     revealIO.observe(el);
   }
-
-  bindReveal(document.querySelector(".lab"));
 
   Array.prototype.forEach.call(document.querySelectorAll(".group-head"), function (head) {
     bindReveal(head);

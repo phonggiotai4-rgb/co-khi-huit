@@ -45,9 +45,11 @@
   --glass-1-br: rgba(255, 255, 255, .70);
   --glass-2-br: rgba(255, 255, 255, .85);
   --glass-3-br: rgba(255, 255, 255, 1);
-  --blur-1: 16px;
-  --blur-2: 28px;
-  --blur-3: 44px;
+  /* Bán kính blur vừa phải: blur càng lớn càng tốn GPU khi cuộn,
+     8/12/20px trên nền sáng gần như không khác 16/28/44px bằng mắt. */
+  --blur-1: 8px;
+  --blur-2: 12px;
+  --blur-3: 20px;
   --hi: rgba(255, 255, 255, .95);
 
   /* --- Chữ --- */
@@ -163,6 +165,9 @@
    ============================================================ */
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 body {
   margin: 0;
@@ -175,7 +180,9 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* §2.1 — mesh nền: BẮT BUỘC, kính trắng chỉ nổi lên được khi có vùng tối hơn nó */
+/* §2.1 — mesh nền: BẮT BUỘC, kính trắng chỉ nổi lên được khi có vùng tối hơn nó.
+   Không dùng filter: blur ở đây: các radial-gradient đã mềm sẵn, còn blur
+   toàn màn hình phải vẽ lại mỗi lần cuộn và rất tốn GPU. */
 body::before {
   content: "";
   position: fixed;
@@ -189,7 +196,6 @@ body::before {
     radial-gradient(45% 40% at 92% 80%, rgba(160, 172, 190, .32),   transparent 70%),
     radial-gradient(40% 35% at 50% 50%, rgba(3, 78, 162, .08),       transparent 70%),
     linear-gradient(155deg, #F7F8FA, #E4E7ED);
-  filter: blur(90px);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) body::before {
@@ -246,6 +252,7 @@ body::before {
   .glass { background: rgba(255, 255, 255, .90); }
   .g1   { background: rgba(255, 255, 255, .86); }
   .g3   { background: rgba(255, 255, 255, .95); }
+  .glass, .g1, .g3 { backdrop-filter: none; -webkit-backdrop-filter: none; }
   :root[data-theme="dark"] .glass { background: rgba(20, 26, 40, .94); }
   :root[data-theme="dark"] .g1   { background: rgba(20, 26, 40, .90); }
   :root[data-theme="dark"] .g3   { background: rgba(24, 31, 46, .96); }
@@ -677,7 +684,7 @@ body::before {
 .site-footer-credit a:hover { text-decoration: underline; }
 
 /* Nút hành động trong chân trang — bo tròn pill, 40px (§4.5) */
-.site-footer-cta { margin: 16px 0 0; }
+.site-footer-cta { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .site-footer-cta .ck-btn {
   min-height: 40px;
   padding: 0 20px;

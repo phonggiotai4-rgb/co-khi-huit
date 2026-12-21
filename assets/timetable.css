@@ -34,8 +34,8 @@
   --pulse:rgba(3,78,162,.45);
   --line:var(--b06);
 
-  --blur:blur(28px) saturate(120%);
-  --blur-1:blur(16px) saturate(120%);
+  --blur:blur(12px) saturate(120%);
+  --blur-1:blur(8px) saturate(120%);
 
   --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px;
   --ease:cubic-bezier(.16,1,.3,1); --fast:140ms; --base:240ms;
@@ -97,13 +97,14 @@
 #tgb .g3{ background:var(--g3); border-color:var(--g3-br); border-radius:var(--r-md); }
 
 @supports (backdrop-filter:blur(1px)){
-#tgb .glass{ -webkit-backdrop-filter: backdrop-filter:var(--blur); }
-#tgb .g1{ -webkit-backdrop-filter: backdrop-filter:var(--blur-1); }
-#tgb .g3{ -webkit-backdrop-filter: backdrop-filter:blur(44px) saturate(120%); }
+#tgb .glass{ -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); }
+#tgb .g1{ -webkit-backdrop-filter:var(--blur-1); backdrop-filter:var(--blur-1); }
+#tgb .g3{ -webkit-backdrop-filter:blur(20px) saturate(120%); backdrop-filter:blur(20px) saturate(120%); }
 }
 
 @media (max-width:768px){
 #tgb .glass{ background:rgba(255,255,255,.90); }
+#tgb .glass,#tgb .g1,#tgb .g3{ backdrop-filter:none; -webkit-backdrop-filter:none; }
 :root[data-theme="dark"] .glass{ background:rgba(20,26,40,.92); }
 }
 
@@ -234,8 +235,10 @@
 #tgb .progress{height:6px;background:var(--fill-weak);border-radius:99px;margin-top:14px;overflow:hidden;
   box-shadow:inset 0 1px 2px var(--b06)}
 
-#tgb .progress i{display:block;height:100%;width:0;background: linear-gradient(135deg, var(--brand), var(--brand-deep));border-radius:99px;
-  transition:width .5s var(--ease);box-shadow:0 0 8px rgba(3,78,162,.4)}
+/* Thanh tiến độ chạy bằng transform scaleX thay vì width để không
+   kích hoạt layout; JS đặt transform (scaleX từ 0 đến 1). */
+#tgb .progress i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background: linear-gradient(135deg, var(--brand), var(--brand-deep));border-radius:99px;
+  transition:transform .45s var(--ease);box-shadow:0 0 8px rgba(3,78,162,.4)}
 
 #tgb .tabs-wrap{margin:26px 0 4px}
 

@@ -58,9 +58,6 @@
 
   /* Danh mục công cụ — dùng cho trang "Tính năng" và chân trang mọi trang */
   CK.TOOLS = [
-    { id: "robot",      href: "tools/lab-robot.html",          label: "ROBOT WIDGET",
-      desc: "Phòng thí nghiệm robot 6 trục mô phỏng thao tác cơ khí 3D",
-      icon: "M6 8h12M8 8V6a4 4 0 0 1 8 0v2M12 11v3m0 0-2.5 2.5M12 14l2.5 2.5M6 18h12" },
     { id: "convert",    href: "tools/quy-doi-diem-so.html",    label: "HỆ THỐNG QUY ĐỔI ĐIỂM SỐ",
       desc: "Quy đổi điểm 10 / thang 5 / thang 4 / thang A theo quy chuẩn HUIT",
       icon: "M7 8h10l-3-3m3 11H7l3 3M18 8a4 4 0 0 1 0 8M6 12a4 4 0 0 0 0-8" },
@@ -554,11 +551,11 @@
     if (!host) return;
 
     var fb    = "https://www.facebook.com/share/1CKqgvSyWo/";
+    var yt    = "https://www.youtube.com/@phonggia8183";
     var year  = 2027;
 
     var resources = [
       { href: "tinh-nang.html#tools",            label: "Kho đề cương & tài liệu" },
-      { href: "tools/lab-robot.html",            label: "Phòng thí nghiệm Robot 3D" },
       { href: "lich-su-lam-bai.html",            label: "Lịch sử làm bài của tôi" },
       { href: "tools/danh-sach-giang-vien.html", label: "Tra cứu giảng viên" }
     ].map(function (r) {
@@ -570,6 +567,13 @@
       '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
         '<path d="M13.6 21.5v-7.4h2.5l.4-2.9h-2.9V9.4c0-.84.23-1.41 1.44-1.41h1.54V5.32' +
         'A20.6 20.6 0 0 0 14.3 5.2c-2.15 0-3.62 1.31-3.62 3.72v2.19H8.02v2.9h2.66v7.49h2.92z"/>' +
+      '</svg>';
+
+    /* Icon YouTube nét dòng — khớp phong cách icon của site */
+    var ytIcon =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/>' +
+        '<path d="M10 9.6v4.8l4.4-2.4z" fill="currentColor" stroke="none"/>' +
       '</svg>';
 
     host.outerHTML =
@@ -594,6 +598,9 @@
               '<p class="site-footer-cta">' +
                 '<a class="ck-btn" href="' + fb + '" target="_blank" rel="noopener">' +
                   fbIcon + 'Kết nối Facebook (Trịnh Gia Phong)' +
+                '</a>' +
+                '<a class="ck-btn ghost" href="' + yt + '" target="_blank" rel="noopener" aria-label="Kênh YouTube @phonggia8183 (mở trong tab mới)">' +
+                  ytIcon + 'YouTube · @phonggia8183' +
                 '</a>' +
               '</p>' +
             '</div>' +

@@ -214,7 +214,7 @@ main{display:flex;flex-direction:column;gap:22px}
 @media (min-width:800px){
   .g6{grid-column:span 6}.g3{grid-column:span 3}
 }
-.field label{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+.field label,.grid12 label{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
   color:var(--muted);margin-bottom:8px}
 .inp,.sel{
   width:100%;min-height:48px;padding:12px 16px;font-size:14px;
@@ -230,8 +230,8 @@ main{display:flex;flex-direction:column;gap:22px}
   color:var(--faint);pointer-events:none}
 .sel{appearance:none;cursor:pointer;padding-right:40px;font-weight:600}
 .sel-wrap{position:relative}
-.sel-wrap svg{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:13px;height:13px;
-  color:var(--muted);pointer-events:none}
+.sel-wrap svg,.sel-wrap > i{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:13px;height:13px;
+  color:var(--muted);pointer-events:none;font-size:11px;display:grid;place-items:center}
 .sel option{background:var(--g3-bg);color:var(--text);font-weight:400}
 
 /* buttons §4.5 */
@@ -419,6 +419,306 @@ footer .note i{color:var(--strong)}
 #toast .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;
   background:var(--b10);border:1px solid var(--b20);color:var(--strong);font-size:14px}
 
+/* ============================================================
+   FX LAYER — hiệu ứng thị giác (chỉ thang brand, 1 accent)
+   ============================================================ */
+:root{
+  --fx-w:rgba(255,255,255,.92);
+  --fx-b:rgba(3,78,162,.20);
+  --fx-g:rgba(139,148,163,.26);
+  --fx-spot:rgba(3,78,162,.075);
+  --fx-grain:.028;
+  --fx-halo:rgba(3,78,162,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --fx-w:rgba(111,168,232,.16);
+    --fx-b:rgba(3,78,162,.42);
+    --fx-g:rgba(111,168,232,.12);
+    --fx-spot:rgba(111,168,232,.10);
+    --fx-grain:.045;
+    --fx-halo:rgba(3,78,162,.34);
+  }
+}
+:root[data-theme="dark"]{
+  --fx-w:rgba(111,168,232,.16);
+  --fx-b:rgba(3,78,162,.42);
+  --fx-g:rgba(111,168,232,.12);
+  --fx-spot:rgba(111,168,232,.10);
+  --fx-grain:.045;
+  --fx-halo:rgba(3,78,162,.34);
+}
+
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+
+/* --- nền sống: quỹ đạo blob + hạt nhiễu --- */
+.fx-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.fx-orb{position:absolute;border-radius:50%;filter:blur(64px);will-change:transform}
+.fx-orb--1{
+  width:52vmax;height:52vmax;left:-16vmax;top:-18vmax;
+  background:radial-gradient(circle at 38% 38%,var(--fx-w),transparent 68%);
+  animation:orb1 28s ease-in-out infinite alternate;
+}
+.fx-orb--2{
+  width:46vmax;height:46vmax;right:-14vmax;top:4vmax;
+  background:radial-gradient(circle at 55% 45%,var(--fx-b),transparent 70%);
+  animation:orb2 34s ease-in-out infinite alternate;
+}
+.fx-orb--3{
+  width:42vmax;height:42vmax;left:-8vmax;bottom:-18vmax;
+  background:radial-gradient(circle at 50% 50%,var(--fx-g),transparent 70%);
+  animation:orb3 40s ease-in-out infinite alternate;
+}
+@keyframes orb1{to{transform:translate3d(6vw,4vh,0) scale(1.08)}}
+@keyframes orb2{to{transform:translate3d(-7vw,7vh,0) scale(1.12)}}
+@keyframes orb3{to{transform:translate3d(8vw,-5vh,0) scale(1.10)}}
+
+.fx-grain{
+  position:absolute;inset:0;opacity:var(--fx-grain);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+
+/* --- thanh tiến trình cuộn --- */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;pointer-events:none}
+.scroll-progress span{
+  display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,var(--brand),var(--strong));
+  box-shadow:0 0 8px rgba(3,78,162,.35);
+}
+
+/* --- hero: quầng sáng + gạch chân động --- */
+.hero{position:relative;isolation:isolate}
+.hero::before{
+  content:"";position:absolute;left:50%;top:-56px;z-index:-1;width:min(760px,92vw);height:340px;
+  transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(closest-side,var(--fx-halo),transparent 72%);
+  filter:blur(26px);animation:haloPulse 9s ease-in-out infinite;
+}
+@keyframes haloPulse{0%,100%{opacity:.65;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
+.hero h1{text-shadow:0 16px 38px rgba(3,78,162,.16)}
+.hero h1 em{
+  position:relative;display:inline-block;color:var(--strong);
+}
+.hero h1 em::after{
+  content:"";position:absolute;left:-1.5%;right:-1.5%;bottom:.02em;height:.26em;z-index:-1;
+  border-radius:8px;opacity:.95;
+  background:linear-gradient(90deg,var(--b10),var(--b25) 20%,var(--b25) 80%,var(--b10));
+  transform:scaleX(0);transform-origin:left;
+  animation:heroUnderline .9s .45s var(--ease) forwards;
+}
+@keyframes heroUnderline{to{transform:scaleX(1)}}
+
+.badge-huit{position:relative;overflow:hidden}
+.badge-huit::after{
+  content:"";position:absolute;top:-70%;bottom:-70%;left:-45%;width:34%;
+  background:linear-gradient(100deg,transparent,var(--hi),transparent);
+  transform:rotate(14deg);animation:badgeSheen 6.5s ease-in-out infinite;
+}
+@keyframes badgeSheen{0%,72%{left:-45%}86%,100%{left:135%}}
+
+/* --- topbar khi cuộn --- */
+.topbar{transition:box-shadow .35s var(--ease),background .35s var(--ease)}
+.topbar.is-scrolled{box-shadow:var(--sh-lg),inset 0 1px 0 var(--hi)}
+
+/* --- card kính: viền gradient + đèn rọi theo con trỏ --- */
+.glass.card{
+  background-image:radial-gradient(460px circle at var(--mx,30%) var(--my,0%),var(--fx-spot),transparent 68%);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s var(--ease),opacity .5s var(--ease);
+}
+.glass.card:hover{transform:translateY(-2px);box-shadow:var(--sh-lg),inset 0 1px 0 var(--hi)}
+@supports ((-webkit-mask-composite:xor) or (mask-composite:exclude)){
+  .glass.card{border-color:transparent}
+  .glass.card::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+    background:linear-gradient(140deg,rgba(255,255,255,.95),rgba(3,78,162,.24) 42%,rgba(255,255,255,.55) 68%,rgba(3,78,162,.10));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    opacity:.85;transition:opacity .3s var(--ease);
+  }
+  .glass.card:hover::before{opacity:1}
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .glass.card::before{
+    background:linear-gradient(140deg,rgba(255,255,255,.18),rgba(111,168,232,.30) 45%,rgba(255,255,255,.10) 70%,rgba(111,168,232,.16));
+  }
+}
+:root[data-theme="dark"] .glass.card::before{
+  background:linear-gradient(140deg,rgba(255,255,255,.18),rgba(111,168,232,.30) 45%,rgba(255,255,255,.10) 70%,rgba(111,168,232,.16));
+}
+
+/* --- icon tile: quầng sáng --- */
+.ico-tile{transition:box-shadow .35s var(--ease),transform .35s var(--ease),background .35s}
+.card:hover .ico-tile{
+  box-shadow:0 0 0 5px var(--b06),0 6px 18px rgba(3,78,162,.16),inset 0 1px 0 var(--hi);
+  transform:translateY(-1px);
+}
+
+/* --- nút: sheen + ripple --- */
+.btn,.ov-btn,.icon-btn,.step-btn,.del-btn,.btn-dashed{position:relative;overflow:hidden}
+.btn-primary::after,.ov-btn.solid::after{
+  content:"";position:absolute;top:-45%;bottom:-45%;left:-70%;width:46%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);
+  transform:rotate(12deg);transition:left .6s var(--ease);
+}
+.ov-btn.solid::after{background:linear-gradient(100deg,transparent,rgba(3,78,162,.16),transparent)}
+.btn-primary:hover::after,.ov-btn.solid:hover::after{left:130%}
+.ripple-fx{
+  position:absolute;border-radius:50%;pointer-events:none;background:currentColor;
+  opacity:.22;transform:scale(0);animation:rippleOut .62s var(--ease) forwards;
+}
+@keyframes rippleOut{to{transform:scale(2.4);opacity:0}}
+
+/* --- danh sách môn: nâng nhẹ + thanh tỉ trọng --- */
+.subject-item{
+  position:relative;overflow:hidden;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .25s var(--ease),background .25s var(--ease);
+}
+.subject-item::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--b06);pointer-events:none;
+}
+.subject-item:hover{
+  transform:translateY(-2px);background:var(--g2-bg);
+  border-color:var(--b20);box-shadow:var(--sh-sm),inset 0 1px 0 var(--hi);
+}
+.row-share{
+  position:absolute;left:0;bottom:0;height:2px;width:0;z-index:1;border-radius:0 2px 2px 0;
+  background:linear-gradient(90deg,var(--brand),var(--strong));
+  box-shadow:0 0 10px rgba(3,78,162,.45);
+  transition:width .55s var(--ease);
+}
+.subject-badge{transition:background .25s,box-shadow .35s,color .25s}
+.subject-item:hover .subject-badge{background:var(--b20);box-shadow:0 0 0 4px var(--b06)}
+.step-inp{transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background .2s,color .2s}
+.step-inp.has-val{background:var(--b10);border-color:var(--b20);color:var(--strong)}
+.step-inp.has-val:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--b20)}
+.step-inp.bump-inp{animation:inpBump .3s var(--ease)}
+@keyframes inpBump{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+.row-subtotal{transition:background .3s var(--ease),transform .3s var(--ease)}
+.row-subtotal.bump{animation:subBump .42s var(--ease)}
+@keyframes subBump{0%{transform:scale(1)}45%{transform:scale(1.06);background:var(--b20)}100%{transform:scale(1)}}
+
+/* --- overview: aurora + lưới điểm + đèn rọi --- */
+.overview{
+  background-image:
+    radial-gradient(420px circle at var(--mx,80%) var(--my,0%),rgba(255,255,255,.16),transparent 66%),
+    linear-gradient(135deg,var(--brand),var(--brand-deep));
+}
+.ov-aurora{
+  position:absolute;inset:-60%;z-index:0;pointer-events:none;will-change:transform;
+  background:conic-gradient(from 0deg,transparent 0 34%,rgba(255,255,255,.10) 45%,rgba(255,255,255,.03) 55%,transparent 66% 100%);
+  animation:auroraSpin 26s linear infinite;
+}
+@keyframes auroraSpin{to{transform:rotate(360deg)}}
+.ov-grid{
+  position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(78% 72% at 80% 6%,#000,transparent 78%);
+  mask-image:radial-gradient(78% 72% at 80% 6%,#000,transparent 78%);
+}
+.overview > .ov-aurora,.overview > .ov-grid{position:absolute;z-index:0}
+.stat{position:relative;overflow:hidden;transition:background .3s var(--ease),transform .3s var(--ease)}
+.stat:hover{transform:translateY(-2px)}
+.stat .v{text-shadow:0 2px 18px rgba(255,255,255,.24)}
+
+/* --- split: tỉ trọng lý thuyết / thực hành --- */
+.split{
+  margin:0 0 20px;padding:16px 18px;border-radius:var(--r-md);
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+}
+.split-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:11.5px;font-weight:600;color:rgba(255,255,255,.82);margin-bottom:11px;
+}
+.split-key{display:inline-flex;align-items:center;gap:8px;letter-spacing:.01em}
+.split-key i{color:rgba(255,255,255,.75);font-size:11px}
+.split-key b{
+  font-family:var(--mono);font-size:11.5px;font-weight:700;color:#fff;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);
+  padding:2px 8px;border-radius:9999px;transition:background .3s;
+}
+.split-bar{
+  display:flex;gap:5px;height:12px;border-radius:9999px;overflow:hidden;
+  background:rgba(255,255,255,.10);box-shadow:inset 0 1px 2px rgba(2,58,128,.28);
+}
+.split-seg{flex:0 0 auto;height:100%;border-radius:9999px;transition:width .65s var(--ease)}
+.split-seg--t{width:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,.76));box-shadow:0 0 16px rgba(255,255,255,.35)}
+.split-seg--p{
+  width:0;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.62) 0 6px,rgba(255,255,255,.26) 6px 12px);
+}
+.split-amounts{
+  display:flex;justify-content:space-between;gap:12px;margin-top:9px;
+  font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,.76);
+}
+
+/* --- tổng học phí: sheen + nhịp số --- */
+.total-box{position:relative;overflow:hidden}
+.total-box::after{
+  content:"";position:absolute;top:-30%;bottom:-30%;left:-45%;width:32%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.30),transparent);
+  transform:rotate(12deg);animation:totalSheen 7.5s ease-in-out infinite;
+}
+@keyframes totalSheen{0%,68%{left:-45%}84%,100%{left:140%}}
+.total-box .big{text-shadow:0 4px 30px rgba(255,255,255,.30)}
+.total-box .big.pop{animation:numPop .55s var(--ease)}
+@keyframes numPop{0%{transform:scale(1)}38%{transform:scale(1.045)}100%{transform:scale(1)}}
+.overview.is-flash{animation:ovFlash .95s var(--ease)}
+@keyframes ovFlash{
+  0%{box-shadow:var(--sh-brand),0 0 0 0 rgba(255,255,255,.42)}
+  55%{box-shadow:var(--sh-brand),0 0 0 12px rgba(255,255,255,0)}
+  100%{box-shadow:var(--sh-brand),inset 0 1px 0 rgba(255,255,255,.22)}
+}
+
+/* --- toast: thanh thời gian --- */
+#toast{overflow:hidden}
+#toast::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;transform:scaleX(0);transform-origin:left;
+  background:linear-gradient(90deg,var(--brand),var(--strong));
+}
+#toast.show::after{animation:toastLife 3s linear forwards}
+@keyframes toastLife{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* --- reveal on scroll --- */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* --- card head: tiêu đề co giãn đúng, không rớt dòng --- */
+.card-head > div:not(.ico-tile):not(.act){min-width:0;flex:1 1 200px}
+
+/* --- hàng môn trên mobile: nút xóa góc phải, gọn lại --- */
+@media (max-width:819px){
+  .si-name{padding-right:44px}
+  .subject-item > .si-del{position:absolute;top:10px;right:8px;z-index:2}
+  .subject-item > .si-del .del-btn{width:34px;height:34px}
+}
+
+/* --- lưới đơn giá: xếp lại trên màn hình nhỏ --- */
+@media (max-width:720px){
+  .fx-orb{filter:blur(48px)}
+  .fx-orb--3{display:none}
+  .fx-grain{opacity:.035}
+  .grid12[style]{grid-template-columns:1fr 1fr!important;gap:14px}
+}
+@media (max-width:430px){
+  .grid12[style]{grid-template-columns:1fr!important}
+  .grid12[style] > div{grid-column:span 1!important}
+}
+
+@media (max-width:720px){
+  .ov-aurora{animation-duration:42s;opacity:.65}
+  .hero h1{text-shadow:0 10px 26px rgba(3,78,162,.12)}
+  .split{padding:14px}
+}
+@media (max-width:719px){
+  .stat-s4{grid-column:auto}
+}
+
 @media (max-width:720px){
   .wrap{padding:14px 14px 0}
   .topbar{top:10px;padding:11px 14px;border-radius:var(--r-lg)}
@@ -429,9 +729,18 @@ footer .note i{color:var(--strong)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-  <link rel="stylesheet" href="../assets/app.css?v=20261017g">
+  <link rel="stylesheet" href="../assets/app.css?v=20261214b">
+  <link rel="stylesheet" href="../assets/depth.css?v=1">
 </head>
 <body data-depth="1">
+
+<div class="fx-bg" aria-hidden="true">
+  <span class="fx-orb fx-orb--1"></span>
+  <span class="fx-orb fx-orb--2"></span>
+  <span class="fx-orb fx-orb--3"></span>
+  <span class="fx-grain"></span>
+</div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
 
 <div data-ck-nav="features"></div>
 
@@ -537,6 +846,8 @@ footer .note i{color:var(--strong)}
     </section>
 
     <section class="overview">
+      <div class="ov-aurora" aria-hidden="true"></div>
+      <div class="ov-grid" aria-hidden="true"></div>
       <div class="ov-head">
         <div class="t"><i class="fa-solid fa-chart-pie"></i> Bảng Tổng Hợp Chi Phí Dự Kiến</div>
         <span class="chip"><span class="ov-chip-dot"></span> Tính toán thời gian thực</span>
@@ -565,7 +876,22 @@ footer .note i{color:var(--strong)}
         </div>
       </div>
 
-      <div class="total-box">
+      <div class="split" role="group" aria-label="Tỉ trọng học phí lý thuyết và thực hành">
+        <div class="split-head">
+          <span class="split-key"><i class="fa-solid fa-book-open"></i> Lý thuyết <b id="theoryPct">0%</b></span>
+          <span class="split-key"><i class="fa-solid fa-flask"></i> Thực hành <b id="practicePct">0%</b></span>
+        </div>
+        <div class="split-bar">
+          <span class="split-seg split-seg--t" id="splitTheory"></span>
+          <span class="split-seg split-seg--p" id="splitPractice"></span>
+        </div>
+        <div class="split-amounts">
+          <span id="splitTheoryAmt">0 ₫</span>
+          <span id="splitPracticeAmt">0 ₫</span>
+        </div>
+      </div>
+
+      <div class="total-box" data-depth-tilt>
         <div class="cap">Tổng Học Phí Dự Kiến Học Kỳ</div>
         <div class="big" id="totalFee">0 ₫</div>
         <p>(Đã bao gồm học phí toàn bộ tín chỉ Lý thuyết &amp; Thực hành theo đơn giá đã cấu hình)</p>
@@ -575,7 +901,7 @@ footer .note i{color:var(--strong)}
         <button type="button" onclick="copySummary()" class="ov-btn ghost">
           <i class="fa-regular fa-copy"></i> Sao Chép Bảng Tổng Hợp
         </button>
-        <button type="button" onclick="calculateFee()" class="ov-btn solid">
+        <button type="button" onclick="refreshTotals()" class="ov-btn solid">
           <i class="fa-solid fa-arrows-rotate"></i> Cập Nhật Lại
         </button>
       </div>
@@ -636,6 +962,7 @@ document.addEventListener('ck:theme', function (e) {
 
 window.onload = function() {
     initTheme();
+    initFX();
     addPresetSubjects();
 };
 
@@ -705,6 +1032,8 @@ function addSubject(name = '', theory = 0, practice = 0) {
                 <i class="fa-regular fa-trash-can"></i>
             </button>
         </div>
+
+        <span class="row-share" aria-hidden="true"></span>
     `;
 
     container.appendChild(row);
@@ -717,6 +1046,7 @@ function stepVal(btn, className, delta) {
     let val = parseInt(input.value) || 0;
     val = Math.max(0, val + delta);
     input.value = val;
+    bump(input, 'bump-inp');
     calculateFee();
 }
 
@@ -750,6 +1080,126 @@ function addPresetSubjects() {
     addSubject("Giáo dục thể chất", 0, 2);
 }
 
+/* ==============================================================
+   Lớp hiệu ứng — chỉ trang trí, không đổi nghiệp vụ tính toán
+   ============================================================== */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function bump(el, cls) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth; /* restart animation */
+    el.classList.add(cls);
+}
+
+function animateNumber(el, to, fmt) {
+    if (!el) return;
+    const target = Number(to) || 0;
+    const prev = Number(el.dataset.num);
+    const from = Number.isFinite(prev) ? prev : 0;
+
+    el.dataset.final = fmt(target);
+
+    if (el._raf) { cancelAnimationFrame(el._raf); el._raf = 0; }
+    if (reduceMotion || Math.abs(target - from) < 1) {
+        el.dataset.num = target;
+        el.innerText = fmt(target);
+        return;
+    }
+
+    const dur = 620;
+    const t0 = performance.now();
+    const tick = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        const v = from + (target - from) * e;
+        el.dataset.num = v;
+        el.innerText = fmt(v);
+        if (p < 1) { el._raf = requestAnimationFrame(tick); }
+        else { el.dataset.num = target; el.innerText = fmt(target); el._raf = 0; }
+    };
+    el._raf = requestAnimationFrame(tick);
+}
+
+function refreshTotals() {
+    const ov = document.querySelector('.overview');
+    if (ov && !reduceMotion) bump(ov, 'is-flash');
+    calculateFee();
+    if (ov && !reduceMotion) setTimeout(() => ov.classList.remove('is-flash'), 1000);
+}
+
+function initFX() {
+    /* thanh tiến trình cuộn + topbar nổi */
+    const bar = document.querySelector('#scrollProgress span');
+    const topbar = document.querySelector('.topbar');
+    let ticking = false;
+
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            if (bar) bar.style.transform = 'scaleX(' + p + ')';
+            if (topbar) topbar.classList.toggle('is-scrolled', window.scrollY > 6);
+            ticking = false;
+        });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* đèn rọi theo con trỏ trên card */
+    document.querySelectorAll('.card, .overview').forEach(host => {
+        let raf = 0, px = 0, py = 0;
+        host.addEventListener('pointermove', e => {
+            px = e.clientX; py = e.clientY;
+            if (raf) return;
+            raf = requestAnimationFrame(() => {
+                const r = host.getBoundingClientRect();
+                host.style.setProperty('--mx', ((px - r.left) / r.width * 100).toFixed(2) + '%');
+                host.style.setProperty('--my', ((py - r.top) / r.height * 100).toFixed(2) + '%');
+                raf = 0;
+            });
+        }, { passive: true });
+    });
+
+    /* hiện dần khi cuộn */
+    const targets = document.querySelectorAll('.hero, main > section, footer');
+    if ('IntersectionObserver' in window && !reduceMotion) {
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+                if (en.isIntersecting) {
+                    en.target.classList.add('is-in');
+                    io.unobserve(en.target);
+                    /* bỏ delay để hover không bị trễ */
+                    setTimeout(() => { en.target.style.transitionDelay = ''; }, 900);
+                }
+            });
+        }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+
+        targets.forEach((el, i) => {
+            el.classList.add('reveal');
+            el.style.transitionDelay = Math.min(i * 90, 360) + 'ms';
+            io.observe(el);
+        });
+    }
+
+    /* gợn nước khi bấm nút */
+    document.addEventListener('pointerdown', e => {
+        const btn = e.target.closest('.btn, .ov-btn, .icon-btn, .step-btn, .del-btn, .btn-dashed');
+        if (!btn || reduceMotion) return;
+        const r = btn.getBoundingClientRect();
+        const size = Math.max(r.width, r.height) * 1.15;
+        const s = document.createElement('span');
+        s.className = 'ripple-fx';
+        s.style.width = s.style.height = size + 'px';
+        s.style.left = (e.clientX - r.left - size / 2) + 'px';
+        s.style.top = (e.clientY - r.top - size / 2) + 'px';
+        btn.appendChild(s);
+        setTimeout(() => s.remove(), 640);
+    }, { passive: true });
+}
+
 function calculateFee() {
     const theoryPrice = parseInt(document.getElementById('theoryPrice').value) || 0;
     const practicePrice = parseInt(document.getElementById('practicePrice').value) || 0;
@@ -768,8 +1218,17 @@ function calculateFee() {
         const tVal = parseInt(theoryInput.value) || 0;
         const pVal = parseInt(practiceInput.value) || 0;
 
+        theoryInput.classList.toggle('has-val', tVal > 0);
+        practiceInput.classList.toggle('has-val', pVal > 0);
+
         const rowSubtotal = (tVal * theoryPrice) + (pVal * practicePrice);
-        if (subtotalEl) subtotalEl.innerText = formatVND(rowSubtotal);
+        if (subtotalEl) {
+            const prevAmount = Number(subtotalEl.dataset.amount || 0);
+            subtotalEl.innerText = formatVND(rowSubtotal);
+            subtotalEl.dataset.amount = rowSubtotal;
+            if (prevAmount !== rowSubtotal) bump(subtotalEl, 'bump');
+        }
+        row.dataset.amount = rowSubtotal;
 
         totalTheoryCredits += tVal;
         totalPracticeCredits += pVal;
@@ -781,14 +1240,46 @@ function calculateFee() {
     const theoryCost = totalTheoryCredits * theoryPrice;
     const practiceCost = totalPracticeCredits * practicePrice;
 
-    document.getElementById('totalCreditsText').innerText = totalCredits;
-    document.getElementById('totalTheoryText').innerText = totalTheoryCredits;
-    document.getElementById('totalPracticeText').innerText = totalPracticeCredits;
-    document.getElementById('totalSubjectsText').innerText = totalSubjects;
+    const intFmt = v => String(Math.round(v));
+    const moneyFmt = v => formatVND(Math.round(v));
 
-    document.getElementById('totalTheoryCostText').innerText = formatVND(theoryCost);
-    document.getElementById('totalPracticeCostText').innerText = formatVND(practiceCost);
-    document.getElementById('totalFee').innerText = formatVND(totalFee);
+    animateNumber(document.getElementById('totalCreditsText'), totalCredits, intFmt);
+    animateNumber(document.getElementById('totalTheoryText'), totalTheoryCredits, intFmt);
+    animateNumber(document.getElementById('totalPracticeText'), totalPracticeCredits, intFmt);
+    animateNumber(document.getElementById('totalSubjectsText'), totalSubjects, intFmt);
+
+    animateNumber(document.getElementById('totalTheoryCostText'), theoryCost, moneyFmt);
+    animateNumber(document.getElementById('totalPracticeCostText'), practiceCost, moneyFmt);
+
+    const feeEl = document.getElementById('totalFee');
+    const prevFee = Number(feeEl.dataset.lastFinal ?? 0);
+    animateNumber(feeEl, totalFee, moneyFmt);
+    if (prevFee !== totalFee) {
+        feeEl.dataset.lastFinal = totalFee;
+        if (!reduceMotion) bump(feeEl, 'pop');
+    }
+
+    /* thanh tỉ trọng từng môn trong tổng */
+    subjectRows.forEach(row => {
+        const share = row.querySelector('.row-share');
+        if (!share) return;
+        const amt = Number(row.dataset.amount || 0);
+        share.style.width = (totalFee > 0 ? (amt / totalFee) * 100 : 0) + '%';
+    });
+
+    /* tỉ trọng lý thuyết / thực hành */
+    const pT = totalFee > 0 ? (theoryCost / totalFee) * 100 : 0;
+    const pP = totalFee > 0 ? (practiceCost / totalFee) * 100 : 0;
+    const segT = document.getElementById('splitTheory');
+    const segP = document.getElementById('splitPractice');
+    if (segT) segT.style.width = pT + '%';
+    if (segP) segP.style.width = pP + '%';
+    const pctT = document.getElementById('theoryPct');
+    const pctP = document.getElementById('practicePct');
+    if (pctT) pctT.innerText = Math.round(pT) + '%';
+    if (pctP) pctP.innerText = Math.round(pP) + '%';
+    animateNumber(document.getElementById('splitTheoryAmt'), theoryCost, moneyFmt);
+    animateNumber(document.getElementById('splitPracticeAmt'), practiceCost, moneyFmt);
 }
 
 function formatVND(amount) {
@@ -796,15 +1287,40 @@ function formatVND(amount) {
 }
 
 function copySummary() {
-    const totalCredits = document.getElementById('totalCreditsText').innerText;
-    const totalFee = document.getElementById('totalFee').innerText;
+    const creditsEl = document.getElementById('totalCreditsText');
+    const feeEl = document.getElementById('totalFee');
+    const totalCredits = creditsEl.dataset.final || creditsEl.innerText;
+    const totalFee = feeEl.dataset.final || feeEl.innerText;
     const selectedKhoa = document.getElementById('khoaSelect').selectedOptions[0].text;
 
     const textToCopy = `[TÍNH HỌC PHÍ HUIT]\n- Khóa: ${selectedKhoa}\n- Tổng tín chỉ: ${totalCredits} TC\n- Tổng học phí dự kiến: ${totalFee}`;
 
-    navigator.clipboard.writeText(textToCopy).then(() => {
-        showToast("Đã sao chép tổng hợp học phí vào bộ nhớ tạm!");
-    });
+    const okMsg = "Đã sao chép tổng hợp học phí vào bộ nhớ tạm!";
+    const failMsg = "Không thể sao chép — hãy kiểm tra quyền clipboard!";
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            showToast(okMsg);
+        }).catch(() => {
+            showToast(fallbackCopy(textToCopy) ? okMsg : failMsg);
+        });
+    } else {
+        showToast(fallbackCopy(textToCopy) ? okMsg : failMsg);
+    }
+}
+
+/* Sao chép dự phòng cho trình duyệt cũ / file:// */
+function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
 }
 
 function showToast(msg) {
@@ -815,7 +1331,8 @@ function showToast(msg) {
 }
 </script>
 <div data-ck-footer></div>
-<script src="../assets/app.js?v=20261017d"></script>
+<script src="../assets/app.js?v=20261221a"></script>
 <script src="../assets/data.js"></script>
+<script src="../assets/depth.js"></script>
 </body>
 </html>

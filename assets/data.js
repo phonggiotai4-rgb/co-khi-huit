@@ -199,6 +199,18 @@
        label: "Chương",
        names: ["Chương 1", "Chương 2", "Chương 3", "Chương 4", "Chương 5"]
      },
+     /* Giải tích: 5 chương theo "Câu hỏi ôn tập Giải tích và ƯD trong KT-CN". */
+     "giai-tich": {
+       label: "Chương",
+       names: ["Chương 1", "Chương 2", "Chương 3", "Chương 4", "Chương 5"],
+       descs: [
+         "Giới hạn và liên tục",
+         "Đạo hàm và vi phân",
+         "Tích phân",
+         "Phương trình vi phân",
+         "Lý thuyết chuỗi"
+       ]
+     },
       /* Phương pháp nghiên cứu khoa học: 1 chương (Chương 9). */
       "phuong-phap-nghien-cuu-khoa-hoc": {
         label: "Chương",
@@ -466,6 +478,15 @@
        "chuong-4": "dai-so-tuyen-tinh/luyen-tap.html?d=chuong-4",
        "chuong-5": "dai-so-tuyen-tinh/luyen-tap.html?d=chuong-5"
      },
+     /* Giải tích: MỘT trang luyện tập dùng chung, nạp `?d=chuong-N`
+        (5 chương, 305 câu). */
+     "giai-tich": {
+       "chuong-1": "giai-tich/luyen-tap.html?d=chuong-1",
+       "chuong-2": "giai-tich/luyen-tap.html?d=chuong-2",
+       "chuong-3": "giai-tich/luyen-tap.html?d=chuong-3",
+       "chuong-4": "giai-tich/luyen-tap.html?d=chuong-4",
+       "chuong-5": "giai-tich/luyen-tap.html?d=chuong-5"
+     },
       "phuong-phap-nghien-cuu-khoa-hoc": {
         "chuong-9": "phuong-phap-nghien-cuu-khoa-hoc/luyen-tap.html?d=chuong-9"
       },
@@ -530,6 +551,8 @@
     "tu-tuong-ho-chi-minh": "tu-tuong-ho-chi-minh/quiz.html",
     /* Đại số tuyến tính: trang đề cương dùng chung cho cả 5 chương — thêm `?d=`. */
     "dai-so-tuyen-tinh": "dai-so-tuyen-tinh/quiz.html",
+    /* Giải tích: trang đề cương dùng chung cho cả 5 chương — thêm `?d=`. */
+    "giai-tich": "giai-tich/quiz.html",
     /* Triết học Mác-Lênin: trang đề cương dùng chung cho cả 3 chương — thêm `?d=`. */
     "triet-hoc-mac-lenin": "triet-hoc-mac-lenin/quiz.html",
     /* Chủ nghĩa xã hội khoa học: trang đề cương dùng chung cho cả 7 chương — thêm `?d=`. */
@@ -568,6 +591,9 @@
     /* Đại số tuyến tính: đi qua pmt-ems rồi sang trang thi thử ngẫu nhiên
        40 câu / 60 phút. */
     "dai-so-tuyen-tinh": "pmt-ems/pmt-ems.html",
+    /* Giải tích: đi qua pmt-ems rồi sang trang thi thử ngẫu nhiên
+       40 câu / 60 phút (rút từ 305 câu luyện tập của Chương 1–5). */
+    "giai-tich": "pmt-ems/pmt-ems.html",
     /* Triết học Mác-Lênin: đi qua pmt-ems rồi sang trang thi thử ngẫu nhiên
        40 câu / 60 phút. */
     "triet-hoc-mac-lenin": "pmt-ems/pmt-ems.html",
@@ -620,7 +646,9 @@
       "he-dieu-hanh": "he-dieu-hanh/thi-he-dieu-hanh-ngau-nhien.html",
       "quan-tri-he-thong-mang-k14": "quan-tri-he-thong-mang-k14/thi-quan-tri-he-thong-mang-k14-ngau-nhien.html",
       /* Vật lí kĩ thuật: trang làm bài = đề thi thử ngẫu nhiên (40 câu / 60 phút). */
-      "vat-li-ki-thuat": "vat-li-ki-thuat/thi-vat-li-ki-thuat-ngau-nhien.html"
+      "vat-li-ki-thuat": "vat-li-ki-thuat/thi-vat-li-ki-thuat-ngau-nhien.html",
+      /* Giải tích: trang làm bài = đề thi thử ngẫu nhiên (40 câu / 60 phút). */
+      "giai-tich": "giai-tich/thi-giai-tich-ngau-nhien.html"
    };
 
   /* Đường dẫn tới trang làm bài của một bài thi (null nếu bài thi đó không có

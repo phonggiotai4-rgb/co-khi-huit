@@ -70,7 +70,12 @@ ids.forEach((id) => {
 /* Chuỗi nhúng vào <script> phải không chứa "</script" (kể cả trong nội dung) */
 const safeJSON = (s) => JSON.stringify(String(s)).replace(/<\/script/gi, "<\\/script");
 
-const norm = (it) => ({ q: it.q || it.text, o: it.o || it.options, a: it.a != null ? it.a : it.correct });
+const norm = (it) => ({
+  q: it.q || it.text,
+  o: it.o || it.options,
+  a: it.a != null ? it.a : it.correct,
+  e: it.explanation || it.explain || ""
+});
 
 const bankBody = ids.map((id) => {
   const rows = bank[id].map((raw, i) => {
@@ -78,7 +83,8 @@ const bankBody = ids.map((id) => {
     return "      { id: " + (i + 1) +
     ", text: " + safeJSON(it.q) +
     ", options: [" + it.o.map(safeJSON).join(", ") + "]" +
-    ", correct: " + it.a + " }";
+    ", correct: " + it.a +
+    (it.e ? ", explanation: " + safeJSON(it.e) : "") + " }";
   }).join(",\n");
   return "    " + safeJSON(id) + ": [\n" + rows + "\n    ]";
 }).join(",\n");

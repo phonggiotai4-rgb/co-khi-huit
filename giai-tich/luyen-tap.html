@@ -1,0 +1,2910 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!-- MathJax for rendering mathematical notation -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      tags: 'ams',
+      tagSide: 'right'
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<title>Giải tích — Luyện tập | CƠ KHÍ HUIT</title>
+<link rel="icon" href="../assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Font nap khong chan render: trang van hien thi ngay voi font he thong neu mang cham/offline -->
+<link rel="stylesheet" media="print" onload="this.media='all';this.onload=null"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" /></noscript>
+<style>
+
+  /* =====================================================================
+     DESIGN TOKENS — Glassmorphism trung tinh + 1 mau nhan #034EA2
+     Doi mau nhan: chi sua --brand va --brand-deep o duoi day.
+     ===================================================================== */
+  :root {
+    /* Trung tinh */
+    --white:     #FFFFFF;
+    --off-white: #F7F8FA;
+    --gray-100:  #E8EAEF;
+    --gray-300:  #C9CED8;
+    --gray-400:  #8B94A3;
+    --gray-600:  #4B5563;
+
+    /* Brand — mau nhan duy nhat */
+    --brand:        #034EA2;
+    --brand-deep:   #023A80;
+    --brand-06: rgba(3, 78, 162, .06);
+    --brand-10: rgba(3, 78, 162, .10);
+    --brand-25: rgba(3, 78, 162, .25);
+    --brand-45: rgba(3, 78, 162, .45);
+
+    /* Trang thai dung — xanh la */
+    --ok:        #12805C;
+    --ok-deep:   #0B5F42;
+    --ok-06: rgba(18, 128, 92, .06);
+    --ok-10: rgba(18, 128, 92, .10);
+    --ok-25: rgba(18, 128, 92, .25);
+    --ok-45: rgba(18, 128, 92, .45);
+
+/* Trang thai sai — do */
+    --bad:        #C0271E;
+    --bad-deep:   #9A1F17;
+    --bad-06: rgba(192, 39, 30, .06);
+    --bad-10: rgba(192, 39, 30, .10);
+    --bad-25: rgba(192, 39, 30, .25);
+    --bad-45: rgba(192, 39, 30, .45);
+
+    /* Trang thai sai roi lam lai dung — vang */
+    --warn:        #B45309;
+    --warn-deep:   #92400E;
+    --warn-06: rgba(180, 83, 9, .06);
+    --warn-10: rgba(180, 83, 9, .10);
+    --warn-25: rgba(180, 83, 9, .25);
+    --warn-45: rgba(180, 83, 9, .45);
+
+    /* Kinh */
+    --glass-1-bg: rgba(255, 255, 255, .52);
+    --glass-2-bg: rgba(255, 255, 255, .67);
+    --glass-3-bg: rgba(255, 255, 255, .82);
+    --glass-1-br: rgba(255, 255, 255, .72);
+    --glass-2-br: rgba(255, 255, 255, .88);
+    --glass-3-br: rgba(255, 255, 255, 1);
+    --blur-1: 18px; --blur-2: 30px; --blur-3: 46px;
+
+    /* Bo goc */
+    --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-full: 9999px;
+
+    /* Chu */
+    --text-strong: #034EA2;
+    --text:        #4B5563;
+    --text-muted:  #4B5563;   /* chu nho cung AA 6.5:1 — phan biet khoi body bang size/weight */
+    --text-icon:   #8B94A3;   /* chi dung cho ICON / placeholder, khong dung cho chu */
+    --text-faint:  #AEB5C0;
+    --text-invert: #FFFFFF;
+
+    /* Bong — luon pha brand, khong bao gio den */
+    --sh-xs:    0 1px 2px rgba(3, 78, 162, .05);
+    --sh-sm:    0 1px 2px rgba(3, 78, 162, .04), 0 4px 12px rgba(3, 78, 162, .07);
+    --sh-md:    0 2px 4px rgba(3, 78, 162, .04), 0 12px 28px rgba(3, 78, 162, .10);
+    --sh-lg:    0 8px 16px rgba(3, 78, 162, .07), 0 24px 56px rgba(3, 78, 162, .14);
+    --sh-float: 0 1px 2px rgba(3, 78, 162, .06), 0 10px 30px rgba(3, 78, 162, .12);
+    --sh-press: 0 1px 2px rgba(3, 78, 162, .14);
+
+    /* Motion */
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+    --dur-fast: 140ms;
+    --dur-base: 240ms;
+
+/* Trang thai: dung = xanh la (--ok), sai = do (--bad), canh bao = vang (--warn) */
+    --info:  var(--brand-25);
+  }
+
+  /* ========================= Base ========================= */
+  * { box-sizing: border-box; }
+  html { font-size: 16px; scroll-padding-top: 5rem; scroll-padding-bottom: 6rem; }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: .875rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    /* Fallback khi trinh duyet khong ho tro gradient phuc tap */
+    background: linear-gradient(155deg, var(--off-white), #E4E7ED);
+  }
+
+  /* Nen: gradient + mesh blob trang/xam — binh con dung gradient nen nen
+     khong can filter: blur rieng (radial-gradient da soft san). */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(55% 45% at 14% 8%,  rgba(255, 255, 255, .90), transparent 70%),
+      radial-gradient(50% 45% at 80% 22%, rgba(160, 172, 190, .30), transparent 70%),
+      radial-gradient(50% 45% at 20% 88%, rgba(255, 255, 255, .70), transparent 70%),
+      radial-gradient(45% 40% at 92% 84%, rgba(148, 163, 184, .24), transparent 70%),
+      linear-gradient(155deg, var(--off-white), #E4E7ED);
+  }
+
+  button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+  button:disabled { cursor: not-allowed; }
+  .icon { display: block; flex: none; }
+
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+
+  /* ========================= Lop kinh ========================= */
+  .glass-1, .glass-2, .glass-3 {
+    position: relative;
+    border-radius: var(--r-lg);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .95),
+      inset 0 -1px 0 rgba(3, 78, 162, .04),
+      0 1px 2px rgba(3, 78, 162, .04),
+      0 8px 24px rgba(3, 78, 162, .08);
+  }
+  .glass-1 { background: var(--glass-1-bg); border: 1px solid var(--glass-1-br); }
+  .glass-2 { background: var(--glass-2-bg); border: 1px solid var(--glass-2-br); box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .95),
+      inset 0 -1px 0 rgba(3, 78, 162, .04),
+      var(--sh-md); }
+  .glass-3 { background: var(--glass-3-bg); border: 1px solid var(--glass-3-br); border-radius: var(--r-xl); box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .95),
+      inset 0 -1px 0 rgba(3, 78, 162, .04),
+      var(--sh-lg); }
+
+/* Lop kinh: blur nhe + sat nhat nhe de cam -> cam giac liquid glass.
+     Be mat lon (qcard/modal/toast) blur manh; be mat nho chi blur-1 de
+     giu repaint re. */
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .qcard {
+      backdrop-filter: blur(var(--blur-2)) saturate(135%) brightness(1.02);
+      -webkit-backdrop-filter: blur(var(--blur-2)) saturate(135%) brightness(1.02);
+    }
+    .modal, .confirm, .toast {
+      backdrop-filter: blur(var(--blur-3)) saturate(135%) brightness(1.02);
+      -webkit-backdrop-filter: blur(var(--blur-3)) saturate(135%) brightness(1.02);
+    }
+    .topbar, .bottombar, .rcard, .timer, .icon-btn, .btn-ghost, .btn-glass,
+    .rank-count, .btn-share, .rv-score, .rv-side-box, .rv-head, .rv-item {
+      backdrop-filter: blur(var(--blur-1)) saturate(135%);
+      -webkit-backdrop-filter: blur(var(--blur-1)) saturate(135%);
+    }
+  }
+
+  /* ========================= Thanh tren ========================= */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    min-height: 4rem;
+    padding: .75rem 1.25rem;
+    background: var(--glass-2-bg);
+    border: 0;
+    border-bottom: 1px solid var(--brand-06);
+    box-shadow: var(--sh-md);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: .5rem;
+    min-height: 2.75rem;
+    padding: 0 .875rem;
+    border-radius: var(--r-md);
+    background: var(--glass-1-bg);
+    border: 1px solid var(--brand-25);
+    color: var(--brand);
+    font-size: .8125rem;
+    font-weight: 600;
+    box-shadow: var(--sh-sm);
+    transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, .85); }
+  .btn-ghost:active { transform: scale(.98); box-shadow: var(--sh-press); }
+
+  .candidate { text-align: center; font-weight: 700; color: var(--text-strong); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+  .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: .75rem; }
+  .icon-group { display: flex; align-items: center; gap: .375rem; }
+
+  .timer {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.5rem;
+    padding: 0 .875rem;
+    border-radius: var(--r-full);
+    background: var(--glass-1-bg);
+    border: 1px solid var(--brand-25);
+    color: var(--text-strong);
+    font-size: .875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    box-shadow: var(--sh-xs);
+  }
+  .timer.is-warning { background: linear-gradient(135deg, var(--brand-10), var(--brand-06)); border-color: var(--brand-25); color: var(--brand-deep); }
+  .timer.is-danger { background: var(--brand-deep); border-color: var(--brand-deep); color: var(--text-invert); }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--r-md);
+    background: var(--glass-1-bg);
+    border: 1px solid var(--brand-25);
+    color: var(--brand);
+    box-shadow: var(--sh-xs);
+    transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .icon-btn:hover { background: rgba(255, 255, 255, .85); }
+  .icon-btn:active { transform: scale(.96); }
+  .icon-btn.is-muted { color: var(--text-faint); background: rgba(255, 255, 255, .35); }
+
+  /* ========================= The lam bai ========================= */
+  .stage {
+    flex: 1;
+    padding: 1.5rem 1.25rem 6rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .qcard {
+    width: 100%;
+    max-width: 112rem;
+    align-self: flex-start;
+    background: var(--glass-1-bg);
+    border: 1px solid var(--glass-1-br);
+    border-radius: var(--r-xl);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .95),
+      inset 0 -1px 0 rgba(3, 78, 162, .04),
+      var(--sh-md);
+    padding: 1.75rem 2rem 2.25rem;
+  }
+
+  .q-head { display: flex; flex-direction: column; gap: .5rem; }
+  .q-number { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; color: var(--text-strong); }
+  .q-text { font-size: .9375rem; line-height: 1.7; color: var(--text); overflow-wrap: anywhere; word-break: break-word; }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0 1.75rem;
+    color: var(--text-muted);
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(135deg, var(--brand-06), rgba(3,78,162,.02)); }
+
+  .options { display: flex; flex-direction: column; gap: .75rem; }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    min-height: 3rem;
+    text-align: left;
+    border-radius: var(--r-md);
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+
+  .option-badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--r-full);
+    border: 1.5px solid var(--gray-300);
+    background: rgba(255, 255, 255, .75);
+    color: var(--text);
+    font-weight: 700;
+    transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+                color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+
+  .option-text {
+    flex: 1 1 0%;
+    min-width: 0;
+    padding: .875rem 1.25rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-height: 3rem;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, .62);
+    box-shadow: var(--sh-xs);
+    color: var(--text);
+    transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+                color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .option:hover .option-badge { border-color: var(--brand-25); color: var(--brand); }
+  .option:hover .option-text { border-color: var(--brand-25); background: rgba(255, 255, 255, .88); }
+
+  /* da chon */
+  .option.is-selected .option-badge { background: linear-gradient(135deg, var(--brand), var(--brand-deep)); border-color: var(--brand); color: var(--text-invert); }
+  .option.is-selected .option-text { background: linear-gradient(135deg, var(--brand-06), rgba(3,78,162,.02)); border-color: var(--brand-25); color: var(--brand-deep); }
+
+/* chon sai: canh bao vang */
+  .option.is-wrong .option-badge { background: var(--warn); border-color: var(--warn); color: var(--text-invert); }
+  .option.is-wrong .option-text {
+    background: rgba(255, 255, 255, .92);
+    border: 1.5px solid var(--warn);
+    color: var(--warn-deep);
+    box-shadow: inset 0 -3px 0 var(--warn);
+  }
+
+  /* bo qua bang Esc: do */
+  .option.is-skipped .option-badge { background: var(--bad); border-color: var(--bad); color: var(--text-invert); }
+  .option.is-skipped .option-text {
+    background: rgba(255, 255, 255, .92);
+    border: 1.5px solid var(--bad);
+    color: var(--bad);
+    box-shadow: inset 0 -3px 0 var(--bad);
+  }
+
+/* chon dung: nen xanh la + vien ok-deep */
+  .option.is-correct .option-badge { background: var(--white); border-color: var(--ok); color: var(--ok); }
+  .option.is-correct .option-text {
+    background: var(--ok);
+    border-color: var(--ok-deep);
+    color: var(--text-invert);
+    font-weight: 600;
+    box-shadow: var(--sh-sm);
+  }
+
+  .option.is-locked { pointer-events: none; cursor: default; }
+
+  /* ========================= Toast ========================= */
+  .toast-layer {
+    position: fixed;
+    right: 1.5rem;
+    top: 5.5rem;
+    z-index: 50;
+    pointer-events: none;
+  }
+  .toast {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: .875rem;
+    width: 22rem;
+    max-width: calc(100vw - 2rem);
+    padding: 1rem 1.125rem;
+    background: var(--glass-3-bg);
+    border: 1px solid var(--glass-3-br);
+    border-radius: var(--r-md);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .95),
+      inset 0 -1px 0 rgba(3, 78, 162, .04),
+      var(--sh-lg);
+    pointer-events: auto;
+  }
+  .toast[hidden] { display: none; }
+  .toast.is-in { animation: toastIn var(--dur-base) var(--ease-out) both; }
+  .toast.is-out { animation: toastOut var(--dur-fast) var(--ease-out) both; }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(1.25rem); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateY(-.5rem); } }
+
+  .toast-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--r-full);
+    margin-top: .1rem;
+  }
+.toast.is-good .toast-icon { background: var(--ok); color: var(--text-invert); }
+  .toast.is-hint .toast-icon { background: var(--warn); color: var(--text-invert); }
+  .toast.is-wrong .toast-icon { background: var(--warn-10); color: var(--warn-deep); }
+  .toast.is-skipped .toast-icon { background: var(--bad-10); color: var(--bad); }
+
+  .toast-title { font-size: .9375rem; font-weight: 700; line-height: 1.35; color: var(--text-strong); }
+  .toast.is-wrong .toast-title { color: var(--warn-deep); }
+  .toast.is-skipped .toast-title { color: var(--bad); }
+  .toast-sub { margin-top: .125rem; font-size: .8125rem; color: var(--text-muted); }
+
+  .toast-close {
+    position: relative;
+    z-index: 1;
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--r-sm);
+    color: var(--brand-deep);
+  }
+  .toast-close:hover { background: linear-gradient(135deg, var(--brand-10), var(--brand-06)); }
+
+  /* ========================= Thanh duoi ========================= */
+  .bottombar {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: .75rem 1.5rem;
+    background: var(--white);
+    border: 0;
+    border-top: 1px solid var(--brand-06);
+    box-shadow: 0 -8px 24px rgba(3, 78, 162, .08);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .bottombar-left { display: flex; align-items: center; gap: 1.25rem; min-width: 0; }
+  .bottombar-right { margin-left: auto; }
+
+  .link-btn {
+    flex: none;
+    white-space: nowrap;   /* khong bao gio de nut bi bop lai khi thanh duoi chat */
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.5rem;
+    padding: 0 .5rem;
+    border-radius: var(--r-md);
+    font-size: .8125rem;
+    font-weight: 600;
+    color: var(--brand);
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .link-btn:hover { background: linear-gradient(135deg, var(--brand-06), rgba(3,78,162,.02)); }
+  .link-btn[disabled] { color: var(--text-faint); }
+
+  .counter {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.5rem;
+    padding: 0 .75rem;
+    border-radius: var(--r-full);
+    background: linear-gradient(135deg, var(--brand-10), var(--brand-06));
+    color: var(--brand-deep);
+    font-size: .8125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .counter:hover { background: var(--brand-25); }
+
+  .dots { display: flex; align-items: center; gap: .375rem; margin-left: .25rem; }
+  .dot {
+    display: grid;
+    place-items: center;
+    width: .75rem;
+    height: .75rem;
+    padding: 0;
+    border-radius: var(--r-full);
+    border: 1.5px solid var(--gray-300);
+    background: rgba(255, 255, 255, .7);
+    color: var(--text-invert);
+    transition: width var(--dur-fast) var(--ease-out), height var(--dur-fast) var(--ease-out),
+                background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  .dot-icon { width: .625rem; height: .625rem; }
+  .dot:hover:not(.is-locked) { transform: scale(1.2); }
+  .dot.is-current { width: 1.375rem; height: 1.375rem; border-color: var(--brand); border-width: 2px; background: transparent; }
+  .dot.is-current .dot-icon { width: .875rem; height: .875rem; }
+  .dot.is-marked { width: 1.125rem; height: 1.125rem; border-color: transparent; }
+  .dot.is-right { background: var(--ok); }
+.dot.is-retry { background: var(--warn); color: var(--warn-deep); }
+  .dot.is-wrong { background: rgba(255, 255, 255, .9); color: var(--bad); border-color: var(--bad); }
+  .dot.is-locked { border-color: var(--gray-100); background: rgba(255, 255, 255, .45); }
+  .dot.is-locked:hover { transform: none; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-width: 9.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.5rem;
+    border-radius: var(--r-md);
+    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+    color: var(--text-invert);
+    font-size: .875rem;
+    font-weight: 600;
+    box-shadow: var(--sh-sm);
+    transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out),
+                box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .btn-primary:hover:not([disabled]) { background: var(--brand-deep); }
+  .btn-primary:active:not([disabled]) { transform: scale(.98); box-shadow: var(--sh-press); }
+  .btn-primary[disabled] { background: var(--gray-100); color: var(--text-faint); box-shadow: none; }
+  .btn-primary.btn-sm { min-width: 7.5rem; }
+
+/* ========================= Modal / Hop thoai ========================= */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.25rem;
+    background: var(--brand-45);
+  }
+  .backdrop[hidden] { display: none; }
+  .backdrop.is-in { animation: fadeIn var(--dur-base) var(--ease-out) both; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal, .confirm {
+    position: relative;
+    width: min(100%, 32rem);
+    max-height: 100%;
+    overflow: auto;
+    background: var(--glass-3-bg);
+    border: 1px solid var(--glass-3-br);
+    border-radius: var(--r-xl);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .95),
+      inset 0 -1px 0 rgba(3, 78, 162, .04),
+      var(--sh-lg);
+    padding: 1.5rem 2rem 1.75rem;
+    animation: modalIn var(--dur-base) var(--ease-out) both;
+  }
+  .modal.is-wide { width: min(100%, 70rem); }
+  .confirm { padding: 0; overflow: hidden; }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(.875rem) scale(.96); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .modal-title { margin: 0 0 1.25rem; font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; color: var(--text-strong); }
+
+  /* ========================= CHIA SE ========================= */
+  .share-summary {
+    margin: -.5rem 0 1.25rem;
+    padding: .75rem 1rem;
+    border-radius: var(--r-md);
+    background: linear-gradient(135deg, var(--brand-06), rgba(3,78,162,.02));
+    border: 1px solid var(--brand-25);
+    color: var(--brand-deep);
+    font-size: .8125rem;
+    font-weight: 600;
+  }
+  .share-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .75rem; }
+  .share-btn {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 3.25rem;
+    padding: .5rem .875rem;
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, .7);
+    border: 1px solid var(--brand-25);
+    color: var(--brand-deep);
+    font-size: .8125rem;
+    font-weight: 600;
+    text-align: left;
+    box-shadow: var(--sh-xs);
+    transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  .share-btn:hover { background: #fff; border-color: var(--brand); }
+  .share-ico {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--r-sm);
+    background: linear-gradient(135deg, var(--brand-10), var(--brand-06));
+    color: var(--brand);
+  }
+  .share-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .modal-foot { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
+
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: .75rem;
+    padding: 1rem;
+    border-radius: var(--r-md);
+    background: linear-gradient(135deg, var(--brand-06), rgba(3,78,162,.02));
+    border: 1px solid var(--brand-06);
+  }
+  .map-btn {
+    min-height: 2.75rem;
+    border-radius: var(--r-sm);
+    background: rgba(255, 255, 255, .85);
+    border: 1px solid var(--gray-300);
+    box-shadow: var(--sh-xs);
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  .map-btn:hover:not([disabled]) { background: #fff; border-color: var(--brand-25); color: var(--brand); }
+  .map-btn.is-current { border-color: var(--brand); color: var(--brand); background: linear-gradient(135deg, var(--brand-10), var(--brand-06)); box-shadow: 0 0 0 3px var(--brand-06); }
+  .map-btn.is-done { background: var(--ok-10); border-color: var(--ok-25); color: var(--ok-deep); }
+  .map-btn.is-retry { background: var(--warn-10); border-color: var(--warn-25); color: var(--warn-deep); }
+  .map-btn.is-bad { background: rgba(255, 255, 255, .9); border-color: var(--bad); color: var(--bad); box-shadow: inset 0 -3px 0 var(--bad); }
+  .map-btn[disabled] { background: rgba(255, 255, 255, .4); color: var(--text-faint); border-color: var(--gray-100); box-shadow: none; }
+
+  /* Hop xac nhan thoat — Danger: khong do, chi dung vien brand + icon tam giac canh bao */
+  .confirm-head { display: flex; align-items: center; gap: 1rem; padding: 1.5rem 1.75rem; }
+  .confirm-icon { flex: none; color: var(--brand-deep); }
+  .confirm-msg { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--text); }
+  .confirm-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: .75rem;
+    padding: 1rem 1.25rem 1.25rem;
+    background: linear-gradient(135deg, var(--brand-06), rgba(3,78,162,.02));
+    border-top: 1px solid var(--brand-06);
+  }
+  .btn-soft {
+    min-height: 2.75rem;
+    padding: 0 1.5rem;
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, .8);
+    border: 1px solid var(--brand-25);
+    color: var(--text);
+    font-size: .875rem;
+    font-weight: 600;
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .btn-soft:hover { background: #fff; }
+
+  /* ========================= Man ket qua ========================= */
+  .result-page { padding: 1.5rem 1.25rem 2.5rem; }
+  .result-page[hidden] { display: none; }
+  .result-grid {
+    width: 100%;
+    max-width: 112rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .rcard {
+    background: var(--glass-1-bg);
+    border: 1px solid var(--glass-1-br);
+    border-radius: var(--r-lg);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .95),
+      inset 0 -1px 0 rgba(3, 78, 162, .04),
+      var(--sh-md);
+    padding: 1.5rem;
+  }
+
+  .rcard-title { margin: 0 0 1.5rem; font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; text-align: center; color: var(--text-strong); }
+  .score-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: .75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--brand-06);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .score-row strong { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1.875rem; font-weight: 700; color: var(--text-strong); letter-spacing: -.02em; }
+  .rcard-course { margin: 1.25rem 0 1.5rem; text-align: center; font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+
+  .rlist { display: flex; flex-direction: column; gap: 1rem; margin: 0 0 1.75rem; }
+  .rrow { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .875rem; }
+  .rrow dt { display: flex; align-items: center; gap: .625rem; color: var(--text-muted); }
+  .rrow dd { margin: 0; font-weight: 700; color: var(--text-strong); text-align: right; }
+
+  .rbtns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .75rem; margin-bottom: .75rem; }
+  .rbtns .btn-block { width: 100%; }
+
+  /* Nut ket qua: glass / primary / outline-deep (khong con ten mau cu) */
+  .btn-glass, .btn-solid, .btn-outline-strong {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--brand-25);
+    border-radius: var(--r-md);
+    font-size: .875rem;
+    font-weight: 600;
+    transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+  /* Glass — hanh dong phu */
+  .btn-glass { background: rgba(255, 255, 255, .62); color: var(--brand); box-shadow: var(--sh-xs); }
+  .btn-glass:hover { background: #fff; border-color: var(--brand); }
+  /* Primary — hanh dong chinh */
+  .btn-solid { background: linear-gradient(135deg, var(--brand), var(--brand-deep)); border-color: var(--brand); color: var(--text-invert); box-shadow: var(--sh-sm); }
+  .btn-solid:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+  /* Outline day — nhu "luyen tap lai cau sai" */
+  .btn-outline-strong {
+    width: 100%;
+    background: transparent;
+    border: 1.5px solid var(--brand-deep);
+    color: var(--brand-deep);
+  }
+  .btn-outline-strong:hover { background: linear-gradient(135deg, var(--brand-10), var(--brand-06)); }
+  .btn-glass:active, .btn-solid:active, .btn-outline-strong:active { transform: scale(.98); box-shadow: var(--sh-press); }
+
+  /* Bang xep hang */
+  .rank-head { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
+  .rank-head .icon { color: var(--brand); }
+  .rank-head h2 { margin: 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; color: var(--text-strong); }
+  .rank-count {
+    margin-left: auto;
+    padding: .3rem .75rem;
+    border-radius: var(--r-full);
+    background: linear-gradient(135deg, var(--brand-10), var(--brand-06));
+    color: var(--brand-deep);
+    font-size: .75rem;
+    font-weight: 600;
+  }
+  .btn-share {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.5rem;
+    padding: 0 1.125rem;
+    margin-bottom: 1.25rem;
+    border-radius: var(--r-full);
+    background: var(--glass-1-bg);
+    border: 1px solid var(--brand-25);
+    color: var(--brand);
+    font-size: .8125rem;
+    font-weight: 600;
+    box-shadow: var(--sh-xs);
+  }
+  .btn-share:hover { background: #fff; }
+
+  .rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
+  .rank-item {
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    padding: .875rem 1.125rem;
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, .62);
+    border: 1px solid var(--gray-300);
+    box-shadow: var(--sh-xs);
+  }
+.rank-item.is-top { background: var(--warn-06); border-color: var(--warn-25); }
+  .rank-item.is-me { border-color: var(--brand-25); }
+  .rank-empty {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, .5);
+    border: 1px dashed var(--gray-300);
+    border-radius: var(--r-md);
+    font-size: .8125rem;
+  }
+  .rank-no {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--r-full);
+    background: var(--gray-300);
+    color: var(--white);
+    font-weight: 700;
+  }
+  .rank-item.is-top .rank-no { background: var(--warn); }
+  .rank-avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--r-full);
+    background: var(--gray-100);
+    color: var(--text);
+    font-weight: 700;
+    font-size: .875rem;
+  }
+  .rank-item.is-top .rank-avatar { background: var(--warn-10); color: var(--warn-deep); }
+  .rank-info { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .rank-name { font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+  .rank-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .125rem .5rem; margin-top: .125rem; }
+  .rank-score { font-weight: 700; color: var(--text-strong); font-variant-numeric: tabular-nums; }
+  .rank-ratio { font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .rank-time { display: flex; align-items: center; gap: .375rem; font-size: .75rem; color: var(--text-muted); }
+  .rank-crown { margin-left: auto; color: var(--gray-300); }
+  .rank-item.is-top .rank-crown { color: var(--warn); }
+
+  /* ========================= Che do luyen tap ========================= */
+  .q-head-row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+  .practice-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    min-height: 1.5rem;
+    padding: 0 .625rem;
+    border-radius: var(--r-full);
+    background: linear-gradient(135deg, var(--brand-10), var(--brand-06));
+    border: 1px solid var(--brand-25);
+    color: var(--brand-deep);
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .practice-tag[hidden] { display: none; }
+  .link-back-result {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    width: 100%;
+    min-height: 2.75rem;
+    margin-top: .75rem;
+    padding: 0 .75rem;
+    border-radius: var(--r-md);
+    color: var(--brand);
+    font-size: .8125rem;
+    font-weight: 600;
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .link-back-result:hover { background: linear-gradient(135deg, var(--brand-06), rgba(3,78,162,.02)); }
+  .link-back-result[hidden] { display: none; }
+  /* ========================= Trang xem dap an ========================= */
+  .review-page { padding: 1.25rem; }
+  .review-page[hidden] { display: none; }
+  .review-layout {
+    width: 100%;
+    max-width: 112rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 23rem 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+.review-layout.is-collapsed { grid-template-columns: 1fr; }
+  .review-layout.is-collapsed .rv-side { display: none; }
+  .review-layout.no-answer .rv-answer { display: none; }
+
+  .rv-side { display: flex; flex-direction: column; gap: 1rem; }
+  .rv-score {
+    display: flex;
+    align-items: baseline;
+    gap: .625rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--r-lg);
+    background: var(--glass-1-bg);
+    border: 1px solid var(--glass-1-br);
+    box-shadow: var(--sh-sm);
+    font-size: 1.25rem;
+  }
+  .rv-score strong { color: var(--text); }
+  .rv-score span { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 700; color: var(--text-strong); }
+  .rv-side-box { background: var(--glass-1-bg); border: 1px solid var(--glass-1-br); border-radius: var(--r-lg); box-shadow: var(--sh-sm); overflow: hidden; }
+  .rv-side-title { background: linear-gradient(135deg, var(--brand-06), rgba(3,78,162,.02)); padding: .875rem 1.25rem; font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+  .rv-meta { margin: 0; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: .875rem; }
+  .rv-meta > div { display: flex; justify-content: space-between; gap: 1rem; font-size: .8125rem; }
+  .rv-meta dt { color: var(--text-muted); }
+  .rv-meta dd { margin: 0; font-weight: 700; color: var(--text-strong); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .rv-parts-label { padding: 0 1.25rem .75rem; font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+  .rv-part {
+    display: flex;
+    gap: .875rem;
+    align-items: center;
+    margin: 0 1.25rem 1rem;
+    padding: .875rem 1rem;
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, .62);
+    border: 1px solid var(--brand-06);
+  }
+  .rv-part-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--r-md);
+    background: linear-gradient(135deg, var(--brand-10), var(--brand-06));
+    color: var(--brand);
+  }
+  .rv-part-body { display: flex; flex-direction: column; min-width: 0; }
+  .rv-part-title { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; color: var(--text); }
+  .rv-part-title b { color: var(--text-strong); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rv-part-sub { font-size: .75rem; color: var(--text-muted); margin-top: .125rem; }
+  .rv-history { display: flex; align-items: center; gap: .5rem; margin: 0 1.25rem; padding-bottom: .875rem; font-size: .8125rem; color: var(--text-muted); }
+  .rv-link {
+    display: block;
+    margin: 0 1.25rem 1.25rem;
+    padding: 0;
+    color: var(--brand);
+    font-weight: 600;
+    font-size: .8125rem;
+    text-align: left;
+  }
+  .rv-link:hover { text-decoration: underline; }
+
+  .rv-main { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+  .rv-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .75rem 1.25rem;
+    border-radius: var(--r-lg);
+    background: var(--glass-1-bg);
+    border: 1px solid var(--glass-1-br);
+    box-shadow: var(--sh-sm);
+  }
+  .rv-icon-btn {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, .7);
+    border: 1px solid var(--brand-25);
+    color: var(--brand);
+  }
+  .rv-icon-btn:hover { background: #fff; }
+  .rv-course { flex: 1; text-align: center; font-weight: 600; color: var(--text); }
+  .rv-filters { display: flex; gap: .5rem; }
+  .rv-filter {
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: var(--r-full);
+    background: rgba(255, 255, 255, .7);
+    border: 1px solid var(--brand-25);
+    color: var(--text);
+    font-size: .8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  .rv-filter:hover { background: #fff; }
+  .rv-filter.is-all { background: linear-gradient(135deg, var(--brand), var(--brand-deep)); border-color: var(--brand); color: var(--text-invert); }
+  .rv-filter.is-right { background: var(--ok-10); border-color: var(--ok-25); color: var(--ok-deep); }
+  .rv-filter.is-wrong { background: rgba(255, 255, 255, .7); border: 1.5px solid var(--bad); color: var(--bad); }
+  .rv-filter.is-toggle.is-on { background: linear-gradient(135deg, var(--brand-10), var(--brand-06)); border-color: var(--brand-25); color: var(--brand-deep); box-shadow: inset 0 0 0 1px var(--brand-25); }
+
+  .rv-tabs { border-bottom: 1px solid var(--brand-06); }
+  .rv-tab, .rv-tab.is-active { display: inline-block; padding: .5rem 1.5rem; font-size: .8125rem; font-weight: 700; color: var(--brand); border-bottom: 2px solid var(--brand); margin-bottom: -1px; }
+
+  .rv-list { display: flex; flex-direction: column; gap: 1rem; }
+  .rv-item {
+    background: rgba(255, 255, 255, .62);
+    border: 1px solid var(--brand-06);
+    border-radius: var(--r-lg);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--sh-xs);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 230px;
+  }
+  .rv-item.is-right { border-color: var(--ok-25); background: var(--ok-06); }
+  .rv-item.is-wrong { border-color: var(--bad); box-shadow: var(--sh-xs), inset 3px 0 0 var(--bad); }
+  .rv-item-head { display: flex; align-items: center; gap: .75rem; }
+  .rv-qno { font-weight: 700; font-size: 1rem; color: var(--text-strong); }
+  .rv-qid { padding: .2rem .5rem; border-radius: var(--r-sm); background: var(--gray-100); color: var(--text-muted); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .6875rem; }
+  .rv-tag { margin-left: auto; padding: .2rem .5rem; border-radius: var(--r-full); font-size: .6875rem; font-weight: 600; }
+.rv-tag.is-retry { background: var(--warn-10); color: var(--warn-deep); }
+  .rv-tag.is-wrong { background: rgba(255, 255, 255, .9); border: 1px solid var(--bad); color: var(--bad); }
+  .rv-empty { padding: 2.5rem 1rem; text-align: center; color: var(--text-muted); background: rgba(255, 255, 255, .5); border: 1px dashed var(--gray-300); border-radius: var(--r-lg); }
+  .rv-more {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, .7);
+    border: 1px solid var(--brand-25);
+    color: var(--brand);
+    font-weight: 600;
+    box-shadow: var(--sh-xs);
+  }
+  .rv-more:hover { background: #fff; }
+  .rv-qtext { margin-top: .5rem; line-height: 1.7; color: var(--text); }
+  .rv-options { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem 2rem; }
+  .rv-options li { font-weight: 500; color: var(--text-muted); }
+  .rv-answer { display: flex; align-items: center; justify-content: flex-end; gap: 1.5rem; margin-top: 1.25rem; }
+  .rv-answer-text { font-weight: 700; }
+  .rv-item.is-right .rv-answer-text { color: var(--ok-deep); }
+  .rv-item.is-wrong .rv-answer-text { color: var(--bad); }
+  .rv-strip {
+    display: flex;
+    gap: 2rem;
+    padding: .5rem 1rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--brand-25);
+    background: rgba(255, 255, 255, .7);
+    font-weight: 600;
+  }
+  .rv-item.is-right .rv-strip { border-color: var(--ok-25); }
+  .rv-item.is-wrong .rv-strip { border-color: var(--bad); }
+  .rv-strip span { display: inline-flex; align-items: center; gap: .375rem; color: var(--text-faint); }
+  .rv-strip .is-correct { color: var(--ok); }
+  .rv-strip .is-yours { color: var(--warn-deep); }
+
+body.is-result .stage, body.is-result .bottombar,
+  body.is-review .stage, body.is-review .bottombar,
+  body.is-review .result-page { display: none; }
+
+  /* Đồng hồ đếm chỉ có ý nghĩa khi đang làm bài -> ẩn ở màn kết quả và bảng xếp hạng */
+  body.is-result .timer, body.is-review .timer { display: none; }
+
+  /* ========================= Responsive ========================= */
+  @media (max-width: 900px) {
+    .review-layout { grid-template-columns: 1fr; }
+    .rv-course { display: none; }
+    .rv-head { flex-wrap: wrap; }
+  }
+
+  /* Mobile: tat blur theo quy chuan (it kien thuc hon nhieu) */
+  @media (max-width: 768px) {
+    .glass-1, .glass-2, .glass-3,
+    .topbar, .bottombar, .qcard, .rcard, .modal, .confirm, .toast,
+    .timer, .icon-btn, .btn-ghost, .btn-glass, .rank-count, .btn-share,
+    .rv-score, .rv-side-box, .rv-head, .rv-item {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: rgba(255, 255, 255, .92);
+    }
+    .qcard { padding: 1.5rem 1.25rem 1.75rem; }
+  }
+
+  @media (max-width: 640px) {
+    html, body { overflow-x: hidden; }
+
+    .topbar {
+      position: static;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: .5rem .75rem;
+      min-height: 3.25rem;
+    }
+    .btn-ghost { min-height: 2.5rem; padding: 0 .625rem; font-size: .75rem; justify-self: auto; }
+    .candidate { display: none; }
+    .topbar-right { justify-content: flex-end; gap: .375rem; flex-wrap: wrap; }
+    .timer { min-height: 2.25rem; padding: 0 .625rem; font-size: .75rem; }
+    .icon-btn { width: 2.25rem; height: 2.25rem; }
+    .icon-group { gap: .25rem; }
+
+    .stage { padding: .75rem .75rem calc(6.5rem + env(safe-area-inset-bottom)); }
+    .qcard { padding: .75rem 1rem; margin: 0; border-radius: var(--r-lg); }
+    .q-number { font-size: 1.0625rem; }
+    .q-text { font-size: 1rem; line-height: 1.45; }
+    .divider { margin: 1rem 0 1.125rem; }
+    .options { gap: .625rem; }
+    .option { min-height: 48px; gap: .5rem; }
+    .option-badge { width: 2rem; height: 2rem; font-size: .875rem; }
+    .option-text { padding: .625rem .875rem; font-size: 1rem; line-height: 1.45; min-height: 48px; }
+
+    .bottombar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      grid-template-rows: auto auto;
+      align-items: center;
+      gap: .5rem .75rem;
+      padding: .625rem .75rem calc(.625rem + env(safe-area-inset-bottom));
+      background: var(--white);
+      flex-wrap: wrap;
+    }
+    .bottombar-left { display: contents; }
+    .link-btn { grid-column: 1; grid-row: 1; white-space: nowrap; font-size: .75rem; min-height: 2.5rem; }
+    .counter { grid-column: 2; grid-row: 1; justify-self: center; white-space: nowrap; font-size: .75rem; }
+    .bottombar-right { grid-column: 3; grid-row: 1; margin-left: 0; justify-self: end; }
+    .btn-primary { min-width: 6.5rem; min-height: 2.5rem; }
+    .dots {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      order: initial;
+      width: 100%;
+      margin: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      flex-wrap: nowrap;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: .25rem;
+    }
+    .dots::-webkit-scrollbar { display: none; }
+    .dot {
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+      min-width: 24px;
+      min-height: 24px;
+      width: 24px;
+      height: 24px;
+    }
+    .dot.is-current { width: 28px; height: 28px; }
+    .dot-icon { width: 14px; height: 14px; }
+
+    .toast-layer { top: 8.5rem; right: 1rem; left: 1rem; }
+    .toast { width: auto; }
+    .q-text, .option-text { overflow-wrap: anywhere; word-break: break-word; }
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Nen gradient + mesh blob duoc ve bang CSS (body::before) — khong can node HTML -->
+
+<header class="topbar">
+  <button class="btn-ghost" type="button" id="btnBack">
+    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    Quay lại
+  </button>
+
+  <div class="candidate" aria-hidden="true"></div>
+
+  <div class="topbar-right">
+    <div class="timer" id="timer">
+      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span id="timerText">Không giới hạn</span>
+    </div>
+    <div class="icon-group">
+      <button class="icon-btn" type="button" id="btnZoomOut" title="Thu nhỏ (Ctrl -)">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="btnZoomIn" title="Phóng to (Ctrl +)">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="btnSound" title="Bật / tắt âm thanh">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-on='<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>' data-off='<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>'><g id="soundIcon"></g></svg>
+      </button>
+      <button class="icon-btn" type="button" id="btnFullscreen" title="Toàn màn hình (F)">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 9 4 4 9 4"/><polyline points="15 4 20 4 20 9"/><polyline points="20 15 20 20 15 20"/><polyline points="9 20 4 20 4 15"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="qcard" id="qcard">
+    <div class="q-head">
+      <div class="q-head-row">
+        <div class="q-number" id="qNumber">Câu 1</div>
+        <span class="practice-tag" id="practiceTag" hidden>
+          <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+          <span id="practiceTagText">Luyện tập</span>
+        </span>
+      </div>
+      <div class="q-text" id="qText"></div>
+    </div>
+    <div class="divider">Chọn một đáp án đúng</div>
+    <div class="options" id="options"></div>
+  </section>
+</main>
+
+<section class="result-page" id="resultPage" hidden>
+  <div class="result-grid">
+
+    <article class="rcard">
+      <h2 class="rcard-title">Bài làm của bạn đã được gửi đi</h2>
+      <div class="score-row">
+        <span>Điểm của bạn:</span>
+        <strong id="resScore">0/10</strong>
+      </div>
+
+      <div class="rcard-course" id="resCourse">—</div>
+
+      <dl class="rlist">
+        <div class="rrow">
+          <dt>
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Thí sinh
+          </dt>
+          <dd id="resName">—</dd>
+        </div>
+        <div class="rrow">
+          <dt>
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Thời gian làm bài
+          </dt>
+          <dd id="resTime">—</dd>
+        </div>
+        <div class="rrow">
+          <dt>
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="8 12.5 11 15.5 16 9.5"/></svg>
+            Số câu đúng ngay lần đầu
+          </dt>
+          <dd id="resCorrect">0/0</dd>
+        </div>
+      </dl>
+
+      <div class="rbtns">
+        <button class="btn-glass btn-block" type="button" id="btnRetry">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+          Luyện tập lại
+        </button>
+        <button class="btn-solid btn-block" type="button" id="btnReviewAnswers">
+          Xem đáp án
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <button class="btn-outline-strong" type="button" id="btnRetryWrong">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+        Luyện tập lại câu sai
+      </button>
+      <button class="link-back-result" type="button" id="btnBackToResult" hidden>
+        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Quay lại phần xem điểm
+      </button>
+    </article>
+
+    <article class="rcard">
+      <div class="rank-head">
+        <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.5 5H7"/><path d="M17 6h2.5a2.5 2.5 0 0 1-2.5 5H17"/><path d="M12 14v3"/><path d="M8.5 20h7"/><path d="M9.5 17h5l1.5 3H8l1.5-3Z"/></svg>
+        <h2>Bảng xếp hạng</h2>
+        <span class="rank-count" id="rankCount">(0 Thí sinh)</span>
+      </div>
+      <button class="btn-share" type="button" id="btnShare">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg>
+        Chia sẻ
+      </button>
+      <ol class="rank-list" id="rankList"></ol>
+    </article>
+
+  </div>
+</section>
+
+<section class="review-page" id="reviewPage" hidden>
+  <div class="review-layout" id="reviewLayout">
+
+    <aside class="rv-side" id="rvSide">
+      <div class="rv-score"><strong>Điểm:</strong><span id="rvScore">0/10</span></div>
+      <div class="rv-side-box">
+        <div class="rv-side-title">Thông tin chi tiết</div>
+        <dl class="rv-meta">
+          <div><dt>Thời gian làm bài:</dt><dd id="rvTime">—</dd></div>
+          <div><dt>Thời gian nộp bài:</dt><dd id="rvSubmit">—</dd></div>
+        </dl>
+
+        <div class="rv-parts-label">CHI TIẾT THEO PHẦN</div>
+        <div class="rv-part">
+          <span class="rv-part-icon">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+          </span>
+          <span class="rv-part-body">
+            <span class="rv-part-title">Trắc nghiệm<b id="rvPartScore">0 / 10</b></span>
+            <span class="rv-part-sub" id="rvPartSub">0 câu (0 đúng - 0 sai)</span>
+          </span>
+        </div>
+
+        <p class="rv-history">
+          Xem chi tiết quá trình làm bài:
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/><path d="M12 8v4l2.5 2.5"/></svg>
+        </p>
+        <button class="rv-link" type="button" id="btnCopyLink">Copy link gửi giáo viên</button>
+      </div>
+    </aside>
+
+    <div class="rv-main">
+      <div class="rv-head">
+        <button class="rv-icon-btn" type="button" id="btnRvCollapse" title="Ẩn / hiện thông tin chi tiết" aria-pressed="false">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line id="btnRvCollapseLine" x1="14" y1="4" x2="14" y2="20"/></svg>
+        </button>
+        <div class="rv-course" id="rvCourse">—</div>
+        <div class="rv-filters">
+          <button class="rv-filter" type="button" id="btnRvFilter">Đúng &amp; sai</button>
+          <button class="rv-filter is-toggle" type="button" id="btnRvAnswer">Đáp án</button>
+        </div>
+      </div>
+
+      <div class="rv-tabs"><span class="rv-tab is-active">Trắc nghiệm</span></div>
+
+      <div class="rv-list" id="rvList"></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="toast-layer">
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <div class="toast-icon" id="toastIcon"></div>
+    <div>
+      <div class="toast-title" id="toastTitle"></div>
+      <div class="toast-sub" id="toastSub"></div>
+    </div>
+    <button class="toast-close" type="button" id="toastClose" aria-label="Đóng thông báo">
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+</div>
+
+<footer class="bottombar" id="bottombar">
+  <div class="bottombar-left">
+    <button class="link-btn" type="button" id="btnRestart" disabled>
+      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+      Bắt đầu lại
+    </button>
+    <button class="counter" type="button" id="btnCounter" title="Danh sách câu hỏi">
+      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 12h7"/><path d="M8.5 16h4.5"/></svg>
+      <span id="counterText">Câu 1/51</span>
+    </button>
+    <div class="dots" id="dots" role="tablist" aria-label="Tiến trình các câu hỏi"></div>
+  </div>
+  <div class="bottombar-right">
+    <button class="btn-primary" type="button" id="btnAction" disabled>Kiểm tra</button>
+  </div>
+</footer>
+
+<div class="backdrop" id="mapBackdrop" hidden>
+  <div class="modal is-wide" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+    <h2 class="modal-title" id="mapTitle">Danh sách câu hỏi</h2>
+    <div class="map-grid" id="mapGrid"></div>
+    <div class="modal-foot">
+      <button class="btn-primary" type="button" id="btnCloseMap">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="confirmBackdrop" hidden>
+  <div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmMsg" aria-describedby="confirmMsg">
+    <div class="confirm-head">
+      <svg class="confirm-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <p class="confirm-msg" id="confirmMsg">Bạn có chắc chắn muốn thoát bài thi ?</p>
+    </div>
+    <div class="confirm-foot">
+      <button class="btn-soft" type="button" id="btnConfirmClose">Đóng</button>
+      <button class="btn-primary btn-sm" type="button" id="btnConfirmOk">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="shareBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <h2 class="modal-title" id="shareTitle">Chia sẻ kết quả</h2>
+    <p class="share-summary" id="shareSummary">—</p>
+    <div class="share-grid">
+      <button class="share-btn" type="button" data-share="facebook">
+        <span class="share-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6v3h3v9h3v-9h3l1-3h-4V7a1 1 0 0 1 1-1h2Z"/></svg></span>
+        <span class="share-label">Facebook</span>
+      </button>
+      <button class="share-btn" type="button" data-share="messenger">
+        <span class="share-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-8.3 14L2.5 21.5l5.1-1.2A9.5 9.5 0 1 0 12 2.5Z"/><path d="M6.8 13.8 10 9.6l2.6 2.6 4.6-4.2"/></svg></span>
+        <span class="share-label">Messenger</span>
+      </button>
+      <button class="share-btn" type="button" data-share="zalo">
+        <span class="share-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.1A9 9 0 1 0 12 3Z"/><path d="M8 10.5h8M8 13.5h5"/></svg></span>
+        <span class="share-label">Zalo</span>
+      </button>
+      <button class="share-btn" type="button" data-share="tiktok">
+        <span class="share-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.2a3.3 3.3 0 1 1-2.6-3.2"/><path d="M14 6.2A5.8 5.8 0 0 0 19.8 10"/></svg></span>
+        <span class="share-label">TikTok</span>
+      </button>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-soft" type="button" id="btnShareCopy">Sao chép kết quả</button>
+      <button class="btn-primary" type="button" id="btnShareClose">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/history.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  /* ========================= CẤU HÌNH ========================= */
+  const CONFIG = {
+    questionCount: 0,              // = QUESTIONS.length, gán ngay sau khi nạp dữ liệu
+    candidateName: '',            // tên thí sinh hiển thị ở màn kết quả
+    subjectName: '',              // gán theo chương đang làm (xem bên dưới)
+    timeLimitSeconds: null,       // null = không giới hạn
+    dotWindow: 15,                // số chấm tròn hiển thị trên thanh dưới
+    startSound: true,
+    exitUrl: null,                // không dùng — xem onExit ngay dưới
+    onExit: function () {         // xác nhận thoát: quay lại popup chọn chương
+      if (window.history.length > 1) { window.history.back(); return; }
+      window.location.href = '../index.html?m=giai-tich&mode=learn#lb';
+    },
+    leaderboard: null,           // dữ liệu thật sẵn có: [{ name, score, seconds, total }]
+    leaderboardUrl: null,        // URL trả về JSON: mảng, hoặc { rows: [...] } — nguồn ưu tiên hơn leaderboard
+    shareUrl: null,               // link chia sẻ (mặc định = location.href của trang)
+    messengerAppId: null,         // App ID Facebook để mở hộp thoại Messenger trên web
+    onFinish: function (r) {      // nhận kết quả khi hoàn thành: ({ total, correct, score, wrongCount, seconds, ratio, name, subject, answers })
+      CK.recordHistory(r, {
+        slug: 'giai-tich',
+        part: partId,
+        partName: PART_NAMES[partId],
+        subject: 'GIẢI TÍCH',
+        cat: 'TOÁN HỌC & KHOA HỌC',
+        catName: 'Toán học & Khoa học'
+      });
+    }
+  };
+
+  const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+  /* ========================= CÂU HỎI =========================
+     Nguồn: CK.PART_QUIZ["giai-tich"] (assets/quiz-bank/giai-tich.js) - 305 câu, 5 chương.
+     Chương đang làm lấy từ tham số ?d=chuong-N; thiếu hoặc sai thì mặc định chương đầu.
+     Sinh tự động bởi gen-luyen-tap.js — không sửa tay. */
+  const PART_NAMES = {
+    "chuong-1": "Chương 1",
+    "chuong-2": "Chương 2",
+    "chuong-3": "Chương 3",
+    "chuong-4": "Chương 4",
+    "chuong-5": "Chương 5"
+  };
+
+  const BANK = {
+    "chuong-1": [
+      { id: 1, text: "Tìm \\(L = \\lim_{x \\to +\\infty} \\frac{x^3\\sqrt{x} + x^2 + x + 1}{2x^3\\sqrt{x} - x^2 + 1}\\)", options: ["\\(L = 1\\)","\\(L = 1/2\\)","\\(L = 0\\)","\\(L = \\infty\\)"], correct: 1 },
+      { id: 2, text: "Tìm \\(L = \\lim_{x \\to 1} \\frac{\\sqrt{x} - 1}{x^2 - 1}\\)", options: ["\\(L = 0\\)","\\(L = 1\\)","\\(L = 1/2\\)","\\(L = 1/4\\)"], correct: 3 },
+      { id: 3, text: "Tìm \\(L = \\lim_{x \\to 0} \\frac{1 - \\sqrt{\\cos 2x}}{\\sin^2 x}\\)", options: ["\\(L = 2\\)","\\(L = 1/2\\)","\\(L = 1\\)","\\(L = 1/4\\)"], correct: 2 },
+      { id: 4, text: "Tìm \\(L = \\lim_{x \\to 0} \\frac{x - \\sin 5x + \\sin^2 x}{4x + \\arcsin^2 x + x^2}\\)", options: ["\\(L = 1\\)","\\(L = -1\\)","\\(L = 2\\)","\\(L = 3\\)"], correct: 1 },
+      { id: 5, text: "Tìm \\(L = \\lim_{x \\to \\infty} \\left(1 + \\frac{3x + 2}{2x^2 + x - 1}\\right)^{2x}\\)", options: ["\\(L = \\infty\\)","\\(L = 1\\)","\\(L = e^2\\)","\\(L = e^3\\)"], correct: 3 },
+      { id: 6, text: "Tìm \\(L = \\lim_{x \\to \\infty} \\left(\\frac{x^2 + x + 1}{x^2 - x - 1}\\right)^x\\)", options: ["\\(L = \\infty\\)","\\(L = 1\\)","\\(L = e\\)","\\(L = e^2\\)"], correct: 3 },
+      { id: 7, text: "Tìm \\(L = \\lim_{x \\to 0} (\\cos 3x)^{\\frac{2}{x^2}}\\)", options: ["\\(L = \\infty\\)","\\(L = 1\\)","\\(L = e^{-9}\\)","\\(L = e^{-3/2}\\)"], correct: 2 },
+      { id: 8, text: "Giá trị của \\(L = \\lim_{x \\to 0} \\left(1 + \\tan^2 \\sqrt{x}\\right)^{\\frac{1}{4x}}\\)", options: ["\\(L = \\infty\\)","\\(L = 1\\)","\\(L = \\sqrt{e}\\)","\\(L = \\sqrt[4]{e}\\)"], correct: 3 },
+      { id: 9, text: "Tìm \\(L = \\lim_{x \\to 0} (\\cos x + \\sin x)^{\\cot x}\\)", options: ["\\(L = 1\\)","\\(L = e\\)","\\(L = 1/\\sqrt{e}\\)","\\(L = +\\infty\\)"], correct: 1 },
+      { id: 10, text: "Tìm \\(L = \\lim_{x \\to 0} (\\cos x)^{\\cot^2 x}\\)", options: ["\\(L = 1\\)","\\(L = e\\)","\\(L = 1/\\sqrt{e}\\)","\\(L = +\\infty\\)"], correct: 2 },
+      { id: 11, text: "Tìm \\(L = \\lim_{x \\to 0^-} (\\cos 2x + x^2)^{\\cot^3 x}\\)", options: ["\\(L = 1\\)","\\(L = e\\)","\\(L = 1/\\sqrt{e}\\)","\\(L = +\\infty\\)"], correct: 3 },
+      { id: 12, text: "Tìm \\(L = \\lim_{x \\to 0} (\\cos x + \\sin^2 x)^{\\cot x}\\)", options: ["\\(L = 1\\)","\\(L = e\\)","\\(L = 1/\\sqrt{e}\\)","\\(L = \\sqrt{e}\\)"], correct: 0 },
+      { id: 13, text: "Tìm \\(L = \\lim_{x \\to 0} (\\cos x + \\sin^2 x)^{\\cot^2 x}\\)", options: ["\\(L = 1\\)","\\(L = e\\)","\\(L = 1/\\sqrt{e}\\)","\\(L = \\sqrt{e}\\)"], correct: 3 },
+      { id: 14, text: "Tìm \\(L = \\lim_{x \\to 1} \\frac{\\sqrt[3]{x} - 1}{x^2 - 1}\\)", options: ["\\(L = 0\\)","\\(L = 1/2\\)","\\(L = 1/3\\)","\\(L = 1/6\\)"], correct: 3 },
+      { id: 15, text: "Tìm \\(L = \\lim_{x \\to +\\infty} \\left(\\sqrt{x^2 + x} - \\sqrt{x^2 - x}\\right)\\)", options: ["\\(L = 1/2\\)","\\(L = 1/3\\)","\\(L = 1\\)","\\(L = 2\\)"], correct: 2 },
+      { id: 16, text: "Tìm \\(L = \\lim_{x \\to +\\infty} \\left(x - \\sqrt{x^2 - 2x}\\right)\\)", options: ["\\(L = +\\infty\\)","\\(L = 1\\)","\\(L = -1\\)","\\(L\\) không tồn tại"], correct: 1 },
+      { id: 17, text: "Tìm \\(L = \\lim_{x \\to -\\infty} \\left(x - \\sqrt{x^2 - 2x}\\right)\\)", options: ["\\(L = +\\infty\\)","\\(L = 0\\)","\\(L = 2\\)","\\(L\\) không tồn tại"], correct: 3 },
+      { id: 18, text: "Tìm \\(L = \\lim_{x \\to +\\infty} \\left(x - \\sqrt{x^2 + 3x}\\right)\\)", options: ["\\(L = +\\infty\\)","\\(L = 1\\)","\\(L = -3/2\\)","\\(L = -\\infty\\)"], correct: 2 },
+      { id: 19, text: "Tìm \\(L = \\lim_{x \\to \\infty} \\left(2x - \\sqrt{x^2 - 2x}\\right)\\)", options: ["\\(L = \\infty\\)","\\(L = 0\\)","\\(L = 2\\)","\\(L\\) không tồn tại"], correct: 3 },
+      { id: 20, text: "Tìm \\(L = \\lim_{x \\to +\\infty} \\left(\\sqrt{2x^2 + 1} - \\sqrt{2x^2 - 2\\sqrt{x}}\\right)\\)", options: ["\\(L = \\infty\\)","\\(L = 0\\)","\\(L = 2\\)","\\(L\\) không tồn tại"], correct: 1 },
+      { id: 21, text: "Tìm \\(L = \\lim_{x \\to \\infty} \\left(x - \\sqrt[3]{x^3 - 3x^2 + 4}\\right)\\)", options: ["\\(L = \\infty\\)","\\(L = 0\\)","\\(L = 1\\)","\\(L = 2\\)"], correct: 2 },
+      { id: 22, text: "Tìm \\(L = \\lim_{x \\to \\infty} \\left(\\sqrt[3]{x^3 - 3x^2 + 3x + 1} - \\sqrt[3]{x^3 - 3x^2 + 4}\\right)\\)", options: ["\\(L = \\infty\\)","\\(L = 0\\)","\\(L = 1\\)","\\(L = 2\\)"], correct: 1 },
+      { id: 23, text: "Tìm \\(L = \\lim_{x \\to \\infty} \\left(\\sqrt[3]{2x^3 + 3x^2 + 1} - \\sqrt[3]{2x^3 + x^2 - 1}\\right)\\)", options: ["\\(L = \\sqrt[3]{2}/3\\)","\\(L = \\sqrt[3]{2}\\)","\\(L = \\infty\\)","\\(L = 0\\)"], correct: 0 },
+      { id: 24, text: "Tìm \\(L = \\lim_{x \\to +\\infty} \\left(\\sqrt[3]{x^3 - 3x\\sqrt{x} + 3x + 1} - \\sqrt[3]{x^3 - 3x^2 + 4}\\right)\\)", options: ["\\(L = \\infty\\)","\\(L = 0\\)","\\(L = -1\\)","\\(L = 1\\)"], correct: 3 },
+      { id: 25, text: "Tìm \\(L = \\lim_{x \\to +\\infty} \\left(\\sqrt{x^3 - 3x\\sqrt{x} + 3x + 1} - \\sqrt[3]{x^4 - 3x + 4}\\right)\\)", options: ["\\(L = \\infty\\)","\\(L = 1\\)","\\(L = -1\\)","\\(L = 0\\)"], correct: 0 },
+      { id: 26, text: "Tìm \\(L = \\lim_{x \\to \\infty} \\left(\\sqrt[3]{x^3 + 4x + 2} - \\sqrt[3]{x^3 - 3x^2 + 4}\\right)\\)", options: ["\\(L = \\infty\\)","\\(L = 0\\)","\\(L = 1\\)","\\(L = 2\\)"], correct: 2 },
+      { id: 27, text: "Tìm \\(L = \\lim_{x \\to \\infty} \\left(\\sqrt[3]{x^3 + 4x^2 + 1} + \\sqrt[3]{4 + 2x^2 - x^3}\\right)\\)", options: ["\\(L = \\infty\\)","\\(L = 0\\)","\\(L = 1\\)","\\(L = 2\\)"], correct: 3 },
+      { id: 28, text: "Tìm \\(L = \\lim_{x \\to \\infty} \\left(\\sqrt[3]{x^3 + 4x^2 + 1} + \\sqrt[3]{4 - x^2 + x^3}\\right)\\)", options: ["\\(L = \\infty\\)","\\(L = 0\\)","\\(L = 1\\)","\\(L = 2\\)"], correct: 0 },
+      { id: 29, text: "Tìm \\(L = \\lim_{x \\to \\infty} \\left(\\sqrt[3]{2x^3 + 4x^2 + 1} + \\sqrt[3]{4 - x^2 - x^3}\\right)\\)", options: ["\\(L = \\infty\\)","\\(L = 0\\)","\\(L = 1\\)","\\(L = -1\\)"], correct: 0 },
+      { id: 30, text: "Tìm \\(L = \\lim_{x \\to \\infty} \\left(\\sqrt[3]{2x^3 + 4x + 1} + \\sqrt[3]{4 - x - 2x^3}\\right)\\)", options: ["\\(L = \\infty\\)","\\(L = 0\\)","\\(L = 1\\)","\\(L = \\sqrt[3]{2}/2\\)"], correct: 1 },
+      { id: 31, text: "Tìm \\(L = \\lim_{x \\to \\infty} x\\left(\\sqrt[3]{2x^3 + 4x + 1} + \\sqrt[3]{4 - x - 2x^3}\\right)\\)", options: ["\\(L = \\infty\\)","\\(L = 0\\)","\\(L = 1\\)","\\(L = \\sqrt[3]{2}/2\\)"], correct: 3 },
+      { id: 32, text: "Tìm \\(L = \\lim_{x \\to 0} \\frac{\\sin^2 2x}{\\sin 4x}\\)", options: ["\\(L = 0\\)","\\(L = 2\\)","\\(L = 1/2\\)","\\(L = 1/4\\)"], correct: 0 },
+      { id: 33, text: "Tìm \\(L = \\lim_{x \\to 0} \\frac{\\sin^2 2x + \\sin x}{\\sin 3x}\\)", options: ["\\(L = 0\\)","\\(L = 1/3\\)","\\(L = 2/3\\)","\\(L = 4/3\\)"], correct: 1 },
+      { id: 34, text: "Tìm \\(L = \\lim_{x \\to 0} \\frac{1 - \\cos x}{x \\sin 2x}\\)", options: ["\\(L = 0\\)","\\(L = 1\\)","\\(L = 1/2\\)","\\(L = 1/4\\)"], correct: 3 },
+      { id: 35, text: "Dùng khái niệm VCB để tìm giới hạn \\(L = \\lim_{x \\to 0} \\frac{1 - \\cos x + \\ln(1 + \\tan^2 2x) + 2\\arcsin^3 x}{1 - \\cos x + \\sin^2 x}\\)", options: ["\\(L = 0\\)","\\(L = 1\\)","\\(L = 2\\)","\\(L = 3\\)"], correct: 3 },
+      { id: 36, text: "Dùng khái niệm VCB để tìm giới hạn \\(L = \\lim_{x \\to 0} \\frac{\\arcsin(x^3 + \\tan^2 3x) + 2\\arcsin^3 x}{1 - \\cos x + \\sin x}\\)", options: ["\\(L = 0\\)","\\(L = 6\\)","\\(L = 8\\)","\\(L = 22/3\\)"], correct: 0 },
+      { id: 37, text: "Dùng khái niệm VCB để tìm giới hạn \\(L = \\lim_{x \\to 0} \\frac{\\arcsin(x^3 + \\tan^2 3x) + 2\\arcsin^3 x}{1 - \\cos x + \\sin^3 x}\\)", options: ["\\(L = 0\\)","\\(L = 6\\)","\\(L = 8\\)","\\(L = 18\\)"], correct: 3 },
+      { id: 38, text: "Dùng khái niệm VCB để tìm giới hạn \\(L = \\lim_{x \\to 0} \\frac{x^3 + \\sin^2 3x + 3\\arcsin^3 x}{\\ln(1 + 2x^2) + \\sin^2 x}\\)", options: ["\\(L = 0\\)","\\(L = 6\\)","\\(L = 5/2\\)","\\(L = 3\\)"], correct: 3 },
+      { id: 39, text: "Tìm \\(L = \\lim_{x \\to 0} \\frac{\\ln(1 + \\tan 3x) + \\sqrt{1 + 2\\sin x} - 1}{\\arcsin 2x - x^2}\\)", options: ["\\(L = 4\\)","\\(L = 3\\)","\\(L = 2\\)","\\(L = 1\\)"], correct: 2 },
+      { id: 40, text: "Tìm \\(L = \\lim_{x \\to 0} \\frac{\\ln(\\cos x) + \\sqrt{1 + 2\\sin^2 x} - 1}{(e^x - 1)^2}\\)", options: ["\\(L = 1/2\\)","\\(L = 3/2\\)","\\(L = 5/2\\)","\\(L = -3/2\\)"], correct: 0 },
+      { id: 41, text: "Tìm \\(L = \\lim_{x \\to 0} \\frac{(x^2 + \\tan 2x)(1 - 2\\cos 2x) + (e^{2x} - 1)^2}{\\ln(\\cos 4x) + x^3}\\)", options: ["\\(L = -4/7\\)","\\(L = 1\\)","\\(L = -\\infty\\)","\\(L = -8/7\\)"], correct: 2 },
+      { id: 42, text: "Tìm \\(L = \\lim_{x \\to 0} \\frac{(x^2 + 3x + 4)\\ln(\\cos x) + \\cos 2x - 1}{(2x^2 + x + 1)(\\sin 2x + x^2)^2}\\)", options: ["\\(L = 1\\)","\\(L = -1\\)","\\(L = 1/2\\)","\\(L = -1/2\\)"], correct: 1 },
+      { id: 43, text: "Tìm \\(L = \\lim_{x \\to 0} \\frac{(\\sin x + \\cos x)^2 - 1}{(x^3 + 3x + 4)(\\sin 4x - \\sin 2x)}\\)", options: ["\\(L = -1/8\\)","\\(L = 1/8\\)","\\(L = -1/4\\)","\\(L = 1/4\\)"], correct: 3 },
+      { id: 44, text: "Tìm \\(L = \\lim_{x \\to 0} \\frac{(\\cos 2x - e^x)(x^2 + 1 - \\cos x)}{x(\\cos 3x - \\cos x)\\ln(1 + e - \\cos x)}\\)", options: ["\\(L = 3/8\\)","\\(L = -3/8\\)","\\(L = -3/4\\)","\\(L = +\\infty\\)"], correct: 0 },
+      { id: 45, text: "Cho hàm số \\(y = \\begin{cases} \\frac{x\\tan x}{\\ln(1 + x^2)} & \\text{khi } x \\neq 0 \\\\ 2a + 1 & \\text{khi } x = 0 \\end{cases}\\). Với giá trị nào của \\(a\\) thì hàm số trên liên tục tại \\(x = 0\\)?", options: ["\\(a = 1\\)","\\(a = 0\\)","\\(a = 1/2\\)","\\(a = 1/4\\)"], correct: 1 },
+      { id: 46, text: "Cho hàm số \\(y = \\begin{cases} \\frac{\\sin x}{x} & \\text{khi } x \\neq 0 \\\\ a & \\text{khi } x = 0 \\end{cases}\\). Với giá trị nào của \\(a\\) thì hàm số liên tục tại \\(x = 0\\)?", options: ["\\(a = 1\\)","\\(a = 0\\)","\\(a = 1/2\\)","\\(a = 1/4\\)"], correct: 0 },
+      { id: 47, text: "Cho hàm số \\(y = \\begin{cases} \\frac{x\\sin x + 2\\tan^2 x}{x^2} & \\text{khi } x < 0 \\\\ \\cos^2 x + 2a & \\text{khi } x \\geq 0 \\end{cases}\\). Với giá trị nào của \\(a\\) thì hàm số trên liên tục tại \\(x = 0\\)?", options: ["\\(a = 1\\)","\\(a = 0\\)","\\(a = 1/2\\)","\\(a = 1/4\\)"], correct: 0 },
+      { id: 48, text: "Cho hàm số \\(y = \\begin{cases} \\arctan\\frac{1}{(x-1)^2} & \\text{khi } x < 1 \\\\ \\frac{x^2 + 3x + a}{x^2 + 1} & \\text{khi } x \\geq 1 \\end{cases}\\). Với giá trị nào của \\(a\\) thì hàm số trên liên tục tại \\(x = 1\\)?", options: ["\\(a = \\pi - 4\\)","\\(a = \\pi/4\\)","\\(a = \\pi + 4\\)","\\(a = 4\\)"], correct: 0 },
+      { id: 49, text: "Cho hàm số \\(y = \\begin{cases} \\frac{\\sin(\\pi - \\pi x)}{x^2 - 1} & \\text{khi } x < 1 \\\\ \\frac{x^2 + 3x + a}{x^2 + 1} & \\text{khi } x \\geq 1 \\end{cases}\\). Với giá trị nào của \\(a\\) thì hàm số trên liên tục tại \\(x = 1\\)?", options: ["\\(a = -\\pi - 4\\)","\\(a = \\pi/4\\)","\\(a = \\pi + 2\\)","\\(a = 2\\)"], correct: 0 },
+      { id: 50, text: "Cho hàm số \\(y = \\begin{cases} \\arctan\\frac{1}{(x-1)^3} & \\text{khi } x < 1 \\\\ \\frac{x^2 - 3x + a}{x^2 + 1} & \\text{khi } x \\geq 1 \\end{cases}\\). Với giá trị nào của \\(a\\) thì hàm số trên liên tục tại \\(x = 1\\)?", options: ["\\(a = \\pi + 2\\)","\\(a = \\pi/4\\)","\\(a = -\\pi + 2\\)","\\(a = 2\\pi\\)"], correct: 2 },
+      { id: 51, text: "Cho hàm số \\(y = \\begin{cases} \\arctan\\frac{1}{x - 2} & \\text{với } x \\neq 2 \\\\ \\frac{x^2 - 6x + a}{x^2} & x = 2 \\end{cases}\\). Với giá trị nào của \\(a\\) thì hàm số trên liên tục tại \\(x = 2\\)?", options: ["\\(a = 2\\pi + 8\\)","\\(a = \\pi/2\\)","\\(a = \\pi/8\\)","\\(a = 2\\pi\\)"], correct: 0 }
+    ],
+    "chuong-2": [
+      { id: 1, text: "Tìm đạo hàm của hàm số \\(y = \\frac{e^{x^2}}{\\cos x}\\)", options: ["\\(y' = \\frac{2xe^{x^2}\\cdot\\cos x + e^{x^2}\\cdot\\sin x}{\\cos^2 x}\\)","\\(y' = \\frac{2xe^{x^2} - e^{x^2}\\sin x}{\\cos^2 x}\\)","\\(y' = \\frac{e^{x^2} + e^{x^2}\\sin x}{\\cos^2 x}\\)","Một kết quả khác."], correct: 0 },
+      { id: 2, text: "Tìm đạo hàm \\(y'\\) của hàm số \\(y = (x + 1)^x\\)", options: ["\\(y' = (x + 1)^x \\ln(x + 1)\\)","\\(y' = (x + 1)^x \\left[\\ln(x + 1) + \\frac{x}{x + 1}\\right]\\)","\\(y' = x(x + 1)^{x - 1}\\)","Một kết quả khác"], correct: 1 },
+      { id: 3, text: "Tìm đạo hàm \\(y' = y'(x)\\) của hàm ẩn \\(y = y(x)\\) được cho bởi phương trình \\(\\tan y = xy\\)", options: ["\\(y' = -\\frac{y}{1 - x + \\tan^2 y}\\)","\\(y' = \\frac{y}{1 - x + \\tan^2 y}\\)","\\(y' = \\frac{y\\cos^2 y}{1 + x\\cos^2 y}\\)","\\(y' = -\\frac{y\\cos^2 y}{1 + x\\cos^2 y}\\)"], correct: 1 },
+      { id: 4, text: "Tìm đạo hàm \\(y' = y'(x)\\) của hàm ẩn \\(y = y(x)\\) được cho bởi phương trình \\(y = x + \\arctan y\\)", options: ["\\(y' = \\frac{1 + y^2}{y^2}\\)","\\(y' = -\\frac{1 + y^2}{y^2}\\)","\\(y' = \\frac{2 + y^2}{1 + y^2}\\)","\\(y' = -\\frac{2 + y^2}{1 + y^2}\\)"], correct: 0 },
+      { id: 5, text: "Tìm đạo hàm \\(y' = y'(x)\\) của hàm ẩn \\(y = y(x)\\) được cho bởi pt: \\(\\arctan(x + y) = x\\)", options: ["\\(y' = \\frac{1}{1 + (x + y)^2}\\)","\\(y' = \\frac{1}{(x + y)^2}\\)","\\(y' = 1 + (x + y)^2\\)","\\(y' = (x + y)^2\\)"], correct: 3 },
+      { id: 6, text: "Tìm đạo hàm \\(y' = y'(x)\\) của hàm ẩn \\(y = y(x)\\) được cho bởi phương trình \\(y = 1 + xe^y\\)", options: ["\\(y' = (x + 1)e^y\\)","\\(y' = e^y\\)","\\(y' = \\frac{e^y}{1 - xe^y}\\)","\\(y' = 0\\)"], correct: 2 },
+      { id: 7, text: "Tìm đạo hàm \\(y' = y'(x)\\) của hàm ẩn \\(y = y(x)\\) được cho bởi phương trình \\(\\ln y + \\frac{x}{y} = 1\\)", options: ["\\(y' = -1\\)","\\(y' = \\frac{y}{y + x}\\)","\\(y' = \\frac{y}{x - y}\\)","\\(y' = \\frac{y}{y - x}\\)"], correct: 2 },
+      { id: 8, text: "Đạo hàm \\(y'(0)\\) của hàm ẩn \\(y = y(x)\\) được cho bởi phương trình \\(x^3 + \\ln y - x^2 e^y = 0\\) là:", options: ["\\(y'(0) = 0\\)","\\(y'(0) = 1\\)","\\(y'(0) = 2\\)","\\(y'(0) = 3\\)"], correct: 0 },
+      { id: 9, text: "Tìm đạo hàm \\(y'(0)\\) của hàm ẩn \\(y = y(x)\\) được cho bởi phương trình \\(e^y - xy = e\\)", options: ["\\(y'(0) = e\\)","\\(y'(0) = -e\\)","\\(y'(0) = 1/e\\)","\\(y'(0) = -1/e\\)"], correct: 2 },
+      { id: 10, text: "Tìm đạo hàm \\(y'(0)\\) của hàm ẩn \\(y = y(x)\\) được cho bởi phương trình \\(x^3 - xy - xe^y + y - 1 = 0\\)", options: ["\\(y'(0) = 0\\)","\\(y'(0) = 1\\)","\\(y'(0) = e\\)","\\(y'(0) = 1 + e\\)"], correct: 3 },
+      { id: 11, text: "Tìm đạo hàm \\(y'(\\pi/2)\\) của hàm ẩn \\(y = y(x)\\) được cho bởi phương trình \\(y\\cos x + \\sin x + \\ln y = 0\\)", options: ["\\(y'(\\pi/2) = 1\\)","\\(y'(\\pi/2) = e\\)","\\(y'(\\pi/2) = 1/e^2\\)","\\(y'(\\pi/2) = e^2\\)"], correct: 2 },
+      { id: 12, text: "Tính đạo hàm \\(y' = y'(x)\\) của hàm số \\(y = y(x)\\) được cho bởi \\(\\begin{cases} x = \\cos t \\\\ y = \\sin^2 t \\end{cases}\\) với \\(t \\in (0, \\pi/2)\\).", options: ["\\(y' = 2\\sin t \\cos t\\)","\\(y' = 2\\sin t\\)","\\(y' = 2x\\)","\\(y' = -2\\cos t\\)"], correct: 3 },
+      { id: 13, text: "Cho hàm số \\(y = y(x)\\) được cho bởi phương trình tham số \\(\\begin{cases} x = e^{2t} \\\\ y = t + t^2 \\end{cases}\\) thì", options: ["\\(y'(1) = 1/2\\)","\\(y'(1) = 3/2e^2\\)","\\(y'(1) = 3/e\\)","Một kết quả khác"], correct: 0 },
+      { id: 14, text: "Tìm đạo hàm \\(y' = y'(x)\\) của hàm số \\(y = y(x)\\) được cho bởi \\(\\begin{cases} x = \\ln(1 + t^2) \\\\ y = 2t - 2\\arctan t \\end{cases}\\)", options: ["\\(y' = \\frac{2t^2}{1 + t^2}\\)","\\(y' = \\frac{-2t^2}{1 + t^2}\\)","\\(y' = t\\)","\\(y' = -t\\)"], correct: 2 },
+      { id: 15, text: "Tìm đạo hàm \\(y' = y'(x)\\) tại \\(x_0 = \\pi/4\\) của hàm số \\(y = y(x)\\) được cho bởi: \\(\\begin{cases} x = \\arctan t \\\\ y = \\ln t \\end{cases}\\)", options: ["\\(y'(\\pi/4) = 1\\)","\\(y'(\\pi/4) = 2\\)","\\(y'(\\pi/4) = 4/\\pi\\)","\\(y'(\\pi/4) = \\pi/4 + 4/\\pi\\)"], correct: 1 },
+      { id: 16, text: "Tìm đạo hàm \\(y' = y'(x)\\) tại \\(x_0 = \\pi/3\\) của hàm số \\(y = y(x)\\) được cho bởi: \\(\\begin{cases} x = \\arctan t \\\\ y = \\frac{t^2}{2} \\end{cases}\\)", options: ["\\(y'(\\pi/3) = 4\\sqrt{3}\\)","\\(y'(\\pi/3) = 0\\)","\\(y'(\\pi/3) = \\pi/3\\)","\\(y'(\\pi/3) = \\pi/3 + \\pi^3/9\\)"], correct: 0 },
+      { id: 17, text: "Tìm đạo hàm \\(y'(x)\\) tại \\(x_0 = 2\\) của hàm số \\(y = y(x)\\) được cho bởi: \\(\\begin{cases} x = 2e^t \\\\ y = t + t^2 \\end{cases}\\)", options: ["\\(y'(2) = 1/2\\)","\\(y'(2) = 1\\)","\\(y'(2) = 5/e^2\\)","Một kết quả khác"], correct: 0 },
+      { id: 18, text: "Tìm đạo hàm cấp hai \\(y'' = y''(x)\\) của hàm số \\(y = y(x)\\) được cho bởi \\(\\begin{cases} x = \\ln(1 + t^2) \\\\ y = 2t - 2\\arctan t \\end{cases}\\)", options: ["\\(y'' = \\frac{4t}{(1 + t^2)^2}\\)","\\(y'' = -\\frac{2t^2}{1 + t^2}\\)","\\(y'' = \\frac{1 + t^2}{2t}\\)","\\(y'' = -\\frac{1 + t^2}{2t}\\)"], correct: 2 },
+      { id: 19, text: "Tìm đạo hàm cấp hai \\(y''(x)\\) tại \\(x_0 = \\pi/4\\) của hàm số \\(y = y(x)\\) được cho bởi \\(\\begin{cases} x = \\arctan t \\\\ y = \\ln t \\end{cases}\\)", options: ["\\(y''(\\pi/4) = 0\\)","\\(y''(\\pi/4) = 1\\)","\\(y''(\\pi/4) = 2\\)","\\(y''(\\pi/4) = 1 - 16/\\pi^2\\)"], correct: 0 },
+      { id: 20, text: "Tìm đạo hàm cấp hai \\(y''(x)\\) tại \\(x_0 = \\pi/3\\) của hàm số \\(y = y(x)\\) được cho bởi \\(\\begin{cases} x = \\arctan t \\\\ y = \\frac{t^2}{2} \\end{cases}\\)", options: ["\\(y''(\\pi/3) = -16/\\sqrt{3}\\)","\\(y''(\\pi/3) = 8/3\\)","\\(y''(\\pi/3) = 40\\)","\\(y''(\\pi/3) = 2\\)"], correct: 2 },
+      { id: 21, text: "Tìm đạo hàm cấp hai \\(y''(x)\\) tại \\(x_0 = 1\\) của hàm số \\(y = y(x)\\) được cho bởi: \\(\\begin{cases} x = \\ln t \\\\ y = t^3 \\end{cases}\\)", options: ["\\(y''(1) = -6e^3\\)","\\(y''(1) = 9e^3\\)","\\(y''(1) = 6e\\)","\\(y''(1) = 6\\)"], correct: 1 },
+      { id: 22, text: "Tìm đạo hàm cấp hai \\(y''(x)\\) tại \\(x_0 = 2\\) của hàm số \\(y = y(x)\\) được cho bởi: \\(\\begin{cases} x = 2e^t \\\\ y = t + t^2 \\end{cases}\\)", options: ["\\(y''(2) = 1/4\\)","\\(y''(2) = 1/8\\)","\\(y''(2) = 1/2\\)","\\(y''(2) = 0\\)"], correct: 0 },
+      { id: 23, text: "Cho hàm số \\(y = \\ln(4x - 5)\\). Khẳng định nào sau đây đúng?", options: ["\\(y^{(n)} = (-1)^{n-1} \\frac{2^{2n}(n-1)!}{(4x - 5)^n}\\)","\\(y^{(n)} = (-1)^n \\frac{1}{(4x - 5)^n}\\)","\\(y^{(n)} = (-1)^{n-1} \\frac{4^n n!}{(4x - 5)^n}\\)","\\(y^{(n)} = (-1)^n \\frac{n!}{(4x - 5)^n}\\)"], correct: 0 },
+      { id: 24, text: "Cho hàm số \\(y = \\ln(x^2 + 4x - 5)\\). Chọn khẳng định đúng sau đây", options: ["\\(y^{(n)} = (-1)^{n-1}(n-1)!\\left[\\frac{1}{(x-1)^n} + \\frac{1}{(x+5)^n}\\right]\\)","\\(y^{(n)} = (-1)^n(n-1)!\\left[\\frac{1}{(x-1)^n} + \\frac{1}{(x+5)^n}\\right]\\)","\\(y^{(n)} = (-1)^{n-1}n!\\left[\\frac{1}{(x+1)^n} + \\frac{1}{(x-5)^n}\\right]\\)","\\(y^{(n)} = (-1)^{n-1}(n-1)!\\left[\\frac{1}{(x+1)^n} + \\frac{1}{(x-5)^n}\\right]\\)"], correct: 0 },
+      { id: 25, text: "Cho hàm số \\(y = \\ln(x^2 + 4x + 3)\\). Chọn khẳng định đúng sau đây", options: ["\\(y^{(n)} = (-1)^{n-1}(n-1)!\\left[\\frac{1}{(x+1)^n} + \\frac{1}{(x+3)^n}\\right]\\)","\\(y^{(n)} = (-1)^n(n-1)!\\left[\\frac{1}{(x+1)^n} + \\frac{1}{(x+3)^n}\\right]\\)","\\(y^{(n)} = (-1)^{n-1}n!\\left[\\frac{1}{(x+1)^n} + \\frac{1}{(x+5)^n}\\right]\\)","\\(y^{(n)} = (-1)^{n-1}(n-1)!\\left[\\frac{1}{(x+1)^n} + \\frac{1}{(x+5)^n}\\right]\\)"], correct: 0 },
+      { id: 26, text: "Hệ số góc \\(k\\) của tiếp tuyến của đường cong \\(y = \\arctan x\\) tại \\(M(0; 0)\\) là:", options: ["\\(k = 1\\)","\\(k = 2\\)","\\(k = 1/4\\)","\\(k = 1/2\\)"], correct: 0 },
+      { id: 27, text: "Hệ số góc \\(k\\) của tiếp tuyến của đường cong \\(y = \\text{arccot}(1 - 2\\sqrt{x})\\) tại \\(M\\) của đường cong có hoành độ bằng \\(1\\) là:", options: ["\\(k = 1\\)","\\(k = 2\\)","\\(k = 1/4\\)","\\(k = 1/2\\)"], correct: 3 },
+      { id: 28, text: "Phương trình tiếp tuyến của đường cong \\(y = 5^{\\ln x}\\) tại \\(M(1; 1)\\) là:", options: ["\\(y = x\\ln 5 - \\ln 5 + 1\\)","\\(y = 5x - \\ln 5 + 1\\)","\\(y = 5x + 1\\)","\\(y = x\\ln 5 + \\ln 5 + 1\\)"], correct: 0 },
+      { id: 29, text: "Phương trình tiếp tuyến của đường cong \\(y = \\arcsin(5/2 - 2\\cos x)\\) tại điểm \\(M\\) của đường cong có hoành độ bằng \\(0\\) là:", options: ["\\(y = x + \\frac{\\pi}{6}\\)","\\(y = 2x + \\frac{\\pi}{6}\\)","\\(y = \\frac{\\pi}{6}\\)","\\(y = 4x + \\frac{\\pi}{6}\\)"], correct: 2 },
+      { id: 30, text: "Phương trình tiếp tuyến của đường cong \\(y = \\arcsin(\\ln x)\\) tại điểm \\(M\\) của đường cong có hoành độ bằng \\(1\\) là:", options: ["\\(y = x - 1\\)","\\(y = 5x\\)","\\(y = 3x - 1\\)","\\(y = \\frac{1}{2}x + 1\\)"], correct: 0 },
+      { id: 31, text: "Phương trình tiếp tuyến của đường cong \\(y = 2\\sin x\\) tại điểm \\(M(0, 0)\\) là:", options: ["\\(y = 2x\\)","\\(y = 5x\\)","\\(y = 3x - 1\\)","\\(y = \\frac{\\pi}{2}x + 1\\)"], correct: 0 },
+      { id: 32, text: "Tìm vi phân cấp 1 của hàm số \\(y = (3x)^x\\)", options: ["\\(dy = 3x(3x)^{x-1}dx\\)","\\(dy = (3x)^x \\ln 3x\\,dx\\)","\\(dy = (3x)^x(1 + \\ln 3x)dx\\)","\\(dy = (3x)^x(1 + 2\\ln 3x)dx\\)"], correct: 2 },
+      { id: 33, text: "Tìm vi phân cấp 1 của hàm số \\(y = 3^{\\ln(\\arccos x)}\\)", options: ["\\(dy = \\frac{3^{\\ln(\\arccos x)}}{\\arccos x}\\,dx\\)","\\(dy = \\frac{3^{\\ln(\\arccos x)}}{\\arccos x\\sqrt{1 - x^2}}\\,dx\\)","\\(dy = \\frac{-3^{\\ln(\\arccos x)}\\ln 3}{\\arccos x\\sqrt{1 - x^2}}\\,dx\\)","\\(dy = \\frac{3^{\\ln(\\arccos x)}\\ln 3}{\\arccos x\\sqrt{1 - x^2}}\\,dx\\)"], correct: 2 },
+      { id: 34, text: "Tìm vi phân \\(dy = d(x/\\cos x)\\)", options: ["\\(dy = (\\cos x - x\\sin x)/\\cos^2 x\\)","\\(dy = (\\cos x + x\\sin x)/\\cos^2 x\\)","\\(dy = (\\cos x - x\\sin x)dx/\\cos^2 x\\)","\\(dy = (\\cos x + x\\sin x)dx/\\cos^2 x\\)"], correct: 3 },
+      { id: 35, text: "Tìm vi phân cấp một của hàm số \\(y = \\ln(2\\cdot\\text{arccot}\\,x)\\)", options: ["\\(dy = -\\frac{dx}{\\sin^2 x\\cdot\\text{arccot}\\,x}\\)","\\(dy = \\frac{dx}{\\text{arccot}\\,x}\\)","\\(dy = \\frac{dx}{(1 + x^2)\\text{arccot}\\,x}\\)","\\(dy = -\\frac{dx}{(1 + x^2)\\text{arccot}\\,x}\\)"], correct: 3 },
+      { id: 36, text: "Tìm vi phân cấp một của hàm số \\(y = 2^{\\sqrt{\\tan x}}\\)", options: ["\\(dy = \\frac{2^{\\sqrt{\\tan x}}}{x\\sqrt{\\tan x}}dx\\)","\\(dy = \\frac{2^{\\sqrt{\\tan x}}\\cdot\\ln 2}{2\\cos^2 x\\cdot\\sqrt{\\tan x}}dx\\)","\\(dy = \\frac{2^{\\sqrt{\\tan x}}\\ln 2}{2\\sqrt{\\tan x}}dx\\)","\\(dy = \\frac{2^{\\sqrt{\\tan x}+1}(1 + \\tan^2 x)}{2\\sqrt{\\tan x}}dx\\)"], correct: 1 },
+      { id: 37, text: "Tìm vi phân cấp một của hàm số \\(y = (4x)^x\\)", options: ["\\(dy = 4x(4x)^{x-1}dx\\)","\\(dy = (4x)^x \\ln 4x\\,dx\\)","\\(dy = (4x)^x(1 + 4\\ln 4x)dx\\)","\\(dy = (4x)^x(1 + \\ln 4x)dx\\)"], correct: 3 },
+      { id: 38, text: "Tìm vi phân cấp một của hàm số \\(y = \\arctan\\frac{\\ln x}{3}\\)", options: ["\\(dy = \\frac{3dx}{x(9 + \\ln^2 x)}\\)","\\(dy = \\frac{3dx}{9 + \\ln^2 x}\\)","\\(dy = -\\frac{3dx}{x(9 + \\ln^2 x)}\\)","\\(dy = \\frac{dx}{x(9 + \\ln^2 x)}\\)"], correct: 0 },
+      { id: 39, text: "Tìm vi phân cấp hai của hàm số \\(y = \\text{arccot}(x^2)\\)", options: ["\\(d^2y = \\frac{2(3x^2 - 1)}{(1 - x^4)^2}dx^2\\)","\\(d^2y = \\frac{4(3x^2 - 1)}{(1 + x^4)^2}dx^2\\)","\\(d^2y = \\frac{2(3x^4 - 1)}{(1 + x^4)^2}dx^2\\)","\\(d^2y = \\frac{-2x}{1 + x^4}dx^2\\)"], correct: 2 },
+      { id: 40, text: "Tìm vi phân cấp hai của hàm số \\(y = \\ln(1 - x^2)\\)", options: ["\\(d^2y = \\frac{2(1 + x^2)}{(1 - x^2)^2}dx^2\\)","\\(d^2y = \\frac{-2(1 + x^2)}{(1 - x^2)^2}dx^2\\)","\\(d^2y = \\frac{2(1 + 3x^2)}{(1 - x^2)^2}dx^2\\)","\\(d^2y = \\frac{-2x^2}{(1 - x^2)^2}dx^2\\)"], correct: 1 },
+      { id: 41, text: "Tìm vi phân cấp hai của hàm số \\(y = \\ln(1 + 2x^2)\\)", options: ["\\(d^2y = \\frac{4(1 - 2x^2)}{(1 + 2x^2)^2}dx^2\\)","\\(d^2y = \\frac{4(1 + 6x^2)}{(1 + 2x^2)^2}dx^2\\)","\\(d^2y = \\frac{4(2x^2 - 1)}{(1 + 2x^2)^2}dx^2\\)","\\(d^2y = \\frac{-4x^2}{(1 + 2x^2)^2}dx^2\\)"], correct: 0 },
+      { id: 42, text: "Cho hàm số \\(y = \\ln(x^2 + 1)\\). Khẳng định nào sau đây đúng?", options: ["\\(y\\) tăng trên \\((-\\infty, 0)\\), giảm trên \\((0, +\\infty)\\)","\\(y\\) tăng trên \\((0, +\\infty)\\), giảm trên \\((-\\infty, 0)\\)","\\(y\\) luôn luôn tăng","\\(y\\) luôn luôn giảm"], correct: 1 },
+      { id: 43, text: "Cho hàm số \\(y = x^2 + 1 + 2/x\\). Khẳng định nào sau đây đúng?", options: ["\\(y\\) tăng trên \\((-\\infty, 1)\\), giảm trên \\((1, +\\infty)\\)","\\(y\\) giảm trên \\((-\\infty, 1)\\), tăng trên \\((1, +\\infty)\\)","\\(y\\) tăng trên các khoảng \\((-\\infty, 0)\\) và \\((0, 1)\\); giảm trên \\((1, +\\infty)\\)","\\(y\\) giảm trên các khoảng \\((-\\infty, 0)\\) và \\((0, 1)\\); tăng trên \\((1, +\\infty)\\)"], correct: 3 },
+      { id: 44, text: "Cho hàm số \\(y = \\frac{x^2 + 1}{(x - 1)^2}\\). Khẳng định nào sau đây đúng?", options: ["\\(y\\) giảm trên \\((-\\infty, -1)\\) và \\((1, +\\infty)\\), tăng trên \\((-1, 1)\\)","\\(y\\) tăng trên \\((-\\infty, -1)\\), giảm trên \\((-1, 1)\\)","\\(y\\) giảm trên \\((-\\infty, 1)\\)","\\(y\\) tăng trên \\((-\\infty, 1)\\)"], correct: 0 },
+      { id: 45, text: "Cho hàm số \\(y = xe^x\\). Khẳng định nào sau đây đúng?", options: ["\\(y\\) tăng trên \\((-\\infty, 0)\\), giảm trên \\((0, +\\infty)\\)","\\(y\\) tăng trên \\((0, +\\infty)\\), giảm trên \\((-\\infty, 0)\\)","\\(y\\) tăng trên \\((-1, +\\infty)\\), giảm trên \\((-\\infty, -1)\\)","\\(y\\) tăng trên \\((-\\infty, -1)\\), giảm trên \\((-1, +\\infty)\\)"], correct: 2 },
+      { id: 46, text: "Cho hàm số \\(y = x\\ln x - x\\). Khẳng định nào sau đây đúng?", options: ["\\(y\\) tăng trên \\((0, +\\infty)\\)","\\(y\\) giảm trên \\((0, +\\infty)\\)","\\(y\\) tăng trên \\((1, +\\infty)\\)","\\(y\\) giảm trên \\((1, +\\infty)\\)"], correct: 2 },
+      { id: 47, text: "Cho hàm số \\(y = \\frac{1}{\\sqrt{x^2 - 2x}}\\). Khẳng định nào sau đây đúng?", options: ["\\(y\\) tăng trên \\((-\\infty, 0)\\), giảm trên \\((2, +\\infty)\\)","\\(y\\) tăng trên \\((2, +\\infty)\\), giảm trên \\((-\\infty, 0)\\)","\\(y\\) tăng trên \\((1, +\\infty)\\), giảm trên \\((-\\infty, 1)\\)","\\(y\\) tăng trên \\((-\\infty, 1)\\), giảm trên \\((1, +\\infty)\\)"], correct: 3 },
+      { id: 48, text: "Cho hàm số \\(y = e^{\\sqrt[3]{x^3 - 4}}\\). Khẳng định nào sau đây đúng?", options: ["\\(y\\) đạt cực tiểu tại \\(x = 0\\)","\\(y\\) đạt cực đại tại \\(x = 0\\)","\\(y\\) luôn luôn tăng trên \\(\\left[\\sqrt[3]{4}; +\\infty\\right)\\)","\\(y\\) tăng trên \\((2, +\\infty)\\), giảm trên \\((-\\infty, -2)\\)"], correct: 2 },
+      { id: 49, text: "Cho hàm số \\(y = \\arctan x - \\ln(1 + x^2)\\). Khẳng định nào sau đây đúng", options: ["\\(y\\) đạt cực đại tại \\(x = 1/2\\)","\\(y\\) đạt cực tiểu tại \\(x = 1\\)","\\(y\\) không có cực trị","\\(y\\) có một cực đại và một cực tiểu"], correct: 0 },
+      { id: 50, text: "Cho hàm số \\(y = \\arctan 2x - \\ln(1 + 4x^2)\\). Khẳng định nào sau đây đúng", options: ["\\(y\\) đạt cực đại tại \\(x = 1/8\\)","\\(y\\) đạt cực tiểu tại \\(x = 1/8\\)","\\(y\\) đạt cực đại tại \\(x = 1/4\\)","\\(y\\) đạt cực tiểu tại \\(x = 1/4\\)"], correct: 2 },
+      { id: 51, text: "Cho hàm số \\(y = 2x \\cdot e^{-x^2 + x} + 3\\). Khẳng định nào sau đây đúng", options: ["\\(y\\) đạt cực đại tại \\(x = 1\\) và cực tiểu tại \\(x = -1/2\\)","\\(y\\) đạt cực tiểu tại \\(x = -1/2\\) và \\(x = 1\\)","\\(y\\) đạt cực đại tại \\(x = -1/2\\) và đạt cực tiểu tại \\(x = 1\\)","\\(y\\) đạt cực đại tại \\(x = 1/2\\) và \\(x = 1\\)"], correct: 2 },
+      { id: 52, text: "Cho hàm số \\(y = 2\\ln(1 + 4x^2) - \\arctan 2x\\). Khẳng định nào sau đây đúng", options: ["\\(y\\) đạt cực đại tại \\(x = 1/8\\)","\\(y\\) đạt cực tiểu tại \\(x = 1/8\\)","\\(y\\) đạt cực đại tại \\(x = 1/16\\)","\\(y\\) đạt cực tiểu tại \\(x = 1/16\\)"], correct: 3 },
+      { id: 53, text: "Cho hàm số \\(y = \\ln(1 + 9x^2) + \\arctan 3x\\). Khẳng định nào sau đây đúng", options: ["\\(y\\) đạt cực đại tại \\(x = 1\\)","\\(y\\) đạt cực tiểu tại \\(x = -3/18\\)","\\(y\\) đạt cực đại tại \\(x = 1/3\\)","\\(y\\) luôn luôn tăng vì \\(y' > 0\\) với mọi \\(x\\)"], correct: 1 },
+      { id: 54, text: "Cho hàm số \\(y = x\\ln x\\). Khẳng định nào sau đây đúng?", options: ["\\(y\\) đạt cực tiểu tại \\(x = 1/e\\)","\\(y\\) đạt cực đại tại \\(x = e\\)","\\(y\\) không có cực trị","Các khẳng định trên đều sai"], correct: 0 },
+      { id: 55, text: "Cho hàm số \\(y = x^2 - 8\\ln x\\). Đồ thị của hàm số này:", options: ["lồi trên \\((0, 2)\\), lõm trên \\((2, +\\infty)\\)","lồi trên \\((2, +\\infty)\\), lồi trên \\((0, 2)\\)","lồi trên miền xác định của \\(y\\)","lõm trên miền xác định của \\(y\\)"], correct: 2 },
+      { id: 56, text: "Cho hàm số \\(y = \\arccos x\\). Đồ thị của hàm số này:", options: ["lồi trên \\((-1, 0)\\), lõm trên \\((0, 1)\\)","lõm trên \\((-1, 0)\\), lồi trên \\((0, 1)\\)","lõm trên \\((-\\infty, 0)\\), lồi trên \\((0, +\\infty)\\)","lồi trên \\((-\\infty, 0)\\), lõm trên \\((0, +\\infty)\\)"], correct: 1 },
+      { id: 57, text: "Cho hàm số \\(y = \\text{arccot}\\,2x\\). Đồ thị của hàm số này:", options: ["chỉ lõm trên \\((-1, 0)\\) và lồi trên \\((-1, 0)\\)","chỉ lồi trên \\((0, 1)\\) và lõm trên \\((-1, 0)\\)","lõm trên \\((0, +\\infty)\\), lồi trên \\((-\\infty, 0)\\)","lồi trên \\((0, +\\infty)\\), lõm trên \\((-\\infty, 0)\\)"], correct: 2 },
+      { id: 58, text: "Cho hàm số \\(y = \\ln(1 + 9x^2) + 6\\arctan 3x\\). Khẳng định nào sau đây đúng?", options: ["\\(y\\) đạt cực đại tại \\(x = -1\\)","\\(y\\) đạt cực tiểu tại \\(x = -1\\)","\\(y\\) đạt cực đại tại \\(x = 1/3\\)","\\(y\\) luôn luôn tăng vì \\(y' > 0\\) với mọi \\(x\\)"], correct: 3 },
+      { id: 59, text: "Cho hàm số \\(y = 3x - 2\\sin^2 x\\). Khẳng định nào sau đây đúng?", options: ["\\(y\\) luôn luôn giảm","\\(y\\) đạt cực tiểu tại \\(x = 3\\pi/2\\)","\\(y\\) đạt cực đại tại \\(x = -3/2\\)","\\(y\\) không có cực tiểu và cực đại"], correct: 3 },
+      { id: 60, text: "Cho hàm số \\(y = x\\ln x - x\\). Khẳng định nào sau đây đúng?", options: ["Đồ thị của \\(y\\) lồi khi \\(0 < x < 1\\), lõm khi \\(x > 1\\)","Đồ thị của \\(y\\) luôn luôn lồi","Đồ thị của \\(y\\) lồi khi \\(x > 1\\), lõm khi \\(0 < x < 1\\)","Đồ thị của \\(y\\) luôn luôn lõm"], correct: 3 },
+      { id: 61, text: "Cho hàm số \\(y = xe^x - e^x\\). Khẳng định nào sau đây đúng?", options: ["Đồ thị của \\(y\\) lồi khi \\(x < 0\\), lõm khi \\(x > 0\\)","Đồ thị của \\(y\\) lồi khi \\(x > 0\\), lõm khi \\(x < 0\\)","Đồ thị của \\(y\\) lồi khi \\(x > -1\\), lõm khi \\(x < -1\\)","Đồ thị của \\(y\\) lồi khi \\(x < -1\\), lõm khi \\(x > -1\\)"], correct: 3 },
+      { id: 62, text: "Cho hàm số \\(y = x^3 - 3x^2 + 5x + 2\\). Đồ thị của \\(y\\) có điểm uốn là:", options: ["\\(M(1, 5)\\)","\\(N(1, -5)\\)","\\(P(-1, -7)\\)","\\(Q(-1, 7)\\)"], correct: 0 },
+      { id: 63, text: "Cho hàm số \\(y = xe^x\\). Đồ thị của \\(y\\) có điểm uốn là:", options: ["\\(M(1, e)\\)","\\(N(-2, -2e^{-2})\\)","\\(P(2, e^2)\\)","Các kết quả trên đều sai"], correct: 1 },
+      { id: 64, text: "Cho hàm số \\(y = (x + 1)e^x\\). Đồ thị của \\(y\\) có điểm uốn là:", options: ["\\(M(1, e)\\)","\\(N(3, 4e^3)\\)","\\(P(-3, -2e^{-3})\\)","Các kết quả trên đều sai"], correct: 2 },
+      { id: 65, text: "Cho hàm số \\(y = x^2\\cdot\\ln x\\). Đồ thị của \\(y\\) có điểm uốn:", options: ["tại điểm có hoành độ \\(x = e^{-3/2}\\)","tại điểm có hoành độ \\(x = e^{3/2}\\)","tại điểm có hoành độ \\(x = \\ln 3 - \\ln 2\\)","Các kết quả trên đều sai"], correct: 0 },
+      { id: 66, text: "Viết triển khai Maclaurin của hàm số \\(y = e^{\\sin x}\\) đến số hạng \\(x^3\\)", options: ["\\(e^{\\sin x} = 1 + x + \\frac{x^2}{2} + o(x^3)\\)","\\(e^{\\sin x} = 1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + o(x^3)\\)","\\(e^{\\sin x} = 1 + x + \\frac{x^2}{2} - \\frac{x^3}{6} + o(x^3)\\)","\\(e^{\\sin x} = 1 + x + \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3)\\)"], correct: 0 },
+      { id: 67, text: "Viết triển khai Maclaurin của hàm số \\(y = 2^x\\) đến số hạng \\(x^3\\)", options: ["\\(2^x = 1 - x\\ln 2 + \\frac{(x\\ln 2)^2}{2!} + \\frac{(x\\ln 2)^3}{3!} + o(x^3)\\)","\\(2^x = 1 - x\\ln 2 + \\frac{x^2\\ln 2}{2!} + \\frac{x^3\\ln 2}{3!} + o(x^3)\\)","\\(2^x = 1 + x\\ln 2 + \\frac{x^2\\ln 2}{2!} + \\frac{x^3\\ln 2}{3!} + o(x^3)\\)","\\(2^x = 1 + x\\ln 2 + \\frac{(x\\ln 2)^2}{2!} + \\frac{(x\\ln 2)^3}{3!} + o(x^3)\\)"], correct: 3 },
+      { id: 68, text: "Viết triển khai Maclaurin của hàm số \\(y = \\cos(\\sin x)\\) đến số hạng \\(x^4\\)", options: ["\\(\\cos(\\sin x) = x - \\frac{x^2}{2!} + \\frac{1}{4!}x^4 + o(x^4)\\)","\\(\\cos(\\sin x) = 1 - \\frac{x^2}{2!} + \\frac{1}{4!}x^4 + o(x^4)\\)","\\(\\cos(\\sin x) = x - \\frac{x^2}{2!} - \\frac{1}{4!}x^4 + o(x^4)\\)","\\(\\cos(\\sin x) = x - \\frac{x^2}{2!} - \\frac{5}{4!}x^4 + o(x^4)\\)"], correct: 1 },
+      { id: 69, text: "Viết triển khai Maclaurin của hàm số \\(y = \\ln(1 - x^2)\\) đến số hạng \\(x^6\\)", options: ["\\(\\ln(1 - x^2) = x^2 + \\frac{x^4}{2} + \\frac{x^6}{3} + o(x^6)\\)","\\(\\ln(1 - x^2) = -x^2 - \\frac{x^4}{2} - \\frac{x^6}{3} + o(x^6)\\)","\\(\\ln(1 - x^2) = x^2 + \\frac{x^4}{4} + \\frac{x^6}{6} + o(x^6)\\)","\\(\\ln(1 - x^2) = -x^2 - \\frac{x^4}{4} - \\frac{x^6}{6} + o(x^6)\\)"], correct: 1 },
+      { id: 70, text: "Viết triển khai Maclaurin của hàm số \\(y = \\sin(\\tan x)\\) đến số hạng \\(x^3\\)", options: ["\\(\\sin(\\tan x) = x - \\frac{x^3}{6} + o(x^3)\\)","\\(\\sin(\\tan x) = x + \\frac{x^3}{6} + o(x^3)\\)","\\(\\sin(\\tan x) = x - \\frac{x^3}{2} + o(x^3)\\)","\\(\\sin(\\tan x) = x + \\frac{x^3}{2} + o(x^3)\\)"], correct: 1 },
+      { id: 71, text: "Viết triển khai Maclaurin của hàm số \\(y = \\arctan(\\sin x)\\) đến số hạng \\(x^3\\)", options: ["\\(\\arctan(\\sin x) = x - \\frac{x^3}{2} + o(x^3)\\)","\\(\\arctan(\\sin x) = x + \\frac{x^3}{2} + o(x^3)\\)","\\(\\arctan(\\sin x) = x + \\frac{x^3}{3} + o(x^3)\\)","\\(\\arctan(\\sin x) = x - \\frac{x^3}{3} + o(x^3)\\)"], correct: 0 },
+      { id: 72, text: "Viết triển khai Maclaurin của hàm số \\(y = \\cos(\\sin x)\\) đến số hạng \\(x^3\\)", options: ["\\(\\cos(\\sin x) = x - \\frac{x^2}{2!} + \\frac{1}{4!}x^4 + o(x^4)\\)","\\(\\cos(\\sin x) = 1 - \\frac{x^2}{2!} + o(x^3)\\)","\\(\\cos(\\sin x) = x - \\frac{x^2}{2!} - \\frac{1}{4!}x^4 + o(x^4)\\)","\\(\\cos(\\sin x) = x - \\frac{x^2}{2!} - \\frac{5}{4!}x^4 + o(x^4)\\)"], correct: 1 },
+      { id: 73, text: "Viết triển khai Maclaurin của hàm số \\(y = \\tan(\\sin x)\\) đến số hạng \\(x^3\\)", options: ["\\(\\tan(\\sin x) = x - \\frac{x^3}{3} + o(x^3)\\)","\\(\\tan(\\sin x) = x + \\frac{x^3}{3} + o(x^3)\\)","\\(\\tan(\\sin x) = x - \\frac{x^3}{6} + o(x^3)\\)","\\(\\tan(\\sin x) = x + \\frac{x^3}{6} + o(x^3)\\)"], correct: 3 },
+      { id: 74, text: "Viết triển khai Maclaurin của hàm số \\(y = \\frac{1}{1 - \\sin x}\\) đến số hạng \\(x^3\\)", options: ["\\(\\frac{1}{1 - \\sin x} = 1 + x + x^2 + \\frac{1}{6}x^3 + o(x^3)\\)","\\(\\frac{1}{1 - \\sin x} = 1 + x + x^2 - \\frac{1}{6}x^3 + o(x^3)\\)","\\(\\frac{1}{1 - \\sin x} = 1 + x + x^2 + \\frac{5}{6}x^3 + o(x^3)\\)","\\(\\frac{1}{1 - \\sin x} = 1 + x + x^2 - \\frac{5}{6}x^3 + o(x^3)\\)"], correct: 2 },
+      { id: 75, text: "Viết triển khai Maclaurin của hàm số \\(y = \\frac{1}{1 + \\tan x}\\) đến số hạng \\(x^3\\)", options: ["\\(\\frac{1}{1 + \\tan x} = 1 - x + \\frac{1}{2}x^2 + x^3 + o(x^3)\\)","\\(\\frac{1}{1 + \\tan x} = 1 - x - \\frac{1}{2}x^2 + x^3 + o(x^3)\\)","\\(\\frac{1}{1 + \\tan x} = 1 - x + x^2 - \\frac{4}{3}x^3 + o(x^3)\\)","\\(\\frac{1}{1 + \\tan x} = 1 - x + x^2 + \\frac{4}{3}x^3 + o(x^3)\\)"], correct: 2 },
+      { id: 76, text: "Viết triển khai Maclaurin của hàm số \\(y = \\ln(1 - x^2)\\) đến số hạng \\(x^4\\)", options: ["\\(\\ln(1 - x^2) = x^2 + \\frac{x^4}{2} + \\frac{x^6}{3} + o(x^6)\\)","\\(\\ln(1 - x^2) = -x^2 - \\frac{x^4}{2} + o(x^4)\\)","\\(\\ln(1 - x^2) = x^2 + \\frac{x^4}{4} + \\frac{x^6}{6} + o(x^6)\\)","\\(\\ln(1 - x^2) = -x^2 - \\frac{x^4}{4} - \\frac{x^6}{6} + o(x^6)\\)"], correct: 1 },
+      { id: 77, text: "Viết triển khai Maclaurin của hàm số \\(y = \\ln(\\cos x)\\) đến số hạng \\(x^4\\)", options: ["\\(\\ln(\\cos x) = -\\frac{x^2}{2} - \\frac{x^4}{12} + o(x^5)\\)","\\(\\ln(\\cos x) = \\frac{x^2}{2} + \\frac{x^4}{12} + o(x^5)\\)","\\(\\ln(\\cos x) = \\frac{x^2}{2} - \\frac{x^4}{12} + o(x^5)\\)","\\(\\ln(\\cos x) = -\\frac{x^2}{2} + \\frac{x^4}{12} + o(x^5)\\)"], correct: 0 },
+      { id: 78, text: "Viết triển khai Maclaurin của hàm số \\(y = \\arctan(1 - \\cos x)\\) đến số hạng \\(x^4\\)", options: ["\\(\\arctan(1 - \\cos x) = x + \\frac{x^3}{3} + o(x^4)\\)","\\(\\arctan(1 - \\cos x) = x - \\frac{x^3}{3} + o(x^4)\\)","\\(\\arctan(1 - \\cos x) = \\frac{x^2}{2} - \\frac{x^4}{24} + o(x^4)\\)","\\(\\arctan(1 - \\cos x) = \\frac{x^2}{2} + \\frac{x^4}{24} + o(x^4)\\)"], correct: 2 }
+    ],
+    "chuong-3": [
+      { id: 1, text: "Tính tích phân \\(I = 4\\int \\frac{dx}{1 - x^2}\\)", options: ["\\(I = 2\\ln\\left|\\frac{1 + x}{1 - x}\\right| + C\\)","\\(I = 4\\ln\\left|\\frac{1 + x}{1 - x}\\right| + C\\)","\\(I = 2\\ln\\left|\\frac{1 - x}{1 + x}\\right| + C\\)","\\(I = 4\\ln\\left|\\frac{1 - x}{1 + x}\\right| + C\\)"], correct: 0 },
+      { id: 2, text: "Tính tích phân \\(I = \\int \\frac{dx}{x^2 - 3x + 2}\\)", options: ["\\(I = \\ln\\left|\\frac{x - 1}{x - 2}\\right| + C\\)","\\(I = \\ln\\left|\\frac{x - 2}{x - 1}\\right| + C\\)","\\(I = \\ln|x^2 - 3x + 2| + C\\)","Một kết quả khác"], correct: 1 },
+      { id: 3, text: "Tích phân \\(I = \\int \\frac{dx}{2x^2 + 3x - 5}\\) có nguyên hàm là:", options: ["\\(I = \\frac{1}{7}\\ln\\left|\\frac{x - 1}{2x + 5}\\right| + C\\)","\\(I = \\frac{1}{7}\\ln\\left|\\frac{2x - 2}{2x + 5}\\right| + C\\)","\\(I = \\ln|2x^2 + 3x - 5| + C\\)","Một kết quả khác"], correct: 0 },
+      { id: 4, text: "Tích phân \\(I = \\int \\frac{(x + 1)dx}{2x^2 + 3x - 2}\\) có nguyên hàm là:", options: ["\\(I = \\frac{1}{5}\\ln\\frac{(x + 2)^2}{|(2x - 1)^3|} + C\\)","\\(I = \\frac{1}{10}\\ln|(2x - 1)^3|(x + 2)^2 + C\\)","\\(I = \\ln\\frac{x^2}{(2x - 1)^3} + C\\)","Một kết quả khác"], correct: 1 },
+      { id: 5, text: "Tích phân \\(I = \\int \\frac{(2x + 3)dx}{4x^2 + 4x + 9}\\) có nguyên hàm là:", options: ["\\(I = \\frac{1}{4}\\ln(4x^2 + 4x + 9) + \\frac{1}{2\\sqrt{2}}\\arctan\\frac{2x + 1}{2\\sqrt{2}} + C\\)","\\(I = \\frac{1}{2}\\ln(4x^2 + 4x + 9) + \\frac{1}{2\\sqrt{2}}\\arctan\\frac{2x + 1}{2\\sqrt{2}} + C\\)","\\(I = \\ln(4x^2 + 4x + 9) + \\frac{1}{\\sqrt{2}}\\arctan\\frac{2x + 1}{2\\sqrt{2}} + C\\)","Một kết quả khác"], correct: 0 },
+      { id: 6, text: "Tích phân \\(I = \\int \\frac{(x + 4)dx}{x^2 - 2x + 10}\\) có nguyên hàm là:", options: ["\\(I = \\frac{1}{4}\\ln(x^2 - 2x + 10) + \\frac{5}{2}\\arctan\\frac{x + 1}{3} + C\\)","\\(I = \\frac{1}{2}\\ln(x^2 - 2x + 10) + \\frac{5}{3}\\arctan\\frac{x - 1}{3} + C\\)","\\(I = \\ln(x^2 - 2x + 10) + \\frac{5}{3}\\arctan\\frac{x - 1}{3} + C\\)","Một kết quả khác"], correct: 1 },
+      { id: 7, text: "Tính tích phân \\(I = \\int \\frac{2\\ln x - 1}{x}dx\\)", options: ["\\(I = \\ln^2 x - \\ln x + C\\)","\\(I = \\ln^2 x - 2\\ln x + C\\)","\\(I = \\ln^2 x + \\ln x + C\\)","\\(I = \\ln^2 x - 2\\ln x + C\\)"], correct: 0 },
+      { id: 8, text: "Tính tích phân \\(I = \\int xe^x\\,dx\\)", options: ["\\(I = e^x - x + C\\)","\\(I = e^x + x + C\\)","\\(I = xe^x + e^x + C\\)","\\(I = xe^x - e^x + C\\)"], correct: 3 },
+      { id: 9, text: "Tính tích phân \\(I = 4\\int x\\sin 2x\\,dx\\)", options: ["\\(I = 2x\\cos 2x - 2\\sin 2x + C\\)","\\(I = -2x\\cos 2x + \\sin 2x + C\\)","\\(I = 2x\\cos 2x - \\sin 2x + C\\)","\\(I = 2x\\cos 2x + 2\\sin 2x + C\\)"], correct: 1 },
+      { id: 10, text: "Tính tích phân \\(I = \\int \\frac{xdx}{e^x}\\)", options: ["\\(I = \\frac{e^{-2x}}{2} + C\\)","\\(I = (x + 1)e^{-x} + C\\)","\\(I = -(x + 1)e^{-x} + C\\)","\\(I = \\frac{1}{e^{-x}} + C\\)"], correct: 2 },
+      { id: 11, text: "Tính tích phân \\(I = 3\\int \\sin^2 x \\cdot \\cos x\\,dx\\)", options: ["\\(I = \\sin^3 x + C\\)","\\(I = -\\sin^3 x + C\\)","\\(I = 3\\sin^3 x + C\\)","\\(I = -\\sin^3 x + C\\)"], correct: 0 },
+      { id: 12, text: "Tính tích phân \\(I = 3\\int \\sin^3 x\\,dx\\)", options: ["\\(I = 3\\cos x + \\cos^3 x + C\\)","\\(I = -3\\cos x + \\cos^3 x + C\\)","\\(I = 3\\cos x - \\cos^3 x + C\\)","\\(I = -3\\cos x - \\cos^3 x + C\\)"], correct: 1 },
+      { id: 13, text: "Tính tích phân \\(I = \\int \\frac{\\sin x}{\\cos^3 x}dx\\)", options: ["\\(I = -\\text{tg}^2 x + C\\)","\\(I = \\frac{-1}{2\\cos^2 x} + C\\)","\\(I = \\text{tg}^2 x + C\\)","\\(I = \\frac{1}{2\\cos^2 x} + C\\)"], correct: 3 },
+      { id: 14, text: "Tính diện tích \\(S\\) của hình phẳng giới hạn bởi các đường sau: \\(y = 6x^2 - 6x\\) và \\(y = 0\\)", options: ["\\(S = -1\\)","\\(S = 1\\)","\\(S = 2\\)","\\(S = 3\\)"], correct: 1 },
+      { id: 15, text: "Tính diện tích \\(S\\) của miền phẳng giới hạn bởi các đường sau: \\(y = e^x - 1\\); \\(y = e^{2x} - 3\\) và \\(x = 0\\)", options: ["\\(S = \\ln 4 - 1/2\\)","\\(S = \\ln 4 + 1/2\\)","\\(S = (\\ln 2 + 1)/2\\)","Các kết quả trên đều sai"], correct: 0 },
+      { id: 16, text: "Tính diện tích \\(S\\) của hình phẳng giới hạn bởi các đường: \\(y = 3x^2 + x\\) và \\(x - y + 3 = 0\\)", options: ["\\(S = -3\\)","\\(S = 3\\)","\\(S = -4\\)","\\(S = 4\\)"], correct: 3 },
+      { id: 17, text: "Tính thể tích \\(V\\) của vật thể tròn xoay do hình phẳng giới hạn bởi các đường sau quay quanh trục \\(Ox\\): \\(\\begin{cases} y = 4e^x; y = 0 \\\\ x = 0; x = \\ln 2 \\end{cases}\\)", options: ["\\(V = 4\\pi\\)","\\(V = 8\\pi\\)","\\(V = 16\\pi\\)","\\(V = 24\\pi\\)"], correct: 3 },
+      { id: 18, text: "Tính thể tích \\(V\\) của vật thể tròn xoay do hình phẳng giới hạn bởi các đường sau quay quanh trục \\(Ox\\): \\(\\begin{cases} y = \\sqrt{\\ln x}; y = 0 \\\\ x = 1; x = e \\end{cases}\\)", options: ["\\(V = \\pi\\)","\\(V = 2\\pi\\)","\\(V = e\\pi\\)","\\(V = \\pi e^2\\)"], correct: 0 },
+      { id: 19, text: "Xét tích phân suy rộng: \\(I = \\int_{-\\infty}^{+\\infty} \\frac{-dx}{1 + x^2}\\). Khẳng định nào sau đây đúng?", options: ["\\(I = 0\\)","\\(I = \\pi\\)","\\(I\\) phân kỳ","\\(I = -\\pi\\)"], correct: 3 },
+      { id: 20, text: "Giá trị của \\(I = \\int_1^{+\\infty} \\frac{4}{(x + 3)^2}dx\\) là:", options: ["\\(I = 1\\)","\\(I = 2\\)","\\(I = 3\\)","\\(I = +\\infty\\)"], correct: 0 },
+      { id: 21, text: "Giá trị của \\(I = \\int_1^e \\frac{dx}{x\\ln^2 x}\\) là:", options: ["\\(I = \\ln 2\\)","\\(I = -\\ln 2\\)","\\(I = \\frac{1}{\\ln 2}\\)","\\(I = \\infty\\)"], correct: 3 },
+      { id: 22, text: "Tính tích phân suy rộng: \\(I = \\int_{-\\infty}^0 \\frac{x}{1 + x^4}dx\\)", options: ["\\(I = \\pi/4\\)","\\(I = \\pi/2\\)","\\(I = -\\pi/4\\)","\\(I = -\\pi/2\\)"], correct: 2 },
+      { id: 23, text: "Tính tích phân suy rộng: \\(I = \\int_e^{+\\infty} \\frac{dx}{x\\ln x}\\)", options: ["\\(I = -1\\)","\\(I = e\\)","\\(I = 1\\)","\\(I = +\\infty\\)"], correct: 3 },
+      { id: 24, text: "Tính tích phân suy rộng: \\(I = \\int_0^{+\\infty} \\frac{3}{(x + 3)^2}dx\\)", options: ["\\(I = 1\\)","\\(I = 2\\)","\\(I = 3\\)","\\(I = +\\infty\\)"], correct: 0 },
+      { id: 25, text: "Tính tích phân suy rộng: \\(I = \\int_2^{+\\infty} \\frac{2}{1 + x}dx\\)", options: ["\\(I = \\ln 3\\)","\\(I = -\\ln 3\\)","\\(I = 0\\)","\\(I = +\\infty\\)"], correct: 3 },
+      { id: 26, text: "Tính tích phân suy rộng: \\(I = \\int_1^{+\\infty} \\frac{dx}{x^5}\\)", options: ["\\(I = 0\\)","\\(I = 1\\)","\\(I = 2\\)","\\(I = 1/4\\)"], correct: 3 },
+      { id: 27, text: "Tính tích phân suy rộng: \\(I = \\int_{-\\infty}^0 e^x\\,dx\\)", options: ["\\(I = 0\\)","\\(I = 1\\)","\\(I = 2\\)","\\(I = 3\\)"], correct: 1 },
+      { id: 28, text: "Tính tích phân suy rộng: \\(I = \\int_{-\\infty}^0 xe^x\\,dx\\)", options: ["\\(I = -1\\)","\\(I = 1\\)","\\(I = -2\\)","\\(I = 2\\)"], correct: 0 },
+      { id: 29, text: "Tính tích phân suy rộng: \\(I = \\int_1^e \\frac{dx}{x\\sqrt{\\ln x}}\\)", options: ["\\(I = 0\\)","\\(I = 1\\)","\\(I = 2\\)","\\(I = +\\infty\\)"], correct: 2 },
+      { id: 30, text: "Tính tích phân suy rộng: \\(I = \\int_0^{1/2} \\frac{dx}{x\\ln^2 x}\\)", options: ["\\(I = \\ln 2\\)","\\(I = -\\ln 2\\)","\\(I = \\frac{1}{\\ln 2}\\)","\\(I = -\\frac{1}{\\ln 2}\\)"], correct: 2 },
+      { id: 31, text: "Tính tích phân suy rộng: \\(I = \\int_{1/2}^1 \\frac{dx}{x\\ln^2 x}\\)", options: ["\\(I = 0\\)","\\(I = 1\\)","\\(I = 2\\)","\\(I = +\\infty\\)"], correct: 3 },
+      { id: 32, text: "\\(I = \\int_1^{+\\infty} \\frac{dx}{x^\\alpha}\\) hội tụ khi và chỉ khi", options: ["\\(\\alpha < 1\\)","\\(\\alpha \\leq 1\\)","\\(\\alpha \\geq 1\\)","\\(\\alpha > 1\\)"], correct: 3 },
+      { id: 33, text: "Tính tích phân suy rộng: \\(I = \\int_0^{+\\infty} \\frac{dx}{x^2 + 1}\\)", options: ["\\(I = 0\\)","\\(I = \\pi/6\\)","\\(I = \\pi/4\\)","\\(I = \\pi/2\\)"], correct: 3 },
+      { id: 34, text: "Cho tích phân \\(I = \\int_e^{+\\infty} \\frac{dx}{x\\ln^{2\\alpha} x}\\) hội tụ khi:", options: ["\\(\\alpha > 1\\)","\\(\\alpha < 1\\)","\\(\\alpha \\leq 1/2\\)","\\(\\alpha > 1/2\\)"], correct: 3 },
+      { id: 35, text: "Tích phân suy rộng: \\(\\int_0^1 \\frac{x^\\alpha}{\\sqrt{x(x + 1)(2 - x)}}dx\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha < -1\\)","\\(\\alpha < 1/2\\)","\\(\\alpha > -1/2\\)","\\(\\alpha\\) tùy ý"], correct: 2 },
+      { id: 36, text: "Cho tích phân \\(I = \\int_e^{+\\infty} \\frac{dx}{x\\ln^{2\\alpha} x}\\) phân kỳ khi:", options: ["\\(\\alpha > 1\\)","\\(\\alpha < 1\\)","\\(\\alpha < 1/2\\)","\\(\\alpha > 1/2\\)"], correct: 2 },
+      { id: 37, text: "Tích phân suy rộng: \\(\\int_0^2 \\frac{x^{2\\alpha}}{\\sqrt{(x^2 + x)(3 - x)}}dx\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha > -2\\)","\\(\\alpha < 1/4\\)","\\(\\alpha > -1/4\\)","\\(\\alpha\\) tùy ý"], correct: 2 },
+      { id: 38, text: "Tích phân suy rộng: \\(\\int_0^1 \\frac{x^\\alpha - 1}{\\sqrt{(x^2 + 1)\\sin x}}dx\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha < -1\\)","\\(\\alpha < 1/2\\)","\\(\\alpha > -1/2\\)","\\(\\alpha\\) tùy ý"], correct: 2 },
+      { id: 39, text: "Cho tích phân \\(I = \\int_1^{+\\infty} \\frac{x\\sin\\alpha x\\,dx}{x^2 + 3x - 1}\\) hội tụ khi:", options: ["\\(\\alpha > 1\\)","\\(\\alpha < 1\\)","không tồn tại \\(\\alpha\\)","Với mọi \\(\\alpha\\)"], correct: 3 },
+      { id: 40, text: "Tích phân suy rộng: \\(\\int_{e^3}^{+\\infty} \\frac{\\ln^{\\alpha - 2} x\\,dx}{x}\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha \\leq 1\\)","\\(\\alpha < 1\\)","\\(\\alpha > 1\\)","\\(\\alpha \\geq 1\\)"], correct: 1 },
+      { id: 41, text: "Tích phân suy rộng: \\(\\int_e^{+\\infty} \\frac{dx}{x\\sqrt{\\ln^{\\alpha - 2} x}}\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha \\leq 4\\)","\\(\\alpha < 4\\)","\\(\\alpha \\geq 4\\)","\\(\\alpha > 4\\)"], correct: 3 },
+      { id: 42, text: "Tích phân suy rộng: \\(\\int_e^{+\\infty} \\frac{\\sqrt{\\ln^{\\alpha - 1} x}\\,dx}{x}\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha \\leq -1\\)","\\(\\alpha < -1\\)","\\(\\alpha \\geq -1\\)","\\(\\alpha > -1\\)"], correct: 1 },
+      { id: 43, text: "Cho tích phân \\(I = \\int_1^{+\\infty} \\frac{\\sin\\alpha x\\,dx}{x^3 + 3x - 12x - 13}\\) hội tụ khi:", options: ["\\(\\alpha > 1\\)","\\(\\alpha < 1\\)","Không tồn tại \\(\\alpha\\)","Với mọi \\(\\alpha\\)"], correct: 3 },
+      { id: 44, text: "Tích phân suy rộng: \\(\\int_{e^3}^{+\\infty} \\frac{dx}{x\\ln^{2\\alpha + 1} x}\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha \\leq 0\\)","\\(\\alpha < 1\\)","\\(\\alpha \\geq 1\\)","\\(\\alpha > 0\\)"], correct: 3 },
+      { id: 45, text: "Tích phân suy rộng: \\(\\int_e^{+\\infty} \\frac{dx}{(x - 2)^{2 - 3\\alpha}}\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha \\geq 1/3\\)","\\(\\alpha < 1/3\\)","\\(\\alpha \\geq 1\\)","\\(\\alpha < 1\\)"], correct: 1 },
+      { id: 46, text: "Tích phân suy rộng: \\(\\int_e^{+\\infty} \\frac{3dx}{x\\sqrt{\\ln^{2\\alpha + 1} x}}\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha > 1/2\\)","\\(\\alpha > 3/2\\)","\\(\\alpha \\geq 3\\)","\\(\\alpha < 1/2\\)"], correct: 0 },
+      { id: 47, text: "Tích phân suy rộng: \\(\\int_3^{+\\infty} \\frac{x^2 - 2}{x^\\alpha - x^2 + x\\sqrt{2x - 1}}dx\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha > 3\\)","\\(\\alpha \\geq 2\\)","\\(\\alpha < 1\\)","Không tồn tại \\(\\alpha\\)"], correct: 0 },
+      { id: 48, text: "Tích phân suy rộng: \\(\\int_3^{+\\infty} \\frac{x^2 - 3x + 5}{x^\\alpha + 4x^3 + 1}dx\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha > 1\\)","\\(\\alpha > 3\\)","\\(\\alpha\\) tùy ý","Không có giá trị \\(\\alpha\\) nào"], correct: 1 },
+      { id: 49, text: "Tích phân suy rộng: \\(\\int_3^{+\\infty} \\frac{\\sin\\alpha x}{\\sqrt{x(x - 1)(x - 2)}}dx\\) hội tụ khi và chỉ khi", options: ["\\(\\alpha < -1\\)","\\(\\alpha < 1/2\\)","\\(\\alpha\\) tùy ý","Không có giá trị \\(\\alpha\\) nào"], correct: 2 },
+      { id: 50, text: "Cho tích phân \\(I = \\int_1^{+\\infty} \\frac{5x^\\alpha + x^2 - 2}{2x^3 - 5x^2 - 7x + 1}dx\\) hội tụ khi:", options: ["\\(\\alpha < 3\\)","\\(\\alpha \\geq 3\\)","\\(\\alpha > 2\\)","không tồn tại \\(\\alpha\\)"], correct: 3 },
+      { id: 51, text: "Tích phân suy rộng: \\(\\int_3^{+\\infty} \\frac{x + 3}{4x^\\alpha - x^3 + 1}dx\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha > 1\\)","\\(\\alpha > 3\\)","\\(\\alpha\\) tùy ý","Không có giá trị \\(\\alpha\\) nào"], correct: 2 },
+      { id: 52, text: "Cho tích phân \\(I = \\int_e^{+\\infty} \\frac{x^\\alpha - 2}{3x^3 + x^2 - \\sqrt{x} + 1}dx\\) hội tụ khi:", options: ["\\(\\alpha < 3\\)","\\(\\alpha \\geq 3\\)","\\(\\alpha < 2\\)","\\(\\alpha > 2\\)"], correct: 2 },
+      { id: 53, text: "Cho tích phân \\(I = \\int_0^2 \\frac{x^\\alpha}{\\sqrt[3]{x + x^3}}dx\\) hội tụ khi:", options: ["\\(\\alpha > -2/3\\)","\\(\\alpha \\geq 2/3\\)","\\(\\alpha < -2/3\\)","Tất cả đều sai"], correct: 0 },
+      { id: 54, text: "Cho tích phân \\(I = \\int_0^4 \\frac{x^{2\\alpha}}{\\sqrt[3]{x + x^3}}dx\\) hội tụ khi:", options: ["\\(\\alpha > -1/3\\)","\\(\\alpha \\geq 1/3\\)","\\(\\alpha < -1/3\\)","Tất cả đều sai"], correct: 0 },
+      { id: 55, text: "Cho tích phân \\(I = \\int_0^1 \\frac{x^{3\\alpha}}{\\sqrt[3]{12x - x^3}}dx\\) hội tụ khi:", options: ["\\(\\alpha < -2/9\\)","\\(\\alpha \\geq 2/9\\)","\\(\\alpha > -2/9\\)","Tất cả đều sai"], correct: 2 },
+      { id: 56, text: "Tích phân suy rộng: \\(\\int_0^{1000} \\frac{\\alpha + \\sin x}{x\\sqrt{x}}dx\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha < -1\\)","\\(\\alpha = 0\\)","\\(\\alpha\\) tùy ý","Không có giá trị \\(\\alpha\\) nào"], correct: 1 },
+      { id: 57, text: "Tích phân suy rộng: \\(\\int_0^{\\pi/10} \\frac{1}{\\sqrt[\\alpha]{\\tan x - x}}dx\\) hội tụ khi và chỉ khi:", options: ["\\(\\alpha > 3\\)","\\(\\alpha > 1\\)","\\(\\alpha > 0\\)","tùy ý"], correct: 0 }
+    ],
+    "chuong-4": [
+      { id: 1, text: "Cho biết một phương trình vi phân nào đó có nghiệm tổng quát là \\(y = Cx\\). Đường cong tích phân nào sau đây của phương trình trên đi qua \\(A(1, 2)\\)?", options: ["\\(y = 2\\)","\\(y = 3x\\)","\\(y = 2x\\)","\\(y = x/2\\)"], correct: 2 },
+      { id: 2, text: "Hàm số \\(y = 2x + Ce^x\\), \\(C\\) là hằng số tùy ý, là nghiệm tổng quát của phương trình vi phân nào sau đây?", options: ["\\(y' - y = (1 + x)^2\\)","\\(y' - y = 2(1 - x)\\)","\\(y' + y = (1 + x)^2\\)","\\(y' + y = 2(1 - x)\\)"], correct: 1 },
+      { id: 3, text: "Phương trình vi phân nào sau đây được đưa về dạng phương trình tách biến?", options: ["\\(x^2(x + 1)\\text{arctg}\\,y\\,dx + x(1 + y^2)dy = 0\\)","\\(x^2(x + y)\\ln y\\,dx + (1 + y^2)(x - 1)dy = 0\\)","\\(x^2(x + 1)\\ln y\\,dx + (x + y^2)(x - 1)dy = 0\\)","\\([x^2 + (x + y)^2]\\ln y\\,dx + (1 + y^2)(x - 1)dy = 0\\)"], correct: 0 },
+      { id: 4, text: "Phương trình vi phân nào sau đây được đưa về dạng phương trình tách biến?", options: ["\\(x^2(x + 1)\\ln y\\,dx + (x + y^2)(x - y)dy = 0\\)","\\(x^2(x + y)\\ln y\\,dx - (1 + y^2)(x - 1)dy = 0\\)","\\(x^2(x + y)\\ln y\\,dx + (x + y^2)(x - 1)dy = 0\\)","\\([x^2 + (x + 1)^2]\\ln y\\,dx - (1 + y^2)(x + 1)dy = 0\\)"], correct: 3 },
+      { id: 5, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(y' + \\frac{y}{x + 1} = 0\\)", options: ["\\((x + 1)y = C\\)","\\((x + 1) + y = C\\)","\\(C_1(x + 1) + C_2 y = 0\\)","\\((x + 1)^2 + y^2 = C\\)"], correct: 0 },
+      { id: 6, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(\\frac{dx}{\\sin y} + \\frac{dy}{\\cos x} = 0\\)", options: ["\\(\\sin x + \\cos y = C\\)","\\(\\sin x - \\cos y = C\\)","\\(C_1\\sin x + C_2\\cos y = 0\\)","\\(C_1\\cos x + C_2\\sin y = 0\\)"], correct: 1 },
+      { id: 7, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(\\frac{dx}{1 + x^2} + \\frac{dy}{\\sqrt{1 - y^2}} = 0\\)", options: ["\\(\\arcsin x + \\arctan y = C\\)","\\(\\arcsin x - \\arctan y = C\\)","\\(\\arctan x + \\arcsin y = C\\)","\\(\\arctan x + \\ln\\left|y + \\sqrt{1 - y^2}\\right| = C\\)"], correct: 2 },
+      { id: 8, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(2xy\\,dx + dy = 0\\)", options: ["\\(x^2 y + y = C\\)","\\(xy^2 + y = C\\)","\\(2xy + 1 = C\\)","\\(x^2 + \\ln|y| = C\\)"], correct: 3 },
+      { id: 9, text: "Tìm nghiệm tổng quát của phương trình vi phân \\((1 + y^2)dx + x\\ln x\\,dy = 0\\)", options: ["\\((1 + y^2)x + x\\ln x = C\\)","\\(\\ln|\\ln x| + \\arcsin y = C\\)","\\(\\ln|\\ln x| + \\sqrt{1 + y^2} = C\\)","\\(\\ln|\\ln x| + \\arctan y = C\\)"], correct: 3 },
+      { id: 10, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(\\sqrt{(1 - y^2)}\\,dx + x\\ln x\\,dy = 0\\)", options: ["\\(x\\sqrt{1 + y^2} + xy\\ln x = C\\)","\\(\\ln|\\ln x| + \\arcsin y = C\\)","\\(\\ln|\\ln x| + \\sqrt{1 - y^2} = C\\)","\\(\\ln|\\ln x| + \\arctan y = C\\)"], correct: 1 },
+      { id: 11, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(\\frac{\\sqrt{1 - y^2}}{y}dx + \\sqrt{1 + x^2}\\,dy = 0\\)", options: ["\\(\\arctan x - \\sqrt{1 - y^2} = C\\)","\\(\\arctan x - \\ln|1 - y^2| = C\\)","\\(\\ln\\left|x + \\sqrt{1 + x^2}\\right| - \\sqrt{1 - y^2} = C\\)","\\(\\ln\\left|x + \\sqrt{1 + x^2}\\right| - \\ln(1 - y^2) = C\\)"], correct: 2 },
+      { id: 12, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(\\sqrt{1 + y^2}\\,dx + xy\\ln x\\,dy = 0\\)", options: ["\\(x\\sqrt{1 + y^2} + xy\\ln x = C\\)","\\(\\ln|\\ln x| + \\arcsin y = C\\)","\\(\\ln|\\ln x| + \\sqrt{1 + y^2} = C\\)","\\(\\ln|\\ln x| + \\arctan y = C\\)"], correct: 2 },
+      { id: 13, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(x(y^2 + 1)dx + y(x^2 + 1)dy = 0\\)", options: ["\\(\\arctan(x^2 + 1) + \\arctan(y^2 + 1) = 0\\)","\\(\\arctan(x + y) = C\\)","\\(\\arctan x + \\arctan y = C\\)","\\(\\ln(x^2 + 1) + \\ln(y^2 + 1) = C\\)"], correct: 3 },
+      { id: 14, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(xdy - 2y\\ln x\\,dx = 0\\)", options: ["\\(y = \\ln^2 x + C\\)","\\(y = \\frac{\\ln x}{x} + C\\)","\\(\\ln|y| = x(1 + \\ln x) + C\\)","\\(\\ln|y| = \\ln^2 x + C\\)"], correct: 3 },
+      { id: 15, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(x(y^2 - 1)dx + y(x^2 - 1)dy = 0\\)", options: ["\\(\\arctan(x^2 - 1) + \\arctan(y^2 - 1) = C\\)","\\(\\text{arccot}(x^2 - 1) + \\text{arccot}(y^2 - 1) = C\\)","\\(\\ln|x^2 - 1| + \\ln|y^2 - 1| = C\\)","\\(\\arctan x + \\arctan y = C\\)"], correct: 2 },
+      { id: 16, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(\\sqrt{1 + y^2}\\,dx + xy\\ln x\\,dy = 0\\)", options: ["\\((1 + y^2)x + xy\\ln x = C\\)","\\(\\ln|\\ln x| + \\arcsin y = C\\)","\\(\\ln|\\ln x| + \\sqrt{1 + y^2} = C\\)","\\(\\ln|\\ln x| + \\arctan y = C\\)"], correct: 2 },
+      { id: 17, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(x\\sqrt{y^2 + 1}\\,dx + y\\sqrt{x^2 + 1}\\,dy = 0\\)", options: ["\\(\\frac{\\sqrt{x^2 + 1}}{\\sqrt{y^2 + 1}} = C\\)","\\(\\ln\\left(x + \\sqrt{x^2 + 1}\\right) - \\ln\\left(y + \\sqrt{y^2 + 1}\\right) = C\\)","\\(\\ln\\left(x + \\sqrt{x^2 + 1}\\right) + \\ln\\left(y + \\sqrt{y^2 + 1}\\right) = C\\)","\\(\\sqrt{x^2 + 1} + \\sqrt{y^2 + 1} = C\\)"], correct: 3 },
+      { id: 18, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(y' + 2\\frac{y}{x} = 0\\)", options: ["\\(y = \\frac{C}{x^2}\\)","\\(y = \\frac{2C}{x^3}\\)","\\(y = \\frac{C}{x}\\)","\\(y = -\\frac{C}{x}\\)"], correct: 0 },
+      { id: 19, text: "Tìm nghiệm tổng quát của phương trình vi phân \\((1 + x^2)\\arctan x \\cdot y' - y = 0\\)", options: ["\\(y(x + x^3/3) - y^2/2 = C\\)","\\(y = C\\cdot e^{1/\\arctan^2 x}\\)","\\(y = C\\cdot\\arctan x\\)","\\(y = C/\\arctan x\\)"], correct: 2 },
+      { id: 20, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(y'\\cos^2 x + y = 0\\)", options: ["\\(y = Ce^{-\\tan x}\\)","\\(y = Ce^{\\tan x}\\)","\\(y = C + e^{\\tan x}\\)","\\(y = e^{C\\cdot\\tan x}\\)"], correct: 0 },
+      { id: 21, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(y' - 3y = 0\\)", options: ["\\(y = Ce^{-3x}\\)","\\(y = C - e^{3x}\\)","\\(y = Ce^{3x}\\)","\\(y = C + e^{3x}\\)"], correct: 2 },
+      { id: 22, text: "Phương trình \\(y' - y\\cos x = 0\\) có nghiệm tổng quát là:", options: ["\\(y = Cxe^{-\\cos x}\\)","\\(y = Cx + e^{\\sin x}\\)","\\(y = C + e^{-\\sin x}\\)","\\(y = C\\cdot e^{-\\sin x}\\)"], correct: 3 },
+      { id: 23, text: "Tìm nghiệm tổng quát của phương trình vi phân \\((1 + \\sin x)y' - y\\cos x = 0\\)", options: ["\\(y(x + \\cos x) - \\sin x \\cdot y^2/2 = C\\)","\\(y = C\\ln(1 + \\sin x)\\)","\\(y = C\\cdot(1 + \\sin x)\\)","\\(y = C/(1 + \\sin x)\\)"], correct: 2 },
+      { id: 24, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(y'(1 + \\tan x) - (1 + \\tan^2 x)y = 0\\)", options: ["\\(y(x - \\ln|\\cos x|) - (\\tan x)\\cdot x\\cdot y^2/2 = C\\)","\\(y = C(1 + \\tan x)\\)","\\(y = C/(1 + \\tan x)\\)","\\(y = C\\ln(1 + \\tan x)\\)"], correct: 1 },
+      { id: 25, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(y'\\sin x = 4y\\cos x\\)", options: ["\\(y = C\\cdot\\cot x\\)","\\(y = C + 4\\tan x\\)","\\(y = C\\cdot\\sin^4 x\\)","\\(y = C + \\sin^4 x\\)"], correct: 2 },
+      { id: 26, text: "Tìm nghiệm tổng quát của phương trình vi phân \\((1 + \\sin x)y' + y\\cos x = 0\\)", options: ["\\(y(x + \\cos x) - \\sin x \\cdot y^2/2 = C\\)","\\(y = C\\ln(1 + \\sin x)\\)","\\(y = C\\cdot(1 + \\sin x)\\)","\\(y = C/(1 + \\sin x)\\)"], correct: 3 },
+      { id: 27, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(y'(x^2 + x + 1) = y(2x + 1)\\)", options: ["\\(y = C + (x^2 + x + 1)\\)","\\(y = C/(x^2 + x + 1)\\)","\\(y = C\\cdot(x^2 + x + 1)\\)","\\(y = C\\cdot(2x + 1)\\)"], correct: 2 },
+      { id: 28, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(y'(1 - e^x) - e^x y = 0\\)", options: ["\\(y(x - e^x) - e^x y^2/2 = C\\)","\\(y = C\\ln(1 - e^x)\\)","\\(y = C(1 - e^x)\\)","\\(y = C/(1 - e^x)\\)"], correct: 3 },
+      { id: 29, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(y'\\sqrt{4 + x^2} + y = 0\\)", options: ["\\(y = C\\left(x + \\sqrt{4 + x^2}\\right)\\)","\\(y\\cdot\\arctan(x/2) = C\\)","\\(y\\cdot\\arcsin(x/2) = C\\)","\\(y\\left(x + \\sqrt{4 + x^2}\\right) = C\\)"], correct: 3 },
+      { id: 30, text: "Trong phương pháp biến thiên hằng số ta tìm nghiệm tổng quát của phương trình \\(y' + 2\\frac{y}{x} = 4x\\ln x\\) dưới dạng", options: ["\\(y = \\frac{C(x)}{x^2}\\)","\\(y = \\frac{C(x)}{x^3}\\)","\\(y = \\frac{C(x)}{x}\\)","\\(y = -\\frac{C(x)}{x}\\)"], correct: 0 },
+      { id: 31, text: "Trong phương pháp biến thiên hằng số ta tìm nghiệm tổng quát của phương trình \\(y' - 3\\frac{y}{x} = x^4\\ln x\\) dưới dạng", options: ["\\(y = \\frac{C(x)}{x^3}\\)","\\(y = C(x) - x^3\\)","\\(y = C(x) + x^3\\)","\\(y = C(x)x^3\\)"], correct: 3 },
+      { id: 32, text: "Trong phương pháp biến thiên hằng số ta tìm nghiệm tổng quát của phương trình \\(y'\\cos^2 x + y = 1 + \\text{tg}^2 x\\) dưới dạng", options: ["\\(y = C(x)e^{-\\tan x}\\)","\\(y = C(x)e^{\\tan x}\\)","\\(y = C(x) + e^{\\tan x}\\)","\\(y = C(x) - e^{\\tan x}\\)"], correct: 0 },
+      { id: 33, text: "Trong phương pháp biến thiên hằng số ta tìm nghiệm tổng quát của phương trình \\(xy' + 3y = x^4\\ln x\\) dưới dạng", options: ["\\(y = C(x)e^{3x}\\)","\\(y = C(x)e^{-3x}\\)","\\(y = C(x)/x^3\\)","\\(y = C(x)x^3\\)"], correct: 2 },
+      { id: 34, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(xy' - y = 3x^4\\)", options: ["\\(y = x^4 + C/x\\)","\\(y = x^4 + Cx\\)","\\(y = x^3 + C\\)","\\(y = 9x^2 + C\\)"], correct: 1 },
+      { id: 35, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(xy' - 2y = 2x^3\\)", options: ["\\(y = x^4 + C/x\\)","\\(y = x^4 + Cx\\)","\\(y = 2x^3 + Cx^2\\)","\\(y = -2x^3 + Cx^2\\)"], correct: 2 },
+      { id: 36, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(xy' + 2y = 3x\\)", options: ["\\(y = x + C/x^2\\)","\\(y = x + Cx^2\\)","\\(y = x^3 + Cx^2\\)","\\(y = x^3 + C/x^2\\)"], correct: 0 },
+      { id: 37, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(xy' + 2y = 5x^3\\)", options: ["\\(y = x + C/x^2\\)","\\(y = x + Cx^2\\)","\\(y = x^3 + Cx^2\\)","\\(y = x^3 + C/x^2\\)"], correct: 3 },
+      { id: 38, text: "Tìm nghiệm tổng quát của phương trình vi phân \\(y' - 2y = e^{2x}\\)", options: ["\\(y = (-x + C)e^{2x}\\)","\\(y = (x + C)e^{2x}\\)","\\(y = (-x + C)e^x\\)","\\(y = (x + C)e^x\\)"], correct: 1 }
+    ],
+    "chuong-5": [
+      { id: 1, text: "Cho chuỗi có số hạng tổng quát: \\(u_n = \\frac{1}{n(n + 1)}\\) (\\(n \\geq 1\\)). Đặt \\(s_n = u_1 + u_2 + \\ldots + u_n\\). Kết luận nào sau đây đúng?", options: ["\\(s_n = \\frac{1}{2}\\left(1 - \\frac{1}{n + 1}\\right)\\) và chuỗi hội tụ, có tổng \\(s = \\frac{1}{2}\\)","\\(s_n = 1 + \\frac{1}{n + 1}\\) và chuỗi hội tụ, có tổng \\(s = 1\\)","\\(s_n = 1 - \\frac{1}{n + 1}\\) và chuỗi hội tụ, có tổng \\(s = 1\\)","Chuỗi phân kỳ."], correct: 2 },
+      { id: 2, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} u_n\\). Mệnh đề nào sau đây đúng?", options: ["Nếu chuỗi trên hội tụ thì \\(u_n \\to 0\\) khi \\(n \\to \\infty\\)","Nếu \\(u_n \\to 0\\) khi \\(n \\to \\infty\\) thì chuỗi trên hội tụ","Nếu chuỗi trên phân kỳ thì \\(u_n \\to 0\\) khi \\(n \\to \\infty\\)","Nếu \\(u_n \\to 0\\) khi \\(n \\to \\infty\\) thì chuỗi trên phân kỳ"], correct: 0 },
+      { id: 3, text: "Cho chuỗi có số hạng tổng quát: \\(u_n = \\frac{1}{(2n - 1)(2n + 1)}\\). Đặt \\(s_n = u_1 + u_2 + \\ldots + u_n\\). Kết luận nào sau đây đúng?", options: ["\\(s_n = \\frac{1}{2}\\left(1 - \\frac{1}{2n + 1}\\right)\\) và chuỗi hội tụ, có tổng \\(s = \\frac{1}{2}\\)","\\(s_n = 1 - \\frac{1}{2n + 1}\\) và chuỗi hội tụ, có tổng \\(s = 1\\)","\\(s_n = 1 + \\frac{1}{2n + 1}\\) và chuỗi hội tụ, có tổng \\(s = 1\\)","Chuỗi phân kỳ."], correct: 0 },
+      { id: 4, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{1}{n^{\\alpha - 2}}\\) (\\(\\alpha\\) là một tham số) hội tụ khi và chỉ khi:", options: ["\\(\\alpha \\geq 3\\)","\\(\\alpha > 3\\)","\\(\\alpha > 1\\)","\\(\\alpha \\geq 1\\)"], correct: 1 },
+      { id: 5, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\left(2^n + \\frac{1}{n^{\\alpha - 1} + 3}\\right)\\) (\\(\\alpha\\) là các tham số). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi chỉ khi \\(\\alpha > 1\\).","Chuỗi trên hội tụ khi chỉ khi \\(\\alpha > 2\\).","Chuỗi trên hội tụ khi chỉ khi \\(\\alpha < 1\\).","Chuỗi trên luôn luôn phân kỳ."], correct: 3 },
+      { id: 6, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n^3 + 2n^2 + 1}{(n + 1)^4 n^\\alpha}\\) (\\(\\alpha\\) là một tham số) hội tụ khi và chỉ khi:", options: ["\\(\\alpha > 0\\)","\\(\\alpha \\leq 0\\)","\\(\\alpha > 1\\)","\\(\\alpha \\geq 1\\)"], correct: 0 },
+      { id: 7, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\left(\\frac{1}{2^n} + \\frac{1}{n^{\\alpha - 1}}\\right)\\) (\\(\\alpha\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi chỉ khi \\(\\alpha > 1\\).","Chuỗi trên hội tụ khi chỉ khi \\(\\alpha > 2\\).","Chuỗi trên hội tụ khi chỉ khi \\(\\alpha < 1\\).","Chuỗi trên luôn luôn phân kỳ."], correct: 1 },
+      { id: 8, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n^6 + 2n^2 + 1}{(n + 2)n^{\\alpha^2 - 3}}\\) (\\(\\alpha\\) là một tham số) phân kỳ khi chỉ khi:", options: ["\\(\\alpha \\geq -3\\)","\\(\\alpha \\leq 9\\)","\\(-3 \\leq \\alpha \\leq 3\\)","\\(-3 < \\alpha < 3\\)"], correct: 2 },
+      { id: 9, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{2}{q^n}\\) (\\(q\\) là một tham số khác \\(0\\)) hội tụ khi và chỉ khi:", options: ["\\(-1 < q < 1\\)","\\(q > 1\\)","\\(q < -1\\)","\\(q < -1\\) hay \\(q > 1\\)"], correct: 3 },
+      { id: 10, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} (1 + q)^n\\) (\\(q\\) là một tham số) hội tụ khi và chỉ khi:", options: ["\\(-1 < q < 1\\)","\\(-2 < q < 1\\)","\\(-2 < q < 0\\)","\\(-2 \\leq q \\leq 0\\)"], correct: 2 },
+      { id: 11, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n^4 + 2n^2 + 1}{(n + 2)n^{\\alpha - 3}}\\) (\\(\\alpha\\) là một tham số) hội tụ khi và chỉ khi:", options: ["\\(\\alpha > 4\\)","\\(\\alpha \\geq 4\\)","\\(\\alpha \\geq 7\\)","\\(\\alpha > 7\\)"], correct: 3 },
+      { id: 12, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\left(\\frac{n^2 + A}{n^3}\\right)^n\\) (\\(A\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi và chỉ khi \\(-1 < A < 1\\)","Nếu \\(-1 < A < 1\\) thì chuỗi trên phân kỳ","Chuỗi trên hội tụ khi và chỉ khi \\(A \\neq 0\\)","Chuỗi trên hội tụ với mọi \\(A \\in \\mathbb{R}\\)"], correct: 3 },
+      { id: 13, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\left(p^{2n} + (1 + q)^{2n}\\right)\\) (\\(p, q\\) là các tham số) hội tụ khi và chỉ khi:", options: ["\\(-1 < p < 1\\)","\\(-2 < q < 0\\)","\\(-1 \\leq p \\leq 1\\) và \\(-2 \\leq q \\leq 0\\)","\\(-1 < p < 1\\) và \\(-2 < q < 0\\)"], correct: 3 },
+      { id: 14, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{An^3 + 1}{2^n}\\) (\\(A\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Nếu \\(|A| > 1\\) thì chuỗi trên phân kỳ.","Chuỗi trên hội tụ khi và chỉ khi \\(-1 < A < 1\\).","Chuỗi trên luôn luôn hội tụ với mọi \\(A\\).","Chuỗi trên luôn luôn phân kỳ với mọi \\(A\\)."], correct: 2 },
+      { id: 15, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{p(n^2 - 4)}{2^n}\\) (\\(p\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Nếu \\(|p| > 1\\) thì chuỗi trên phân kỳ.","Chuỗi trên hội tụ khi và chỉ khi \\(-2 < p < 2\\).","Chuỗi trên luôn luôn hội tụ với mọi \\(p\\).","Chuỗi trên luôn luôn phân kỳ với mọi \\(p > 1\\)."], correct: 2 },
+      { id: 16, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(p^2 - 3)n^2}{3^n}\\) (\\(p\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Nếu \\(|p| > 2\\) thì chuỗi trên phân kỳ.","Chuỗi trên hội tụ khi và chỉ khi \\(-2 < p < 2\\).","Chuỗi trên luôn luôn hội tụ với mọi \\(p\\).","Chuỗi trên luôn luôn phân kỳ với mọi \\(|p| > 1\\)."], correct: 2 },
+      { id: 17, text: "Bằng cách so sánh với chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{1}{n^\\alpha}\\) phát biểu nào sau đây đúng?", options: ["Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n + 1}{n^2 + 1}\\) hội tụ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n + 3}{n(\\sqrt{n^3} + 1)}\\) hội tụ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{2n + 1}{5n^2 + 1}\\) hội tụ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{2n + 1}{n(\\sqrt{n^3} + 1)}\\) phân kỳ."], correct: 1 },
+      { id: 18, text: "Bằng cách so sánh với chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{1}{n^\\alpha}\\) kết luận nào sau đây đúng?", options: ["Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{5n + 1}{n^2 + 1}\\) hội tụ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n + 1}{n(\\sqrt{n} + 1)}\\) hội tụ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n^2 + 3n + 1}{n^4 + 1}\\) phân kỳ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{10n^2 + 2n + 1}{n^2(\\sqrt{n} + 1)}\\) phân kỳ."], correct: 3 },
+      { id: 19, text: "Bằng cách so sánh với chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{1}{n^\\alpha}\\). Kết luận nào sau đây đúng?", options: ["Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n + 1}{n^2 + \\ln n}\\) hội tụ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{2n + 1}{5n^2 + 1}\\) hội tụ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{2n + 1}{n\\sqrt{n^3 + 1}}\\) phân kỳ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n + 3}{n^3 + \\ln(n + 1)}\\) hội tụ."], correct: 3 },
+      { id: 20, text: "Bằng cách so sánh với chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{1}{n^\\alpha}\\) phát biểu nào sau đây đúng?", options: ["Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{2n + 1}{n^2\\sqrt{n + 8}}\\) phân kỳ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{3n^2 + 3}{n^2(\\sqrt{n^3} + 1)}\\) phân kỳ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{2n^2 + 1}{5n^3 + 2}\\) phân kỳ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n(3n + 1)}{n(\\sqrt[3]{n^4} + 1)}\\) hội tụ nhưng không hội tụ tuyệt đối."], correct: 2 },
+      { id: 21, text: "Bằng cách so sánh với chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{1}{n^\\alpha}\\) phát biểu nào sau đây đúng?", options: ["Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{3n + 1}{n^2 + 8n}\\) hội tụ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{3n^2 - 3}{n^2(\\sqrt{n^3} + 1)}\\) phân kỳ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{2n + 1}{5n^3 + 2}\\) phân kỳ.","Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n(2n + 1)}{n(\\sqrt[3]{n^2} + 1)}\\) hội tụ nhưng không hội tụ tuyệt đối."], correct: 3 },
+      { id: 22, text: "Cho 2 chuỗi lần lượt có số hạng tổng quát: \\(u_n = \\frac{n + 1}{\\sqrt{n^4 + 2n^3 + 1}}\\) (1) và \\(v_n = \\frac{n + 1}{\\sqrt{n^5 + 2}}\\) (2) Kết luận nào sau đây đúng?", options: ["Chuỗi (1) phân kỳ, chuỗi (2) hội tụ.","Chuỗi (1) hội tụ, chuỗi (2) phân kỳ.","Chuỗi (1) và (2) đều hội tụ.","Chuỗi (1) và (2) đều phân kỳ."], correct: 0 },
+      { id: 23, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{1}{2^n}\\left(1 + \\frac{\\alpha}{n}\\right)^n\\) (\\(\\alpha\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi và chỉ khi \\(-1 < \\alpha < 1\\).","Chuỗi trên luôn luôn phân kỳ.","Chuỗi trên phân kỳ khi và chỉ khi \\(-1 \\leq \\alpha \\leq 1\\).","Chuỗi trên luôn luôn hội tụ."], correct: 3 },
+      { id: 24, text: "Cho hai chuỗi số dương \\(\\sum_{n=1}^{\\infty} u_n\\) (1) và \\(v_n\\) thỏa \\(u_n \\leq v_n, \\forall n\\) Mệnh đề nào sau đây đúng?", options: ["Nếu chuỗi (1) hội tụ thì chuỗi (2) cũng hội tụ.","Nếu chuỗi (1) phân kỳ thì chuỗi (2) cũng phân kỳ.","Chuỗi (1) hội tụ khi và chỉ khi chuỗi (2) hội tụ.","Các mệnh đề trên đều sai."], correct: 1 },
+      { id: 25, text: "Cho hai chuỗi số dương \\(\\sum_{n=1}^{\\infty} u_n\\) và \\(\\sum_{n=1}^{\\infty} v_n\\) thỏa \\(\\lim_{n \\to \\infty} \\frac{u_n}{v_n} = k\\) (\\(k \\in \\mathbb{R}\\)). Trong điều kiện nào sau đây hai chuỗi này sẽ đồng thời hội tụ hay phân kỳ?", options: ["\\(k < 1\\)","\\(k < 2\\)","\\(k > 0\\)","\\(k < 3\\)"], correct: 2 },
+      { id: 26, text: "Cho hai chuỗi số dương \\(\\sum_{n=1}^{\\infty} u_n\\) (1) và \\(\\sum_{n=1}^{\\infty} v_n\\) (2) thỏa \\(\\lim_{n \\to \\infty} \\frac{u_n}{v_n} = 0\\). Mệnh đề nào sau đây đúng?", options: ["Nếu chuỗi (1) hội tụ thì chuỗi (2) cũng hội tụ.","Nếu chuỗi (1) phân kỳ thì chuỗi (2) cũng phân kỳ.","Chuỗi (1) hội tụ khi và chỉ khi chuỗi (2) hội tụ.","Các mệnh đề trên đều sai."], correct: 1 },
+      { id: 27, text: "Cho hai chuỗi số dương \\(\\sum_{n=1}^{\\infty} u_n\\) (1) và \\(\\sum_{n=1}^{\\infty} v_n\\) (2) thỏa \\(\\lim_{n \\to \\infty} \\frac{u_n}{v_n} = +\\infty\\). Mệnh đề nào sau đây đúng?", options: ["Nếu chuỗi (1) hội tụ thì chuỗi (2) cũng hội tụ.","Nếu chuỗi (1) phân kỳ thì chuỗi (2) cũng phân kỳ.","Chuỗi (1) hội tụ khi và chỉ khi chuỗi (2) hội tụ.","Các mệnh đề trên đều sai."], correct: 0 },
+      { id: 28, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{4n}{(2n + 1)n^{\\alpha + 3}}\\) (\\(\\alpha\\) là một tham số) phân kỳ khi chỉ khi:", options: ["\\(\\alpha \\leq -2\\)","\\(\\alpha < -2\\)","\\(\\alpha < 1\\)","\\(\\alpha \\leq 1\\)"], correct: 0 },
+      { id: 29, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n}{(n + 1)(2q)^n}\\) (\\(q\\) là một tham số khác \\(0\\)) hội tụ khi chỉ khi:", options: ["\\(-1/2 < q < 1/2\\)","\\(q > 1/2\\)","\\(q < -1/2\\)","\\(q < -1/2\\) hay \\(q > 1/2\\)"], correct: 3 },
+      { id: 30, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n^2}{n^4 + n^\\alpha + 1}\\) (\\(\\alpha\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha > 1\\).","Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha > 3\\).","Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha < 4\\).","Chuỗi trên luôn luôn hội tụ."], correct: 3 },
+      { id: 31, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n^3}{n^4 + n^\\alpha + 1}\\) (\\(\\alpha\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha > 1\\).","Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha > 4\\).","Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha \\geq 4\\).","Chuỗi trên luôn luôn phân kỳ."], correct: 1 },
+      { id: 32, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n^4 + n^\\alpha + 3}{n^5}\\) (\\(\\alpha\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha < 4\\).","Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha \\leq 4\\).","Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha > 4\\).","Chuỗi trên luôn luôn phân kỳ."], correct: 3 },
+      { id: 33, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{n^3 + 3}{(n + 1)(n^\\alpha + 1)}\\) (\\(\\alpha\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha > 1\\).","Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha \\geq 2\\).","Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha > 2\\).","Chuỗi trên luôn luôn phân kỳ."], correct: 2 },
+      { id: 34, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} (-1)^n \\frac{n^6 + 2n^2 + 1}{(n + 2)n^\\alpha}\\) (\\(\\alpha\\) là một tham số). Hội tụ khi và chỉ khi:", options: ["\\(\\alpha > 6\\)","\\(\\alpha .5\\)","\\(\\alpha \\leq 6\\)","\\(\\alpha \\leq 5\\)"], correct: 1 },
+      { id: 35, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{\\alpha n^3 + 2n}{(n + 1)!}\\) (\\(\\alpha\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha = 0\\).","Chuỗi trên phân kỳ khi và chỉ khi \\(\\alpha = 0\\).","Chuỗi trên luôn luôn phân kỳ với mọi \\(\\alpha\\).","Chuỗi trên luôn luôn hội tụ với mọi \\(\\alpha\\)."], correct: 3 },
+      { id: 36, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{\\alpha n^3!}{n^4}\\) (\\(\\alpha\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha = 0\\).","Chuỗi trên phân kỳ khi và chỉ khi \\(\\alpha = 0\\).","Chuỗi trên luôn luôn phân kỳ với mọi \\(\\alpha\\).","Chuỗi trên luôn luôn hội tụ với mọi \\(\\alpha\\)."], correct: 0 },
+      { id: 37, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{\\alpha(n^4 + 1)}{n!}\\) (\\(\\alpha\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha = 0\\).","Chuỗi trên phân kỳ khi và chỉ khi \\(\\alpha = 0\\).","Chuỗi trên luôn luôn phân kỳ với mọi \\(\\alpha\\).","Chuỗi trên luôn luôn hội tụ với mọi \\(\\alpha\\)."], correct: 3 },
+      { id: 38, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{2^n + q^n + 1}{3^n}\\) (\\(q\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi và chỉ khi \\(-1 < q < 1\\).","Chuỗi trên hội tụ khi và chỉ khi \\(-3 < q < 3\\).","Chuỗi trên hội tụ khi và chỉ khi \\(-1/3 < q < 1/3\\).","Chuỗi trên luôn luôn hội tụ."], correct: 1 },
+      { id: 39, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{An^2 + 2n + 1}{n!}\\) (\\(A\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Nếu \\(-1 < A < 1\\) thì chuỗi trên phân kỳ.","Chuỗi trên hội tụ khi và chỉ khi \\(-1 < A < 1\\).","Chuỗi trên luôn luôn hội tụ.","Chuỗi trên luôn luôn phân kỳ."], correct: 2 },
+      { id: 40, text: "Cho chuỗi dương \\(\\sum_{n=1}^{\\infty} u_n\\), phát biểu nào sau đây đúng?", options: ["Nếu \\(\\lim_{n \\to \\infty} \\sqrt[n]{u_n} < 1\\) thì chuỗi hội tụ.","Nếu \\(\\lim_{n \\to \\infty} \\frac{u_{n+1}}{u_n} > 1\\) thì chuỗi phân kỳ.","Nếu \\(\\lim_{n \\to \\infty} \\frac{u_{n+1}}{u_n} = 1\\) thì chuỗi hoặc hội tụ hoặc phân kỳ.","Các phát biểu trên đều đúng."], correct: 3 },
+      { id: 41, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\left(\\frac{An^2}{n^3 + A}\\right)^n\\) (\\(A\\) là tham số dương). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi và chỉ khi \\(-1 < A < 1\\).","Nếu \\(-1 < A < 1\\) thì chuỗi trên phân kỳ.","Chuỗi trên hội tụ khi và chỉ khi \\(A \\neq 0\\).","Chuỗi trên hội tụ với mọi \\(A \\in \\mathbb{R}\\)."], correct: 3 },
+      { id: 42, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\alpha 2^n\\left(1 + \\frac{1}{n}\\right)\\) (\\(\\alpha\\) là tham số dương). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha \\neq 0\\).","Chuỗi trên phân kỳ khi và chỉ khi \\(\\alpha \\neq 0\\).","Chuỗi trên luôn luôn phân kỳ.","Chuỗi trên luôn luôn hội tụ."], correct: 2 },
+      { id: 43, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\left(\\frac{n^2 + 2n + 1}{An^2 + 2}\\right)^n\\) (\\(A\\) là một tham số). Mệnh đề nào sau đây đúng?", options: ["Nếu \\(-1 < A < 1\\) thì chuỗi trên hội tụ.","Nếu \\(-1 < A < 1\\) thì chuỗi trên hội tụ.","Nếu \\(-2 < A < 2\\) thì chuỗi trên phân kỳ.","Các mệnh đề trên đều sai."], correct: 3 },
+      { id: 44, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\left(\\frac{n}{3n^2 + A}\\right)^n\\) (\\(A\\) là tham số). Mệnh đề nào sau đây đúng?", options: ["Nếu \\(A > 0\\) thì chuỗi trên phân kỳ.","Chuỗi trên phân kỳ khi và chỉ khi \\(-1 < A < 1\\).","Chuỗi trên hội tụ với mọi \\(A \\in \\mathbb{R}\\).","Chuỗi trên phân kỳ với mọi \\(A \\in \\mathbb{R}\\)."], correct: 2 },
+      { id: 45, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} 3\\cdot(q^2 - 1)^{2n}\\) (\\(q\\) là tham số), hội tụ khi và chỉ khi:", options: ["\\(0 < q < \\sqrt{2}\\)","\\(q > 1\\)","\\(-1 < q < 1\\)","\\(q \\neq 0\\)"], correct: 0 },
+      { id: 46, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{3}{(q^2 + 1)^n}\\) (\\(q\\) là tham số), hội tụ khi và chỉ khi:", options: ["\\(0 < q < \\sqrt{2}\\)","\\(q > 1\\)","\\(-1 < q < 1\\)","\\(q \\neq 0\\)"], correct: 3 },
+      { id: 47, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{2^n}{n^\\alpha}\\) (\\(\\alpha\\) là tham số). Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha > 1\\).","Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha \\geq 1\\).","Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha > 3\\).","Chuỗi trên luôn luôn phân kỳ."], correct: 3 },
+      { id: 48, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^\\alpha}\\) (\\(\\alpha\\) là tham số), hội tụ khi và chỉ khi:", options: ["\\(\\alpha > 1\\)","\\(\\alpha \\geq 1\\)","\\(\\alpha > 0\\)","\\(\\alpha \\geq 0\\)"], correct: 2 },
+      { id: 49, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^\\alpha}\\) (\\(\\alpha\\) là tham số), hội tụ tuyệt đối khi và chỉ khi:", options: ["\\(\\alpha > 1\\)","\\(\\alpha \\geq 1\\)","\\(\\alpha > 0\\)","\\(\\alpha \\geq 0\\)"], correct: 0 },
+      { id: 50, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n + A^2}\\) (\\(A\\) là tham số), hội tụ khi và chỉ khi:", options: ["\\(A > 1\\)","\\(A \\geq 1\\)","\\(A > 2\\)","\\(A\\) tùy ý"], correct: 3 },
+      { id: 51, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{3n - 1}\\). Phát biểu nào sau đây đúng?", options: ["Chuỗi đan dấu hội tụ vì chuỗi hội tụ tuyệt đối theo tiêu chuẩn D’Alembert.","Chuỗi đan dấu hội tụ theo tiêu chuẩn Leibnitz.","Chuỗi đan dấu hội tụ vì chuỗi hội tụ tuyệt đối theo tiêu chuẩn Cauchy.","Các phát biểu trên đều đúng."], correct: 1 },
+      { id: 52, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{\\ln^n(n + 1)}\\) (\\(\\alpha\\) là tham số), hội tụ khi và chỉ khi:", options: ["\\(\\alpha > 1\\)","\\(\\alpha \\geq 1\\)","\\(\\alpha > 0\\)","\\(\\alpha \\geq 0\\)"], correct: 2 },
+      { id: 53, text: "Xét chuỗi đan dấu \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n n}{2n^2 - 1}\\), Phát biểu nào sau đây đúng?", options: ["Chuỗi hội tụ tuyệt đối theo tiêu chuẩn D’Alembert.","Chuỗi hội tụ tuyệt đối theo tiêu chuẩn Leibnitz.","Chuỗi hội tụ tuyệt đối theo tiêu chuẩn Cauchy.","Các phát biểu trên đều sai."], correct: 3 },
+      { id: 54, text: "Xét chuỗi đan dấu \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n(n^2 + 1)}{n^3 + 2}\\), Phát biểu nào sau đây đúng?", options: ["Chuỗi hội tụ tuyệt đối theo tiêu chuẩn D’Alembert.","Chuỗi hội tụ theo tiêu chuẩn Leibnitz.","Chuỗi hội tụ tuyệt đối theo tiêu chuẩn Cauchy.","Các phát biểu trên đều sai."], correct: 1 },
+      { id: 55, text: "Cho chuỗi đan dấu \\(\\sum_{n=1}^{\\infty} (-1)^n \\frac{2n^3 + 1}{n^5 + 4n + 2}\\), Phát biểu nào sau đây đúng?", options: ["Chuỗi trên phân kỳ.","Chuỗi trên hội tụ nhưng không hội tụ tuyệt đối.","Chuỗi trên hội tụ tuyệt đối nhưng không hội tụ.","Chuỗi trên hội tụ tuyệt đối."], correct: 3 },
+      { id: 56, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n + 2}\\), Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ nhưng không hội tụ tuyệt đối.","Chuỗi trên hội tụ tuyệt đối.","Chuỗi trên phân kỳ.","Các khẳng định trên đều sai."], correct: 0 },
+      { id: 57, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n\\sqrt{n + 2}}\\), Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ nhưng không hội tụ tuyệt đối.","Chuỗi trên hội tụ tuyệt đối.","Chuỗi trên phân kỳ.","Các khẳng định trên đều sai."], correct: 1 },
+      { id: 58, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} (-1)^n \\arctan\\frac{n}{n + 1}\\), Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ nhưng không hội tụ tuyệt đối.","Chuỗi trên phân kỳ.","Chuỗi trên hội tụ tuyệt đối nhưng không hội tụ.","Chuỗi trên hội tụ tuyệt đối."], correct: 1 },
+      { id: 59, text: "Xét chuỗi đan dấu \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n \\sqrt{n + 1}}{n + 2}\\), Phát biểu nào sau đây đúng?", options: ["Chuỗi hội tụ tuyệt đối theo tiêu chuẩn D’Alembert.","Chuỗi hội tụ theo tiêu chuẩn Leibnitz.","Chuỗi hội tụ tuyệt đối theo tiêu chuẩn Cauchy.","Các phát biểu trên đều sai."], correct: 1 },
+      { id: 60, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{\\sqrt{n + 16}}\\), Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ nhưng không hội tụ tuyệt đối.","Chuỗi trên hội tụ tuyệt đối.","Chuỗi trên phân kỳ.","Các khẳng định trên đều sai."], correct: 0 },
+      { id: 61, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} (-1)^n \\frac{2n^3 + 1}{n^4 + 4n + 2}\\), Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên phân kỳ.","Chuỗi trên hội tụ nhưng không hội tụ tuyệt đối.","Chuỗi trên hội tụ tuyệt đối.","Chuỗi trên hội tụ tuyệt đối nhưng không hội tụ."], correct: 1 },
+      { id: 62, text: "Xét chuỗi đan dấu \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n\\sqrt{n^2 + n + 1}}{n^2 + 2n + 3}\\), Phát biểu nào sau đây đúng?", options: ["Chuỗi hội tụ tuyệt đối theo tiêu chuẩn D’Alembert.","Chuỗi hội tụ theo tiêu chuẩn Leibnitz.","Chuỗi hội tụ tuyệt đối theo tiêu chuẩn Cauchy.","Các phát biểu trên đều sai."], correct: 1 },
+      { id: 63, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n \\cdot n}{\\sqrt{n^4 + 1} + 7}\\), Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên hội tụ nhưng không hội tụ tuyệt đối.","Chuỗi trên phân kỳ.","Chuỗi trên hội tụ tuyệt đối.","Các khẳng định trên đều sai."], correct: 0 },
+      { id: 64, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} (-1)^n \\frac{2n^3 + 1}{n^3 + 4n + 2}\\), Mệnh đề nào sau đây đúng?", options: ["Chuỗi trên phân kỳ.","Chuỗi trên hội tụ nhưng không hội tụ tuyệt đối.","Chuỗi trên hội tụ tuyệt đối.","Chuỗi trên hội tụ tuyệt đối nhưng không hội tụ."], correct: 0 },
+      { id: 65, text: "Xét chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{(n + 1)!}(x - 1)^n\\), Phát biểu nào sau đây đúng?", options: ["Chuỗi hội tụ tại mọi số thực \\(x\\).","Chuỗi có bán kính hội tụ \\(R = 1\\)","Chuỗi chỉ hội tụ tại \\(x = 0\\)","Chuỗi chỉ hội tụ tại \\(x = 1\\)"], correct: 0 },
+      { id: 66, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} n!x^n\\) có bán kính hội tụ là:", options: ["\\(R = 1\\)","\\(R = 1/2\\)","\\(R = 0\\)","\\(R = +\\infty\\)"], correct: 2 },
+      { id: 67, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{x^n}{(2n)^n}\\) có bán kính hội tụ là:", options: ["\\(R = 1\\)","\\(R = 2\\)","\\(R = 0\\)","\\(R = +\\infty\\)"], correct: 3 },
+      { id: 68, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(x - 1)^n}{3^n + 1}\\) có bán kính hội tụ là:", options: ["\\(R = 1/3\\)","\\(R = 3\\)","\\(R = 0\\)","\\(R = +\\infty\\)"], correct: 1 },
+      { id: 69, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{x^n}{5^n}\\) có bán kính hội tụ là:", options: ["\\(R = 1/5\\)","\\(R = 5\\)","\\(R = 0\\)","\\(R = +\\infty\\)"], correct: 1 },
+      { id: 70, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\left(1 + \\frac{1}{n}\\right)^{n^2}\\) có bán kính hội tụ là:", options: ["\\(R = 1\\)","\\(R = 1/e\\)","\\(R = e\\)","\\(R = +\\infty\\)"], correct: 1 },
+      { id: 71, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} (-1)^n \\frac{x^n}{n}\\), có miền hội tụ là:", options: ["\\([-1, 1]\\)","\\((-1, 1]\\)","\\([-1, 1)\\)","\\((-1, 1)\\)"], correct: 1 },
+      { id: 72, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} (-1)^n \\frac{(x - 5)^n}{n^n}\\), có miền hội tụ là:", options: ["\\([4, 6]\\)","\\((-1, 1]\\)","\\([-1, 1)\\)","\\(\\mathbb{R}\\)"], correct: 3 },
+      { id: 73, text: "Cho chuỗi \\(\\sum_{n=1}^{\\infty} (-1)^n n!(x - 2)^n\\), có miền hội tụ là:", options: ["\\([-1, 1]\\)","\\((-1, 1]\\)","\\([-1, 3)\\)","\\(\\{2\\}\\)"], correct: 3 },
+      { id: 74, text: "Tìm miền hội tụ \\(D\\) của chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{3^n + 1}{n}x^n\\)", options: ["\\(D = [-13, 1/3]\\)","\\(D = [-1/3, 1/3)\\)","\\(D = (-1/3, 1/3]\\)","\\(D = (-1/3, 1/3)\\)"], correct: 1 },
+      { id: 75, text: "Tìm miền hội tụ \\(D\\) của chuỗi \\(\\sum_{n=1}^{\\infty} n!(x + 1)^n\\)", options: ["\\(D = [-1, 1]\\)","\\(D = [-1, 1)\\)","\\(D = \\{0\\}\\)","\\(D = \\{-1\\}\\)"], correct: 3 },
+      { id: 76, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(x - 1)^n}{n^2 \\cdot 2^n}\\), có miền hội tụ là:", options: ["\\([-1; 3]\\)","\\((-1; 3]\\)","\\([-1; 3)\\)","\\((-1; 3)\\)"], correct: 0 },
+      { id: 77, text: "Tìm miền hội tụ \\(D\\) của chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{1}{(n + 1)3^n}(x - 1)^n\\)", options: ["\\(D = [-2, 4]\\)","\\(D = [-2, 4)\\)","\\(D = (-2, 4]\\)","\\(D = (-2, 4)\\)"], correct: 1 },
+      { id: 78, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(x - 2)^n}{(n + 1)2^n}\\), có miền hội tụ là:", options: ["\\([0; 4]\\)","\\((0; 4]\\)","\\([0; 4)\\)","\\((0; 4)\\)"], correct: 2 },
+      { id: 79, text: "Tìm miền hội tụ \\(D\\) của chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{3^n + 1}{n(n + 1)3^n}x^n\\)", options: ["\\(D = [-1/3, 1/3]\\)","\\(D = [-1/3, 1/3)\\)","\\(D = (-1/3, 1/3]\\)","\\(D = (-1/3, 1/3)\\)"], correct: 0 },
+      { id: 80, text: "Chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{(x - 2)^n}{n^2 \\cdot 2^n}\\), có miền hội tụ là:", options: ["\\([0; 4]\\)","\\((0; 4]\\)","\\([0; 4)\\)","\\((0; 4)\\)"], correct: 0 },
+      { id: 81, text: "Tìm miền hội tụ \\(D\\) của chuỗi \\(\\sum_{n=1}^{\\infty} \\frac{1}{n\\cdot 2^n}x^n\\)", options: ["\\(D = [-2, 2]\\)","\\(D = (-2, 2)\\)","\\(D = (-2, 2]\\)","\\(D = [-2, 2)\\)"], correct: 3 }
+    ]
+  };
+
+  const PART_PARAM = new URLSearchParams(location.search).get('d');
+  const partId = Object.prototype.hasOwnProperty.call(BANK, PART_PARAM) ? PART_PARAM : Object.keys(BANK)[0];
+  const QUESTIONS = BANK[partId];
+const ICONS = {
+    wrong: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg>',
+    skipped: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>',
+    star: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 15 9 22 9.8 16.8 14.4 18.3 21.3 12 17.8 5.7 21.3 7.2 14.4 2 9.8 9 9"/></svg>',
+    done: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="8 12.5 11 15.5 16 9.5"/></svg>'
+  };
+
+  /* Dựng sẵn icon toast 1 lần, tránh parse lại SVG mỗi lần hiện thông báo */
+  const ICON_NODES = Object.fromEntries(
+    Object.entries(ICONS).map(([key, svg]) => {
+      const holder = document.createElement('span');
+      holder.innerHTML = svg;
+      return [key, holder.firstElementChild];
+    })
+  );
+
+  const PRAISE = [
+    { title: 'Chú ý hơn nhé', sub: 'Hãy cố gắng hơn nhé', tone: 'hint' },
+    { title: 'Làm tốt lắm', sub: 'Hãy giữ vững phong độ. Tiến lên' },
+    { title: 'Tuyệt vời!', sub: 'Bạn đang làm rất tốt' },
+    { title: 'Chính xác', sub: 'Giữ nguyên nhịp độ này nhé' }
+  ];
+
+  /* Ký hiệu trạng thái trên thanh tiến trình */
+  const DOT_ICONS = {
+    right: '<svg class="dot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    retry: '<svg class="dot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    wrong: '<svg class="dot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+  };
+  const STATUS_TEXT = {
+    right: 'làm đúng ngay',
+    retry: 'sai lần đầu — tính là sai, vẫn làm lại được',
+    wrong: 'làm sai, đã bỏ qua bằng phím Esc',
+    pending: 'chưa làm'
+  };
+
+  /* ========================= TRẠNG THÁI ========================= */
+  CONFIG.questionCount = QUESTIONS.length;
+  CONFIG.subjectName = 'Giải tích — ' + PART_NAMES[partId];
+  document.title = PART_NAMES[partId] + ' — Giải tích | CƠ KHÍ HUIT';
+
+  const ALL_QUESTIONS = QUESTIONS;
+  let SESSION = ALL_QUESTIONS;      // danh sách câu của phiên làm bài hiện tại
+  let startedAt = Date.now();       // mốc bắt đầu, dùng tính thời gian làm bài
+  const state = {
+    index: 0,
+    picked: {},        // id -> index đáp án đang chọn
+    solved: {},        // id -> true khi đã trả lời đúng
+    attempts: {},      // id -> số lần chọn sai
+    skipped: {},       // id -> true khi bỏ qua bằng phím Esc
+    lastWrong: null,   // { id, index } đáp án vừa bị báo sai (để tô đỏ)
+    finished: false,
+    lastResult: null,  // kết quả của phiên vừa hoàn thành
+    practice: false,   // phiên hiện tại có phải luyện tập từ trang điểm không
+    practiceLabel: '', // nhãn hiển thị trên khung làm bài
+    practiceSession: null,    // danh sách câu của phiên luyện tập (để Bắt đầu lại đúng tập)
+    practicePrevResult: null   // kết quả gốc để quay lại phần xem điểm
+  };
+
+  /* Trạng thái mỗi câu: right = đúng ngay lần đầu, retry = sai rồi làm đúng,
+     wrong = bấm Esc bỏ qua, pending = chưa làm */
+  const statusOf = (q) => {
+    if (state.solved[q.id]) return state.attempts[q.id] ? 'retry' : 'right';
+    if (state.skipped[q.id]) return 'wrong';
+    return 'pending';
+  };
+  const isResolved = (q) => state.solved[q.id] || state.skipped[q.id];
+
+  /* ĐIỂM: bài làm luôn quy về thang điểm 10 (MAX_SCORE). Mỗi câu đúng ngay = 100% giá trị,
+     sai 1 lần 75%, sai 2 lần 50%, sai 3 lần 25%, sai từ 4 lần trở lên = 0%,
+     bỏ qua (Esc) hoặc chưa làm = 0%.
+     "Số câu đúng" thì chỉ đếm câu đúng ngay lần đầu: làm sai 1 lần là câu đó tính sai.
+     Quy tắc đầy đủ: scoring.md */
+  const MAX_SCORE = 10;                                // thang điểm cố định của cả bài
+  const SCORE_RATE_BY_ATTEMPTS = [100, 75, 50, 25, 0]; // % giá trị câu theo số lần chọn sai
+  const pointsOf = (status, attempts) => {
+    if (status === 'right') return 1;
+    if (status === 'retry') return SCORE_RATE_BY_ATTEMPTS[Math.min(attempts || 0, 4)] / 100;
+    return 0;
+  };
+  const formatScore = (n) => String(Math.round(n * 100) / 100);
+
+  const elapsedSeconds = () => (remaining == null
+    ? Math.floor((Date.now() - startedAt) / 1000)
+    : Math.max(0, CONFIG.timeLimitSeconds - remaining));
+
+  /* Câu cao nhất đã xử lý xong (đúng hoặc bỏ qua), theo chỉ số trong SESSION */
+  const maxUnlockedIndex = () => {
+    let last = -1;
+    SESSION.forEach((q, i) => { if (isResolved(q)) last = i; });
+    return last + 1;
+  };
+  const isReachable = (index) => index <= maxUnlockedIndex();
+
+  /* ========================= DOM ========================= */
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    timerText: $('timerText'), timer: $('timer'),
+    qcard: $('qcard'), qNumber: $('qNumber'), qText: $('qText'), options: $('options'),
+    toast: $('toast'), toastIcon: $('toastIcon'), toastTitle: $('toastTitle'), toastSub: $('toastSub'),
+    toastClose: $('toastClose'), dots: $('dots'), counter: $('counterText'),
+    btnAction: $('btnAction'), btnRestart: $('btnRestart'), btnCounter: $('btnCounter'),
+    mapBackdrop: $('mapBackdrop'), mapGrid: $('mapGrid'),
+    resultPage: $('resultPage'), resScore: $('resScore'), resCourse: $('resCourse'),
+    resName: $('resName'), resTime: $('resTime'), resCorrect: $('resCorrect'),
+    rankCount: $('rankCount'), rankList: $('rankList'),
+    btnRetry: $('btnRetry'), btnRetryWrong: $('btnRetryWrong'), btnBackToResult: $('btnBackToResult'),
+    practiceTag: $('practiceTag'), practiceTagText: $('practiceTagText'),
+    btnReviewAnswers: $('btnReviewAnswers'), btnShare: $('btnShare'),
+    reviewPage: $('reviewPage'), reviewLayout: $('reviewLayout'),
+    rvScore: $('rvScore'), rvTime: $('rvTime'), rvSubmit: $('rvSubmit'), rvCourse: $('rvCourse'),
+    rvPartScore: $('rvPartScore'), rvPartSub: $('rvPartSub'), rvList: $('rvList'),
+    btnRvCollapse: $('btnRvCollapse'), btnRvFilter: $('btnRvFilter'), btnRvAnswer: $('btnRvAnswer'),
+    btnCopyLink: $('btnCopyLink'),
+    btnZoomIn: $('btnZoomIn'), btnZoomOut: $('btnZoomOut'), btnSound: $('btnSound'),
+    btnFullscreen: $('btnFullscreen'), btnBack: $('btnBack'),
+    confirmBackdrop: $('confirmBackdrop'), confirmMsg: $('confirmMsg'), btnConfirmClose: $('btnConfirmClose'), btnConfirmOk: $('btnConfirmOk'),
+    shareBackdrop: $('shareBackdrop'), shareSummary: $('shareSummary'),
+    btnShareCopy: $('btnShareCopy'), btnShareClose: $('btnShareClose')
+  };
+
+  /* ========================= ÂM THANH ========================= */
+  let audioCtx = null;
+  let soundOn = CONFIG.startSound;
+
+  const playTone = (freqs, type = 'sine', duration = 0.14) => {
+    if (!soundOn) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      freqs.forEach((f, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = f;
+        const start = audioCtx.currentTime + i * duration * 0.9;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + duration + 0.02);
+      });
+    } catch (_) { /* im lặng nếu trình duyệt chặn audio */ }
+  };
+
+const sfx = {
+    select: () => playTone([520], 'sine', 0.08),
+    wrong: () => playTone([300, 220], 'sawtooth', 0.16),
+    right: () => playTone([660, 880], 'sine', 0.16),
+    finish: () => playTone([523, 659, 784], 'sine', 0.22)
+  };
+
+  /* Tạo AudioContext sẵn lúc rảnh: nếu để tới cú bấm đầu tiên thì có thể treo
+     vài chục tới vài trăm ms (mở thiết bị âm thanh) -> khung làm bài giật. */
+  const warmUpAudio = () => {
+    if (!soundOn || audioCtx) return;
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    } catch (_) { /* trình duyệt không cho tạo audio -> bo qua */ }
+  };
+  const whenIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+  whenIdle(warmUpAudio, { timeout: 3000 });
+
+  /* ========================= TIMER ========================= */
+  let remaining = CONFIG.timeLimitSeconds;
+
+  const formatTime = (s) => {
+    const m = Math.floor(s / 60), r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  };
+
+  const paintTimer = () => {
+    if (remaining == null) {
+      el.timerText.textContent = 'Không giới hạn';
+      el.timer.classList.remove('is-warning', 'is-danger');
+      return;
+    }
+    el.timerText.textContent = formatTime(Math.max(remaining, 0));
+    el.timer.classList.toggle('is-danger', remaining <= 60);
+    el.timer.classList.toggle('is-warning', remaining > 60 && remaining <= 300);
+  };
+
+  setInterval(() => {
+    if (remaining == null || state.finished || remaining <= 0) return;
+    remaining -= 1;
+    paintTimer();
+    if (remaining === 0) showToast('done', 'Hết thời gian', 'Bài làm được ghi nhận với số điểm hiện tại');
+  }, 1000);
+
+  /* ========================= TOAST ========================= */
+  let toastTimer = null;
+  let toastHideTimer = null;
+
+  const hideToast = () => {
+    if (el.toast.hidden) return;
+    clearTimeout(toastHideTimer);
+    el.toast.classList.add('is-out');
+    toastHideTimer = setTimeout(() => { el.toast.hidden = true; el.toast.classList.remove('is-in', 'is-out'); }, 190);
+  };
+
+const showToast = (kind, title, sub, mod) => {
+    clearTimeout(toastHideTimer);          // huỷ ẩn đang chờ, tránh ẩn nhầm toast mới
+    const icon = ICON_NODES[kind] || ICON_NODES.star;
+    if (el.toastIcon.firstChild !== icon) {
+      el.toastIcon.textContent = '';
+      el.toastIcon.appendChild(icon);
+    }
+    el.toastTitle.textContent = title;
+    el.toastSub.textContent = sub || '';
+    el.toast.classList.remove('is-good', 'is-wrong', 'is-skipped', 'is-hint');
+    if (mod === 'hint') el.toast.classList.add('is-hint');
+    else if (kind === 'wrong' || kind === 'skipped') el.toast.classList.add(kind === 'skipped' ? 'is-skipped' : 'is-wrong');
+    else el.toast.classList.add('is-good');
+    // chỉ ép reflow khi toast đang mở (cần khởi động lại animation); lúc ẩn thì không cần
+    if (!el.toast.hidden) void el.toast.offsetWidth;
+    el.toast.hidden = false;
+    el.toast.classList.remove('is-in', 'is-out');
+    el.toast.classList.add('is-in');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 6000);
+  };
+
+  /* ========================= RENDER CÂU HỎI =========================
+     Tách 2 mức để không giật khi bấm đáp án:
+       buildQuestion()  - dựng DOM (chỉ chạy khi đổi câu)
+       syncQuestion()   - chỉ bật/tắt class, không tạo lại phần tử
+  */
+  let optionButtons = [];
+  let builtQuestionId = null;
+  let dotButtons = [];
+  let dotsStart = -1;
+  let mapButtons = [];
+
+  const buildQuestion = (q) => {
+    el.qNumber.textContent = 'Câu ' + q.id;
+    el.qText.textContent = q.text;
+    el.options.innerHTML = '';
+
+    const frag = document.createDocumentFragment();
+    optionButtons = q.options.map((text, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option';
+      btn.innerHTML =
+        '<span class="option-badge">' + LETTERS[i] + '</span>' +
+        '<span class="option-text"></span>';
+      btn.querySelector('.option-text').textContent = text;
+      btn.addEventListener('click', () => choose(i));
+      frag.appendChild(btn);
+      return btn;
+    });
+    el.options.appendChild(frag);
+    builtQuestionId = q.id;
+  };
+
+  const syncQuestion = () => {
+    const q = SESSION[state.index];
+    const picked = state.picked[q.id];
+    const solved = !!state.solved[q.id];
+    const skipped = !!state.skipped[q.id];
+    const wrong = state.lastWrong && state.lastWrong.id === q.id;
+
+    optionButtons.forEach((btn, i) => {
+      const isPicked = picked === i;
+      btn.classList.toggle('is-selected', isPicked && !solved && !skipped);
+      btn.classList.toggle('is-wrong', isPicked && !skipped && !!wrong);
+      btn.classList.toggle('is-skipped', isPicked && skipped);
+      btn.classList.toggle('is-correct', solved && picked === i);
+      btn.classList.toggle('is-locked', solved);   // đã trả lời đúng thì khoá; câu đã bỏ qua vẫn làm lại được
+    });
+  };
+
+/* Animation chuyển câu bằng Web Animations: không cần ép reflow thủ công */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let cardAnim = null;
+  const animateCard = () => {
+    if (reduceMotion.matches || !el.qcard.animate) return;
+    if (cardAnim) cardAnim.cancel();
+    cardAnim = el.qcard.animate(
+      [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 280, easing: 'ease' }
+    );
+  };
+
+  const renderQuestion = (animate = true) => {
+    const q = SESSION[state.index];
+    if (builtQuestionId !== q.id) buildQuestion(q);
+    syncQuestion();
+    renderPracticeTag();
+    if (animate) animateCard();
+    renderActionButton();
+    renderProgress();
+
+    // Re-render MathJax after content change
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([el.qcard]).catch(err => console.log('MathJax error:', err));
+    }
+  };
+
+const renderActionButton = () => {
+    const q = SESSION[state.index];
+    const picked = state.picked[q.id];
+    const solved = !!state.solved[q.id];
+    const btn = el.btnAction;
+
+if (solved) {
+      btn.disabled = false;
+      btn.textContent = state.index === SESSION.length - 1 ? 'Hoàn tất' : 'Câu tiếp theo';
+    } else if (picked == null) {
+      btn.disabled = true;
+      btn.textContent = 'Kiểm tra';
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Kiểm tra';
+    }
+  };
+
+  const renderProgress = () => {
+    const total = SESSION.length;
+    const done = Object.keys(state.solved).length;
+    const current = SESSION[state.index];
+    el.counter.textContent = 'Câu ' + (state.index + 1) + '/' + total;
+    el.btnRestart.disabled = done === 0 && state.picked[current.id] == null;   // đáp án A có chỉ số 0, phải so với null
+
+    const size = Math.min(CONFIG.dotWindow, total);
+    const start = Math.max(0, Math.min(state.index - Math.floor(CONFIG.dotWindow / 2), total - CONFIG.dotWindow));
+
+    if (start !== dotsStart) {              // chỉ dựng lại khi cửa sổ chấm tròn dịch chuyển
+      dotsStart = start;
+      el.dots.innerHTML = '';
+      dotButtons = SESSION.slice(start, start + size).map((q, k) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot';
+        b.setAttribute('role', 'tab');
+        b.title = 'Câu ' + q.id;
+        b.setAttribute('aria-label', 'Câu ' + q.id);
+        b.addEventListener('click', () => goTo(start + k));
+        el.dots.appendChild(b);
+        return b;
+      });
+    }
+    dotButtons.forEach((b, k) => {
+      const index = start + k;
+      const q = SESSION[index];
+      const status = statusOf(q);
+      const marked = status !== 'pending';
+      b.classList.toggle('is-current', index === state.index);
+      b.classList.toggle('is-marked', marked);
+      b.classList.toggle('is-right', status === 'right');
+      b.classList.toggle('is-retry', status === 'retry');
+      b.classList.toggle('is-wrong', status === 'wrong');
+      b.classList.toggle('is-locked', !isReachable(index));
+      b.setAttribute('aria-selected', index === state.index ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Câu ' + q.id + ' - ' + STATUS_TEXT[status]);
+      b.title = 'Câu ' + q.id + ' - ' + STATUS_TEXT[status];
+      const wantIcon = marked ? status : '';
+      if (b.dataset.icon !== wantIcon) {
+        b.dataset.icon = wantIcon;
+        b.innerHTML = wantIcon ? DOT_ICONS[wantIcon] : '';
+      }
+    });
+
+    const currentDot = dotButtons[state.index - start];
+    if (currentDot && typeof currentDot.scrollIntoView === 'function') {
+      currentDot.scrollIntoView({ inline: 'center', block: 'nearest' });
+    }
+
+    if (!el.mapBackdrop.hidden) syncMap();   // chỉ cập nhật bản đồ khi nó đang mở
+  };
+
+  /* ========================= LOGIC ========================= */
+const choose = (optionIndex) => {
+    const q = SESSION[state.index];
+    if (state.solved[q.id]) return;            // đã trả lời đúng thì khoá, không chọn lại được
+    if (state.picked[q.id] === optionIndex) {
+      delete state.picked[q.id];
+    } else {
+      state.picked[q.id] = optionIndex;
+      state.lastWrong = null;              // bỏ dấu đỏ của lượt chọn sai trước
+      hideToast();
+    }
+    sfx.select();
+    renderQuestion(false);                 // chỉ đổi trạng thái, không dựng lại khung
+  };
+
+  const check = () => {
+    const q = SESSION[state.index];
+    const picked = state.picked[q.id];
+    if (picked == null) return;
+
+if (picked === q.correct) {
+      state.solved[q.id] = true;
+      delete state.skipped[q.id];   // làm lại đúng câu đã bỏ qua thì không còn tính là bỏ qua nữa
+      state.lastWrong = null;
+      const p = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+      sfx.right();
+      showToast('star', p.title, p.sub, p.tone);
+      renderQuestion(false);
+    } else {
+      state.attempts[q.id] = (state.attempts[q.id] || 0) + 1;
+      state.lastWrong = { id: q.id, index: picked };
+      sfx.wrong();
+      showToast('wrong', 'Không đúng!', 'Câu này đã tính là sai — vẫn chọn lại được để xem đáp án');
+      renderQuestion(false);
+    }
+  };
+
+  const next = () => {
+    const q = SESSION[state.index];
+    if (!isResolved(q)) return;              // chỉ qua câu đã trả lời đúng hoặc đã bỏ qua
+    if (state.index === SESSION.length - 1) { finish(); return; }
+state.index += 1;
+    state.lastWrong = null;
+    hideToast();
+    renderQuestion();
+  };
+
+const act = () => {
+    const q = SESSION[state.index];
+    if (state.solved[q.id]) next();
+    else check();
+  };
+
+  const goTo = (index) => {
+    if (index < 0 || index >= SESSION.length) return;
+    if (!isReachable(index)) {
+      showToast('wrong', 'Chưa mở câu này', 'Hãy trả lời đúng câu trước đã');
+      return;
+    }
+    state.index = index;
+    state.lastWrong = null;
+    hideToast();
+    renderQuestion();
+  };
+
+  /* Bỏ qua câu hiện tại bằng phím Esc.
+   Chỉ bỏ qua được sau khi đã chọn sai ít nhất 1 lần; chưa làm gì thì Esc không có tác dụng. */
+const skipCurrent = () => {
+    const q = SESSION[state.index];
+    const goNext = () => {
+      if (state.index === SESSION.length - 1) { finish(); return; }
+      state.index += 1;
+      renderQuestion();
+    };
+    if (state.solved[q.id]) return;          // đã trả lời đúng thì không bỏ qua được
+    if (state.skipped[q.id]) { goNext(); return; }   // đã bỏ qua rồi -> Esc để đi tiếp
+    if (!state.attempts[q.id]) return;       // chưa chọn sai lần nào -> không bỏ qua được
+
+    state.skipped[q.id] = true;
+    state.lastWrong = null;               // giữ lại đáp án sai đã chọn để xem lại
+    sfx.wrong();
+    showToast('skipped', 'Đã bỏ qua câu này', 'Câu này được tính là sai, xem lại được bất cứ lúc nào');
+    goNext();
+  };
+
+  const finish = () => {
+    state.finished = true;
+    sfx.finish();
+    const total = SESSION.length;
+    const answers = SESSION.map(q => ({
+      q,
+      picked: state.picked[q.id],
+      status: statusOf(q),
+      solved: !!state.solved[q.id],
+      firstTry: statusOf(q) === 'right',
+      attempts: state.attempts[q.id] || 0,
+      points: total ? pointsOf(statusOf(q), state.attempts[q.id]) * MAX_SCORE / total : 0
+    }));
+    /* Mỗi câu đúng ngay = 100% giá trị, sai 1 lần 75%, sai 2 lần 50%, sai 3 lần 25%,
+       sai từ 4 lần trở lên hoặc bỏ qua bằng Esc / chưa làm = 0 điểm.
+       Điểm bài làm quy về thang 10: score = (tổng điểm các câu / số câu) × 10.
+       "Số câu đúng" chỉ đếm câu đúng ngay lần đầu; làm sai 1 lần là câu đó tính sai.
+       Quy tắc đầy đủ: scoring.md */
+    /* "Số câu đúng" chỉ tính câu đúng NGAY lần đầu: làm sai 1 lần là câu đó tính sai.
+       Điểm vẫn giữ nguyên công thức từng phần ở pointsOf (xem scoring.md). */
+    const correct = answers.filter(a => a.firstTry).length;
+    const score = answers.reduce((sum, a) => sum + a.points, 0);
+    const missed = SESSION.filter(q => statusOf(q) !== 'right');
+    state.lastResult = {
+      total, correct, score, missedCount: missed.length,
+      wrongCount: Object.values(state.attempts).reduce((a, b) => a + b, 0),
+      seconds: elapsedSeconds(),
+      ratio: total ? Math.round((score / MAX_SCORE) * 100) : 0,
+      submittedAt: formatDateTime(new Date()),
+      name: CONFIG.candidateName || 'Bạn',
+      subject: CONFIG.subjectName || '',      // tên môn học
+      missedQuestions: missed,
+      answers
+    };
+    if (typeof CONFIG.onFinish === 'function') CONFIG.onFinish(state.lastResult);
+    showResultPage();
+  };
+
+  /* ========================= MÀN KẾT QUẢ ========================= */
+  const CROWN = '<svg class="icon" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 18h18l-1.2-9-4.3 3.4L12 5.5 8.5 12.4 4.2 9 3 18Z"/></svg>';
+
+  const formatDuration = (totalSeconds) => {
+    const s = Math.max(0, Math.round(totalSeconds));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    if (h) return h + ' giờ ' + String(m).padStart(2, '0') + ' phút';
+    if (m) return m + ' phút ' + String(sec).padStart(2, '0') + ' giây';
+    return sec + ' giây';
+  };
+
+  const initialsOf = (name) => String(name || '').trim().split(/\s+/).filter(Boolean).slice(-2).map(w => w[0] || '').join('').toUpperCase() || '?';
+
+  const formatDateTime = (d) => {
+    const p = (n) => String(n).padStart(2, '0');
+    return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() +
+      ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  };
+
+  /* Nguồn dữ liệu: CONFIG.leaderboardUrl (API) > CONFIG.leaderboard (mảng sẵn) > []
+     Hàng của người làm bài luôn được gộp vào, ưu tiên kết quả vừa làm. */
+  const normalizeRow = (row, fallbackTotal) => {
+    const total = Number(row.total) > 0 ? Number(row.total) : (fallbackTotal || 0);
+    let score = Number(row.score) || 0;
+    if (score > MAX_SCORE && total) score = (score / total) * MAX_SCORE;   // hàng cũ: điểm theo thang số câu
+    return {
+      name: String(row.name || 'Không rõ'),
+      score,
+      seconds: Math.max(0, Number(row.seconds) || 0),
+      total,
+      correct: Number(row.correct) || 0,
+      ratio: total ? Math.round((score / MAX_SCORE) * 100) : null
+    };
+  };
+
+  const fetchLeaderboard = async () => {
+    if (Array.isArray(CONFIG.leaderboard) && CONFIG.leaderboard.length) return CONFIG.leaderboard;
+    const url = CONFIG.leaderboardUrl;
+    if (typeof url !== 'string' || !url) return [];
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) return [];
+      const data = await res.json();
+      return Array.isArray(data) ? data : (Array.isArray(data?.rows) ? data.rows : []);
+    } catch (_) {
+      return [];
+    }
+  };
+
+  /* Xếp hạng: điểm giảm dần → tỷ lệ % giảm dần → thời gian tăng dần */
+  const buildRanking = async (r) => {
+    const rows = (await fetchLeaderboard()).map(row => normalizeRow(row, r.total));
+    const mine = normalizeRow(
+      { name: r.name, score: r.score, seconds: r.seconds, total: r.total, correct: r.correct },
+      r.total
+    );
+    const at = rows.findIndex(row => row.name === mine.name);
+    if (at >= 0) rows[at] = mine; else rows.push(mine);
+    rows.sort((a, b) => b.score - a.score
+      || (b.ratio ?? -1) - (a.ratio ?? -1)
+      || a.seconds - b.seconds);
+    return rows.map((row, i) => ({ rank: i + 1, ...row, isMe: row.name === mine.name }));
+  };
+
+  const RANK_TIME_ICON = '<svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>';
+
+  const renderRanking = async (r) => {
+    let rows = [];
+    try { rows = await buildRanking(r); } catch (_) { rows = []; }
+    if (!rows.length) {
+      el.rankCount.textContent = '(0 Thí sinh)';
+      el.rankList.innerHTML = '<li class="rank-empty">Chưa có dữ liệu xếp hạng</li>';
+      return;
+    }
+    el.rankCount.textContent = '(' + rows.length + ' Thí sinh)';
+    el.rankList.innerHTML = '';
+
+    const frag = document.createDocumentFragment();
+    rows.forEach(row => {
+      const li = document.createElement('li');
+      li.className = 'rank-item' + (row.rank === 1 ? ' is-top' : '') + (row.isMe ? ' is-me' : '');
+      li.innerHTML =
+        '<span class="rank-no"></span>' +
+        '<span class="rank-avatar"></span>' +
+        '<span class="rank-info">' +
+          '<span class="rank-name"></span>' +
+          '<span class="rank-meta">' +
+            '<span class="rank-score"></span>' +
+            '<span class="rank-ratio"></span>' +
+            '<span class="rank-time">' + RANK_TIME_ICON + '<span></span></span>' +
+          '</span>' +
+        '</span>' +
+        '<span class="rank-crown">' + CROWN + '</span>';
+
+      li.querySelector('.rank-no').textContent = row.rank;
+      li.querySelector('.rank-avatar').textContent = initialsOf(row.name);
+      li.querySelector('.rank-name').textContent = row.name + (row.isMe ? ' (bạn)' : '');
+      li.querySelector('.rank-score').textContent = formatScore(row.score) + ' điểm';
+      li.querySelector('.rank-ratio').textContent =
+        (row.ratio === null ? '' : row.ratio + '%') +
+        (row.total ? ' · ' + row.correct + '/' + row.total + ' câu đúng' : '');
+      li.querySelector('.rank-time span').textContent = formatDuration(row.seconds);
+      frag.appendChild(li);
+    });
+    el.rankList.appendChild(frag);
+  };
+
+  const scrollToTop = () => { if (window.scrollY > 0) window.scrollTo(0, 0); };
+
+  const showResultPage = () => {
+    const r = state.lastResult;
+    if (!r) return;
+    el.resScore.textContent = formatScore(r.score) + '/' + MAX_SCORE;
+    el.resCourse.textContent = CONFIG.subjectName ? 'Môn học: ' + CONFIG.subjectName : '—';
+    el.resName.textContent = r.name;
+    el.resTime.textContent = formatDuration(r.seconds);
+    el.resCorrect.textContent = r.correct + '/' + r.total + ' câu · ' + formatScore(r.score) + ' điểm';
+    renderRanking(r);
+    renderBackLink();
+    hideToast();
+    document.body.classList.add('is-result');
+    el.resultPage.hidden = false;
+    scrollToTop();
+  };
+
+  /* Nút "Quay lại phần xem điểm" chỉ hiện khi đang luyện tập (hoặc vừa luyện tập xong) */
+  const renderBackLink = () => {
+    el.btnBackToResult.hidden = !state.practicePrevResult;
+  };
+
+  /* Nhãn "Luyện tập" trên khung làm bài */
+  const renderPracticeTag = () => {
+    const show = !!state.practice;
+    el.practiceTag.hidden = !show;
+    if (show) el.practiceTagText.textContent = state.practiceLabel || 'Luyện tập';
+  };
+
+;;
+
+  /* ================= TRANG XEM ĐÁP ÁN ================= */
+  const REVIEW_FILTERS = [
+    { key: 'all', label: 'Đúng & sai', cls: 'is-all' },
+    { key: 'right', label: 'Đúng ✓', cls: 'is-right' },
+    { key: 'wrong', label: 'Sai ✗', cls: 'is-wrong' }
+  ];
+  const reviewState = { filter: 0, showAnswer: true };
+
+  const codeOf = (q) => q.code || ('ID:' + (564058296 + q.id));
+
+/* Câu chỉ được coi là đúng khi đúng ngay lần đầu; sai 1 lần là tính sai
+   (điểm từng phần vẫn hiển thị ở nhãn của câu). */
+const isRightStatus = (status) => status === 'right';
+
+  /* Trang xem đáp án có thể rất dài (hàng chục câu) -> hiển thị từng phần
+     để lần vẽ đầu tiên không bị nặng. */
+  const REVIEW_PAGE_SIZE = 10;
+  let reviewLimit = REVIEW_PAGE_SIZE;
+
+  const renderReviewList = () => {
+    const r = state.lastResult;
+    if (!r) return;
+    const filter = REVIEW_FILTERS[reviewState.filter];
+    el.rvList.innerHTML = '';
+
+    const list = r.answers.filter(a => filter.key === 'all'
+      ? a.status !== 'pending'
+      : filter.key === 'right' ? isRightStatus(a.status) : !isRightStatus(a.status));
+
+    if (!list.length) {
+      const empty = document.createElement('div');
+      empty.className = 'rv-empty';
+      empty.textContent = filter.key === 'wrong'
+        ? 'Không có câu nào làm sai.'
+        : 'Không có câu nào làm đúng.';
+      el.rvList.appendChild(empty);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();   // gắp 1 lần thay vì từng thẻ
+    list.slice(0, reviewLimit).forEach(({ q, picked, status, attempts, points }) => {
+      const right = isRightStatus(status);
+      const item = document.createElement('article');
+      item.className = 'rv-item ' + (right ? 'is-right' : 'is-wrong');
+
+      const options = q.options.map((text, i) =>
+        '<li>' + LETTERS[i] + '. <span></span></li>').join('');
+      const strip = q.options.map((text, i) => {
+        const marks = [];
+        if (i === q.correct) marks.push('is-correct');
+        if (!right && i === picked) marks.push('is-yours');
+        if (!marks.length) return '<span>' + LETTERS[i] + '</span>';
+        return '<span class="' + marks.join(' ') + '">' +
+          (marks.includes('is-correct')
+            ? '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+            : '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>') +
+          LETTERS[i] + '</span>';
+      }).join('');
+
+      item.innerHTML =
+        '<div class="rv-item-head"><span class="rv-qno"></span><span class="rv-qid"></span></div>' +
+        '<div class="rv-qtext"></div>' +
+        '<ul class="rv-options">' + options + '</ul>' +
+        '<div class="rv-answer">' +
+          '<div class="rv-answer-text">Đáp án đúng: ' + LETTERS[q.correct] + '</div>' +
+          '<div class="rv-strip">' + strip + '</div>' +
+        '</div>';
+
+      item.querySelector('.rv-qno').textContent = 'Câu ' + q.id;
+      item.querySelector('.rv-qid').textContent = codeOf(q);
+      item.querySelector('.rv-qtext').textContent = q.text;
+      item.querySelectorAll('.rv-options span').forEach((s, i) => { s.textContent = q.options[i]; });
+
+if (status === 'retry') item.querySelector('.rv-item-head').insertAdjacentHTML(
+        'beforeend', '<span class="rv-tag is-retry">Sai ' + attempts + ' lần · +' + formatScore(points) + ' điểm</span>');
+      if (status === 'wrong') item.querySelector('.rv-item-head').insertAdjacentHTML(
+        'beforeend', '<span class="rv-tag is-wrong">Bỏ qua</span>');
+
+      frag.appendChild(item);
+    });
+
+    if (list.length > reviewLimit) {
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'rv-more';
+      const rest = list.length - reviewLimit;
+      more.textContent = 'Xem thêm ' + Math.min(REVIEW_PAGE_SIZE, rest) + ' câu (còn ' + rest + ' câu)';
+      more.addEventListener('click', () => { reviewLimit += REVIEW_PAGE_SIZE; renderReviewList(); });
+      frag.appendChild(more);
+    }
+    el.rvList.appendChild(frag);
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([el.rvList]).catch(err => console.log('MathJax error:', err));
+    }
+  };
+
+  const paintReviewFilter = () => {
+    const f = REVIEW_FILTERS[reviewState.filter];
+    el.btnRvFilter.textContent = f.label;
+    el.btnRvFilter.className = 'rv-filter ' + f.cls;
+  };
+
+  const showReviewPage = () => {
+    const r = state.lastResult;
+    if (!r) return;
+    const wrongCount = r.total - r.correct;
+
+    el.rvScore.textContent = formatScore(r.score) + '/' + MAX_SCORE;
+    el.rvTime.textContent = formatDuration(r.seconds);
+    el.rvSubmit.textContent = r.submittedAt;
+    el.rvCourse.textContent = CONFIG.subjectName ? 'Môn học: ' + CONFIG.subjectName : '—';
+    el.rvPartScore.textContent = formatScore(r.score) + ' / ' + MAX_SCORE;
+    el.rvPartSub.textContent = r.total + ' câu (' + r.correct + ' đúng - ' + wrongCount + ' sai) · ' + formatScore(r.score) + ' điểm';
+
+reviewState.filter = 0;
+    reviewState.showAnswer = true;
+    reviewLimit = REVIEW_PAGE_SIZE;
+    paintReviewFilter();
+    el.reviewLayout.classList.remove('no-answer');
+    el.reviewLayout.classList.remove('is-collapsed');
+    el.btnRvCollapse.setAttribute('aria-pressed', 'false');
+    $('btnRvCollapseLine').setAttribute('x1', '14');
+    el.btnRvAnswer.classList.add('is-on');   // đáp án đang hiển thị -> nút ở trạng thái bật
+    renderReviewList();
+
+    document.body.classList.remove('is-result');
+    document.body.classList.add('is-review');
+    el.reviewPage.hidden = false;
+    scrollToTop();
+  };
+
+  const hideReviewPage = () => {
+    closeAllBackdrops();
+    document.body.classList.remove('is-review');
+    el.reviewPage.hidden = true;
+    showResultPage();
+  };
+
+  const copyTeacherLink = () => copyToClipboard(
+    window.location.href, 'Đã sao chép liên kết', 'Dán vào tin nhắn gửi giáo viên'
+  );
+
+  const shareResultText = (r) => {
+    const mon = r.subject ? r.subject + ' — ' : '';
+    return 'Kết quả bài trắc nghiệm ' + mon + ': ' + r.correct + '/' + r.total +
+      ' đúng (' + formatScore(r.score) + '/' + MAX_SCORE + ' điểm), thời gian ' + formatDuration(r.seconds);
+  };
+
+  const shareResult = async () => {
+    const r = state.lastResult;
+    if (!r) return;
+    const text = shareResultText(r);
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Kết quả bài trắc nghiệm', text }); return; }
+      catch (_) { /* người dùng huỷ chia sẻ */ }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('done', 'Đã sao chép kết quả', 'Dán vào nơi bạn muốn chia sẻ');
+    } catch (_) {
+      showToast('wrong', 'Không chia sẻ được', 'Trình duyệt không cho phép chia sẻ');
+    }
+  };
+
+  /* ========================= CHIA SẺ KẾT QUẢ ========================= */
+  /* Facebook: sharer.php (chạy được trên web, kèm link trong bài đăng).
+     Messenger: deep-link app, thiếu app_id thì mở hộp thoại web.
+     Zalo: deep-link app, web không có endpoint chia sẻ công khai.
+     TikTok: không có endpoint chia sẻ web — dùng share sheet của hệ điều hành
+     (trên Android sẽ hiện TikTok nếu đã cài), không có thì chỉ sao chép được. */
+  const sharePayload = () => {
+    const r = state.lastResult;
+    const url = CONFIG.shareUrl || window.location.href;
+    return { url, text: shareResultText(r), title: 'Kết quả bài trắc nghiệm' };
+  };
+
+  const SHARE_TARGETS = {
+    facebook: (p) => 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(p.url),
+    messenger: (p) => CONFIG.messengerAppId
+      ? 'https://www.facebook.com/dialog/send?link=' + encodeURIComponent(p.url) +
+        '&app_id=' + encodeURIComponent(CONFIG.messengerAppId) +
+        '&redirect_uri=' + encodeURIComponent(p.url)
+      : 'fb-messenger://share?link=' + encodeURIComponent(p.url),
+    zalo: (p) => 'zalo://?url=' + encodeURIComponent(p.url),
+    tiktok: null                       // không có URL chia sẻ web -> dùng navigator.share
+  };
+
+  const copyToClipboard = async (text, okTitle, okSub) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('done', okTitle, okSub);
+      return true;
+    } catch (_) {
+      showToast('wrong', 'Không sao chép được', 'Trình duyệt không cho phép sao chép');
+      return false;
+    }
+  };
+
+  const openShare = () => {
+    const r = state.lastResult;
+    if (!r) return;
+    el.shareSummary.textContent = formatScore(r.score) + '/' + MAX_SCORE + ' điểm · ' +
+      r.correct + '/' + r.total + ' câu đúng · ' + formatDuration(r.seconds);
+    openBackdrop(el.shareBackdrop);
+  };
+
+  const shareTo = async (channel) => {
+    const p = sharePayload();
+    if (channel === 'tiktok') {
+      if (navigator.share) {
+        try { await navigator.share({ title: p.title, text: p.text, url: p.url }); closeBackdrop(el.shareBackdrop); }
+        catch (_) { /* người dùng huỷ */ }
+        return;
+      }
+      showToast('wrong', 'TikTok không có nút chia sẻ trên web', 'Đã chép sẵn nội dung, dán vào TikTok');
+      await copyToClipboard(p.text + ' ' + p.url, 'Đã sao chép nội dung', 'Dán vào bài đăng TikTok');
+      return;
+    }
+    const build = SHARE_TARGETS[channel];
+    if (!build) return;
+    if (channel === 'messenger' && !CONFIG.messengerAppId && !navigator.share) {
+      showToast('wrong', 'Messenger chưa sẵn sàng', 'Đã chép sẵn link, dán vào Messenger');
+      await copyToClipboard(p.url, 'Đã sao chép link', 'Dán vào tin nhắn Messenger');
+      return;
+    }
+    const target = build(p);
+    window.open(target, '_blank', 'noopener,noreferrer');
+    closeBackdrop(el.shareBackdrop);
+  };
+
+  /* ========================= THOÁT BÀI THI ========================= */
+  const exitQuiz = () => {
+    if (typeof CONFIG.onExit === 'function') { CONFIG.onExit(); return; }
+    if (CONFIG.exitUrl) { window.location.href = CONFIG.exitUrl; return; }
+    if (window.history.length > 1) window.history.back();
+  };
+
+  /* Bắt đầu một phiên làm bài.
+     opts.practice = true khi phiên này sinh ra từ nút "Luyện tập ..." trên trang điểm,
+     khi đó giữ lại kết quả gốc để người dùng quay lại phần xem điểm. */
+  const startSession = (list, opts = {}) => {
+    const isPractice = !!opts.practice;
+    SESSION = list && list.length ? list : ALL_QUESTIONS;
+    state.index = 0;
+    state.picked = {};
+    state.solved = {};
+    state.attempts = {};
+    state.skipped = {};
+    state.lastWrong = null;
+    state.finished = false;
+    state.practice = isPractice;
+    state.practiceLabel = opts.label || '';
+    state.practiceSession = isPractice ? SESSION.slice() : null;
+    state.practicePrevResult = isPractice ? state.lastResult : null;
+    startedAt = Date.now();
+    remaining = CONFIG.timeLimitSeconds;
+    dotsStart = -1;
+    paintTimer();
+    closeAllBackdrops();
+    hideToast();
+    document.body.classList.remove('is-result');
+    document.body.classList.remove('is-review');
+    el.resultPage.hidden = true;
+    el.reviewPage.hidden = true;
+    buildMap();
+    renderQuestion();
+  };
+
+  /* Quay lại phần xem điểm gốc (đang luyện tập hoặc vừa luyện tập xong) */
+  const backToResult = () => {
+    if (!state.practicePrevResult) return false;
+    state.lastResult = state.practicePrevResult;
+    state.practicePrevResult = null;
+    state.practice = false;
+    state.practiceLabel = '';
+    renderPracticeTag();
+    renderBackLink();
+    showResultPage();
+    showToast('done', 'Đã quay lại kết quả', 'Kết quả lần luyện tập được bỏ qua');
+    return true;
+  };
+
+  const retryWrongOnly = () => {
+    const wrong = state.lastResult ? state.lastResult.missedQuestions : [];
+    if (!wrong.length) {
+      showToast('star', 'Bạn đã làm đúng tất cả', 'Không có câu nào cần luyện lại');
+      return;
+    }
+    startSession(wrong, { practice: true, label: 'Luyện tập câu sai' });
+  };
+
+  /* Bắt đầu lại: đang luyện tập thì làm lại đúng tập câu đó (không mất chế độ luyện tập) */
+  /* Hộp thoại xác nhận dùng chung: truyền nội dung + hàm cần chạy khi xác nhận */
+  let confirmAction = null;
+  const openConfirm = (message, action) => {
+    el.confirmMsg.textContent = message;
+    confirmAction = action;
+    openBackdrop(el.confirmBackdrop);
+    el.btnConfirmOk.focus({ preventScroll: true });
+  };
+
+  const restart = () => {
+    if (state.practice && state.practiceSession && state.practiceSession.length) {
+      startSession(state.practiceSession, { practice: true, label: state.practiceLabel });
+      return;
+    }
+    startSession(ALL_QUESTIONS);
+  };
+
+  /* "Bắt đầu lại" xoá tiến độ đang làm (cả bài chính lẫn tập câu sai) -> luôn hỏi trước */
+  const requestRestart = () => openConfirm(
+    state.practice
+      ? 'Bắt đầu lại sẽ xoá tiến độ luyện tập. Bạn có chắc chắn muốn bắt đầu lại ?'
+      : 'Bắt đầu lại sẽ xoá toàn bộ tiến độ bài làm. Bạn có chắc chắn muốn bắt đầu lại ?',
+    restart
+  );
+
+  /* ========================= BẢN ĐỒ CÂU HỎI ========================= */
+  const buildMap = () => {
+    el.mapGrid.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    mapButtons = SESSION.map((q, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'map-btn';
+      b.textContent = q.id;
+      b.addEventListener('click', () => { closeBackdrop(el.mapBackdrop); goTo(i); });
+      frag.appendChild(b);
+      return b;
+    });
+    el.mapGrid.appendChild(frag);
+  };
+
+  const syncMap = () => {
+    if (!mapButtons.length) return;
+    const currentId = SESSION[state.index].id;
+    for (let i = 0; i < mapButtons.length; i++) {
+      const q = SESSION[i];
+      const b = mapButtons[i];
+      b.classList.toggle('is-current', q.id === currentId);
+      b.classList.toggle('is-done', !!state.solved[q.id]);
+      b.classList.toggle('is-retry', !!state.solved[q.id] && !!state.attempts[q.id]);
+      b.classList.toggle('is-bad', !!state.skipped[q.id]);
+      b.disabled = !isReachable(i);
+    }
+  };
+
+  /* ========================= BACKDROP ========================= */
+  const openBackdrop = (node) => {
+    node.hidden = false;
+    node.classList.add('is-in');
+  };
+  const closeBackdrop = (node) => {
+    node.hidden = true;
+    node.classList.remove('is-in');
+  };
+  const backdrops = [el.mapBackdrop, el.confirmBackdrop, el.shareBackdrop];
+  backdrops.forEach(b => {
+    b.addEventListener('click', (e) => { if (e.target === b) closeBackdrop(b); });
+  });
+  const closeAllBackdrops = () => backdrops.forEach(closeBackdrop);
+
+  /* Nút chia sẻ: mở bảng chọn nền tảng, bấm ra ngoài/Esc đều đóng được */
+  el.btnShare.addEventListener('click', openShare);
+  el.btnShareClose.addEventListener('click', () => closeBackdrop(el.shareBackdrop));
+  el.btnShareCopy.addEventListener('click', shareResult);
+  el.shareBackdrop.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-share]');
+    if (btn) shareTo(btn.dataset.share);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (backdrops.some(b => !b.hidden)) closeAllBackdrops();
+      else skipCurrent();
+      return;
+    }
+  });
+
+  /* ========================= ĐIỀU KHIỂN GIAO DIỆN ========================= */
+  let scale = 1;
+  const applyScale = () => document.documentElement.style.fontSize = (16 * scale) + 'px';
+  const zoom = (delta) => {
+    scale = Math.min(1.35, Math.max(0.85, +(scale + delta).toFixed(2)));
+    applyScale();
+  };
+
+  el.btnZoomIn.addEventListener('click', () => zoom(0.1));
+  el.btnZoomOut.addEventListener('click', () => zoom(-0.1));
+
+  el.btnSound.addEventListener('click', () => {
+    soundOn = !soundOn;
+    el.btnSound.classList.toggle('is-muted', !soundOn);
+    const g = el.btnSound.querySelector('#soundIcon');
+    const data = el.btnSound.querySelector('svg').dataset;
+    g.innerHTML = soundOn ? data.on : data.off;
+    if (soundOn) sfx.select();
+  });
+
+  el.btnFullscreen.addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  el.btnAction.addEventListener('click', act);
+  el.btnRestart.addEventListener('click', requestRestart);
+  el.btnCounter.addEventListener('click', () => { syncMap(); openBackdrop(el.mapBackdrop); });
+  el.toastClose.addEventListener('click', hideToast);
+  el.btnBack.addEventListener('click', () => {
+    if (document.body.classList.contains('is-review')) { hideReviewPage(); return; }
+    if (backToResult()) return;            // đang luyện tập -> quay lại phần xem điểm
+    openConfirm('Bạn có chắc chắn muốn thoát bài thi ?', exitQuiz);
+  });
+  el.btnConfirmClose.addEventListener('click', () => closeBackdrop(el.confirmBackdrop));
+  el.btnConfirmOk.addEventListener('click', () => {
+    closeBackdrop(el.confirmBackdrop);
+    const run = confirmAction;
+    confirmAction = null;
+    if (run) run();
+  });
+  $('btnCloseMap').addEventListener('click', () => closeBackdrop(el.mapBackdrop));
+  el.btnRetry.addEventListener('click', () => startSession(ALL_QUESTIONS, { practice: true, label: 'Luyện tập lại' }));
+  el.btnRetryWrong.addEventListener('click', retryWrongOnly);
+  el.btnBackToResult.addEventListener('click', backToResult);
+  el.btnReviewAnswers.addEventListener('click', showReviewPage);
+  el.btnRvCollapse.addEventListener('click', () => {
+    const hidden = el.reviewLayout.classList.toggle('is-collapsed');
+    el.btnRvCollapse.setAttribute('aria-pressed', String(hidden));
+    $('btnRvCollapseLine').setAttribute('x1', hidden ? '10' : '14');
+  });
+el.btnRvFilter.addEventListener('click', () => {
+    reviewState.filter = (reviewState.filter + 1) % REVIEW_FILTERS.length;
+    reviewLimit = REVIEW_PAGE_SIZE;
+    paintReviewFilter();
+    renderReviewList();
+  });
+  el.btnRvAnswer.addEventListener('click', () => {
+    reviewState.showAnswer = !reviewState.showAnswer;
+    el.reviewLayout.classList.toggle('no-answer', !reviewState.showAnswer);
+    el.btnRvAnswer.classList.toggle('is-on', reviewState.showAnswer);
+  });
+  el.btnCopyLink.addEventListener('click', copyTeacherLink);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target instanceof Element && e.target.closest('input, textarea, [contenteditable]')) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (key === '+' || key === '=')) { e.preventDefault(); zoom(0.1); }
+    else if ((e.ctrlKey || e.metaKey) && key === '-') { e.preventDefault(); zoom(-0.1); }
+    else if (key === 'f') { el.btnFullscreen.click(); }
+    else if (key === 'enter') { e.preventDefault(); act(); }
+    else if (/^[1-6]$/.test(key)) { choose(+key - 1); }
+    else if (/^[a-f]$/.test(key)) { choose('abcdef'.indexOf(key)); }
+  });
+
+  /* ========================= API TÍCH HỢP ========================= */
+  // Giao diện chính thức cho trang ngoài (nạp dữ liệu thật, nút nộp bài, hẹn giờ...).
+  // Lưu ý: đáp án đúng nằm ở client nên khi dùng thật phải chấm lại ở server.
+  window.quiz = {
+    config: CONFIG,
+    questions: ALL_QUESTIONS,
+    get session() { return SESSION; },
+    get state() { return state; },
+start: (list) => startSession(list || ALL_QUESTIONS),
+    finish: () => finish(),
+    elapsed: () => elapsedSeconds(),
+    get audioReady() { return !!audioCtx; }   // đã tạo AudioContext sẵn chưa (true = không bị nghẽn lần bấm đầu)
+  };
+
+  /* ========================= KHỞI TẠO ========================= */
+  buildMap();
+  el.btnSound.classList.toggle('is-muted', !soundOn);
+  el.btnSound.querySelector('#soundIcon').innerHTML = soundOn
+    ? el.btnSound.querySelector('svg').dataset.on
+    : el.btnSound.querySelector('svg').dataset.off;
+  applyScale();
+  paintTimer();
+  renderQuestion();
+})();
+</script>
+</body>
+</html>

@@ -368,6 +368,41 @@
 
   .option.is-locked { pointer-events: none; cursor: default; }
 
+  /* ========================= Giải thích đáp án ========================= */
+  .q-explain {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--r-md);
+    border: 1px solid var(--ok-25);
+    background: linear-gradient(135deg, var(--ok-06), rgba(18, 128, 92, .02));
+    animation: explainIn var(--dur-base) var(--ease-out);
+  }
+  .q-explain[hidden] { display: none; }
+  .q-explain-title {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--ok-deep);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .q-explain-title svg { flex: none; }
+  .q-explain-body {
+    margin-top: .5rem;
+    color: var(--text);
+    font-size: .8125rem;
+    line-height: 1.65;
+  }
+  @keyframes explainIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .q-explain { animation: none; }
+  }
+
   /* ========================= Toast ========================= */
   .toast-layer {
     position: fixed;
@@ -1034,6 +1069,17 @@
   .rv-strip span { display: inline-flex; align-items: center; gap: .375rem; color: var(--text-faint); }
   .rv-strip .is-correct { color: var(--ok); }
   .rv-strip .is-yours { color: var(--warn-deep); }
+  .rv-explain {
+    margin-top: 1rem;
+    padding: .875rem 1rem;
+    border-radius: var(--r-md);
+    border: 1px solid var(--ok-25);
+    background: rgba(255, 255, 255, .65);
+    color: var(--text);
+    font-size: .8125rem;
+    line-height: 1.65;
+  }
+  .rv-explain-label { display: block; margin-bottom: .25rem; color: var(--ok-deep); font-weight: 700; }
 
 body.is-result .stage, body.is-result .bottombar,
   body.is-review .stage, body.is-review .bottombar,
@@ -1196,6 +1242,13 @@ body.is-result .stage, body.is-result .bottombar,
     </div>
     <div class="divider">Chọn một đáp án đúng</div>
     <div class="options" id="options"></div>
+    <div class="q-explain" id="qExplain" role="status" aria-live="polite" hidden>
+      <div class="q-explain-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.4-3 4"/><line x1="12" y1="17.5" x2="12" y2="17.5"/></svg>
+        <span>Giải thích đáp án</span>
+      </div>
+      <div class="q-explain-body" id="qExplainBody"></div>
+    </div>
   </section>
 </main>
 
@@ -1543,6 +1596,7 @@ const ICONS = {
   const el = {
     timerText: $('timerText'), timer: $('timer'),
     qcard: $('qcard'), qNumber: $('qNumber'), qText: $('qText'), options: $('options'),
+    qExplain: $('qExplain'), qExplainBody: $('qExplainBody'),
     toast: $('toast'), toastIcon: $('toastIcon'), toastTitle: $('toastTitle'), toastSub: $('toastSub'),
     toastClose: $('toastClose'), dots: $('dots'), counter: $('counterText'),
     btnAction: $('btnAction'), btnRestart: $('btnRestart'), btnCounter: $('btnCounter'),
@@ -1716,6 +1770,11 @@ const showToast = (kind, title, sub, mod) => {
       btn.classList.toggle('is-correct', solved && picked === i);
       btn.classList.toggle('is-locked', solved);   // đã trả lời đúng thì khoá; câu đã bỏ qua vẫn làm lại được
     });
+
+    /* Chỉ hiện lời giải thích sau khi người học trả lời đúng */
+    const explanation = solved && q.explanation ? q.explanation : '';
+    el.qExplain.hidden = !explanation;
+    el.qExplainBody.textContent = explanation;
   };
 
 /* Animation chuyển câu bằng Web Animations: không cần ép reflow thủ công */
@@ -2133,6 +2192,10 @@ const isRightStatus = (status) => status === 'right';
           LETTERS[i] + '</span>';
       }).join('');
 
+      const explainHTML = right && q.explanation
+        ? '<div class="rv-explain"><span class="rv-explain-label">Giải thích đáp án</span><span class="rv-explain-body"></span></div>'
+        : '';
+
       item.innerHTML =
         '<div class="rv-item-head"><span class="rv-qno"></span><span class="rv-qid"></span></div>' +
         '<div class="rv-qtext"></div>' +
@@ -2140,12 +2203,13 @@ const isRightStatus = (status) => status === 'right';
         '<div class="rv-answer">' +
           '<div class="rv-answer-text">Đáp án đúng: ' + LETTERS[q.correct] + '</div>' +
           '<div class="rv-strip">' + strip + '</div>' +
-        '</div>';
+        '</div>' + explainHTML;
 
       item.querySelector('.rv-qno').textContent = 'Câu ' + q.id;
       item.querySelector('.rv-qid').textContent = codeOf(q);
       item.querySelector('.rv-qtext').textContent = q.text;
       item.querySelectorAll('.rv-options span').forEach((s, i) => { s.textContent = q.options[i]; });
+      if (explainHTML) item.querySelector('.rv-explain-body').textContent = q.explanation;
 
 if (status === 'retry') item.querySelector('.rv-item-head').insertAdjacentHTML(
         'beforeend', '<span class="rv-tag is-retry">Sai ' + attempts + ' lần · +' + formatScore(points) + ' điểm</span>');

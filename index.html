@@ -9,8 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=20261017g">
-<link rel="stylesheet" href="assets/timetable.css">
+<link rel="preload" as="image" href="assets/hero-campus.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/app.css?v=20261214b">
+<link rel="stylesheet" href="assets/timetable.css?v=20261214a">
 <style>
 /* ── HERO ─────────────────────────────────────────────── */
 .hero{
@@ -25,17 +26,20 @@
   transform:scale(1.02);transition:transform 900ms var(--ease-out);
 }
 .hero:hover .hero-bg{transform:scale(1.06)}
-/* Lớp phủ pha brand — giữ chữ luôn đạt tương phản AA trên ảnh */
+/* Lớp phủ pha brand — giữ chữ luôn đạt tương phản AA trên ảnh.
+   Thêm vệt sáng trên-phải và bóng ôm đáy để ảnh có chiều sâu, không phẳng. */
 .hero-scrim{
   position:absolute;inset:0;
   background:
+    radial-gradient(85% 65% at 88% -10%, rgba(255,255,255,.20), transparent 55%),
     linear-gradient(100deg,
       rgba(2, 58, 128, .94)  0%,
       rgba(3, 78, 162, .86) 30%,
       rgba(3, 78, 162, .58) 55%,
       rgba(3, 78, 162, .26) 78%,
       rgba(3, 78, 162, .16) 100%),
-    linear-gradient(0deg, rgba(2, 58, 128, .55), transparent 45%);
+    linear-gradient(0deg, rgba(2, 58, 128, .55), transparent 45%),
+    radial-gradient(120% 95% at 50% 118%, rgba(1,24,54,.42), transparent 58%);
 }
 .hero-inner{
   position:relative;z-index:1;
@@ -442,7 +446,7 @@
 
 /* --- Hiệu ứng xuất hiện khi cuộn (do JS thêm .rv) ----------------- */
 .rv{
-  opacity:0;transform:translateY(18px);
+  opacity:0;transform:perspective(900px) translateY(20px) scale(.98);
   transition:opacity .55s var(--ease-out),transform .7s var(--ease-out);
   transition-delay:var(--d,0ms);
 }
@@ -464,8 +468,9 @@
 .subj:hover::before,.subj:hover::after{opacity:1}
 .subj > *{position:relative;z-index:1}
 .subj:hover{
-  transform:translateY(-4px);
-  box-shadow:var(--sh-md),0 0 0 1px var(--brand-20),inset 0 1px 0 var(--hi);
+  transform:perspective(820px) translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  box-shadow:var(--sh-md),calc(var(--tnx,0) * -8px) 22px 38px rgba(3,78,162,.16),
+             0 0 0 1px var(--brand-20),inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--brand-10);
 }
 .subj .nm{transition:color var(--dur-fast) var(--ease-out)}
 .subj:hover .nm{color:var(--brand)}
@@ -564,11 +569,243 @@
   .rv{opacity:1;transform:none}
   .hero-fx,.hero-art{transform:none}
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   NÂNG CẤP CHIỀU SÂU — chỉ trang chủ, bám đúng token sẵn có:
+   1 màu nhấn #034EA2, bóng pha brand (không bóng đen), không hue mới,
+   không animate backdrop-filter. Nghiêng/parallax chỉ chạy khi
+   (hover:hover) + (pointer:fine) và không giảm chuyển động (JS gác
+   bằng finePointer + reduceMotion); tắt hẳn trên cảm ứng.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* --- Lớp môi trường cố định sau mọi khối kính ----------------------
+   Lưới blueprint mờ ở đỉnh trang + 2 quầng sáng brand. Nằm giữa lớp
+   mesh của app.css (body::before, z:-2) và nội dung (z:auto): kính
+   trắng có thêm chi tiết tối hơn để phản chiếu, vẫn đọc rõ chữ trên. */
+.ambient{
+  position:fixed;inset:-8% 0;z-index:-1;pointer-events:none;overflow:hidden;
+  transform:translate3d(0,var(--scr,0px),0);
+}
+.ambient-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(3,78,162,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(3,78,162,.07) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(88% 62% at 50% 0%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(88% 62% at 50% 0%,#000 0%,transparent 78%);
+}
+.ambient-glow{position:absolute;border-radius:50%}
+.ambient-glow.ag1{
+  width:640px;height:640px;right:-190px;top:-150px;
+  background:radial-gradient(circle,rgba(3,78,162,.20),transparent 68%);
+}
+.ambient-glow.ag2{
+  width:520px;height:520px;left:-210px;top:36%;
+  background:radial-gradient(circle,rgba(3,78,162,.13),transparent 68%);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .ambient-grid{
+    background-image:
+      linear-gradient(rgba(111,168,232,.10) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(111,168,232,.10) 1px,transparent 1px);
+  }
+  :root:not([data-theme="light"]) .ambient-glow.ag1{background:radial-gradient(circle,rgba(111,168,232,.17),transparent 68%)}
+  :root:not([data-theme="light"]) .ambient-glow.ag2{background:radial-gradient(circle,rgba(111,168,232,.10),transparent 68%)}
+}
+:root[data-theme="dark"] .ambient-grid{
+  background-image:
+    linear-gradient(rgba(111,168,232,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(111,168,232,.10) 1px,transparent 1px);
+}
+:root[data-theme="dark"] .ambient-glow.ag1{background:radial-gradient(circle,rgba(111,168,232,.17),transparent 68%)}
+:root[data-theme="dark"] .ambient-glow.ag2{background:radial-gradient(circle,rgba(111,168,232,.10),transparent 68%)}
+
+/* --- Hero: cả khối nghiêng nhẹ theo chuột + bóng nhiều lớp --------- */
+.hero{
+  transform:perspective(1250px) rotateX(var(--hrx,0deg)) rotateY(var(--hry,0deg));
+  transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out);
+  box-shadow:
+    0 1px 2px rgba(2,24,54,.18),
+    0 12px 32px rgba(3,78,162,.22),
+    0 36px 72px rgba(3,78,162,.20),
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -22px 36px rgba(1,24,54,.22),
+    inset 0 0 0 1px rgba(255,255,255,.14);
+}
+/* Vệt sáng rọi theo con trỏ — trên lớp ảnh/lưới, dưới chữ */
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;
+  pointer-events:none;opacity:0;transition:opacity .35s var(--ease-out);
+  background:radial-gradient(430px circle at var(--mx,50%) var(--my,50%),
+             rgba(255,255,255,.17),transparent 65%);
+}
+.hero:hover::after{opacity:1}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero{will-change:transform}
+}
+/* Ba lớp nền lệch tốc độ khác nhau: ảnh chậm nhất (kèm lệch khi cuộn
+   trang — var --sy do JS đặt), quầng sáng nhanh hơn, lưới ngược hướng. */
+.hero-bg{
+  transform:translate3d(calc(var(--px,0) * -.4px),calc(var(--py,0) * -.35px + var(--sy,0px)),0) scale(1.14);
+  transition:transform .65s var(--ease-out);
+}
+.hero:hover .hero-bg{
+  transform:translate3d(calc(var(--px,0) * -.4px),calc(var(--py,0) * -.35px + var(--sy,0px)),0) scale(1.18);
+}
+.hero-fx{transform:translate3d(calc(var(--px,0) * 1.15px),calc(var(--py,0) * 1px + var(--sy,0px) * -.35),0)}
+.hero-art{transform:translate3d(calc(var(--px,0) * -.8px),calc(var(--py,0) * -.7px + var(--sy,0px) * -.6),0)}
+/* Chữ/logo tiến về phía người xem so với nền */
+.hero-inner{
+  transform:translate3d(calc(var(--px,0) * .45px),calc(var(--py,0) * .4px),0);
+  transition:transform .6s var(--ease-out);
+}
+/* Logo bềnh nhẹ — lớp trước nhất nên biên độ nhỏ nhất */
+@media (prefers-reduced-motion:no-preference){
+  .hero-logo{animation:heroFloat 6.5s ease-in-out infinite alternate}
+}
+@keyframes heroFloat{
+  from{transform:translateY(2px)}
+  to  {transform:translateY(-4px)}
+}
+/* Tấm kính nhỏ trên hero: thêm gờ sáng trên + bóng xa */
+.hero-eyebrow{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(1,24,54,.18)}
+.hstat{box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(1,24,54,.14),0 10px 22px rgba(1,24,54,.22)}
+.hstat:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.40),inset 0 -1px 0 rgba(1,24,54,.14),0 16px 30px rgba(1,24,54,.28)}
+
+/* --- Thanh tiến trình: đầu phát sáng rõ hơn ------------------------- */
+.scroll-progress i{box-shadow:0 0 14px rgba(3,78,162,.60),0 3px 10px rgba(3,78,162,.35)}
+
+/* --- Thẻ môn học: bóng nền sâu hơn + vệt sáng rộng hơn --------------- */
+.subj{box-shadow:var(--sh-sm),0 10px 24px rgba(3,78,162,.06),inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--brand-06)}
+.subj::before{
+  background:
+    radial-gradient(260px circle at var(--mx,50%) var(--my,0%),var(--brand-20),transparent 68%),
+    linear-gradient(180deg,rgba(255,255,255,.32),transparent 55%);
+}
+.subj:active{transform:perspective(820px) translateY(-1px) scale(.99) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.subj:focus-visible{
+  transform:perspective(820px) translateY(-4px);
+  box-shadow:var(--sh-md),0 0 0 1px var(--brand-20),inset 0 1px 0 var(--hi);
+}
+
+/* --- Bộ lọc + chip ---------------------------------------------------- */
+.filter{
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 48%),
+    linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,0) 65%);
+  box-shadow:var(--sh-md),0 26px 52px rgba(3,78,162,.10),inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--brand-06);
+}
+.chip:hover{transform:translateY(-1px);box-shadow:var(--sh-sm),0 8px 18px rgba(3,78,162,.12),inset 0 1px 0 var(--hi)}
+.chip:active{transform:scale(.96)}
+
+/* --- Thời gian biểu: thẻ chính + thẻ buổi sâu hơn --------------------- */
+#tgb .live-card{
+  box-shadow:var(--sh-lg),0 30px 60px rgba(3,78,162,.10),inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--b06);
+}
+#tgb .live-card::before{
+  content:"";position:absolute;top:0;left:28px;right:28px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--b25),transparent);
+}
+#tgb .session{box-shadow:var(--sh-sm),0 16px 36px rgba(3,78,162,.07),inset 0 1px 0 var(--hi)}
+#tgb .session:hover{transform:translateY(-3px);box-shadow:var(--sh-md),0 26px 48px rgba(3,78,162,.12),inset 0 1px 0 var(--hi)}
+
+/* --- Popup + mục chọn trong popup ------------------------------------- */
+.nlm-item:hover{box-shadow:var(--sh-md),0 18px 36px rgba(3,78,162,.12),inset 0 1px 0 var(--hi)}
+@media (prefers-reduced-motion:no-preference){
+  .exam-dialog{animation:homePop var(--dur-base) var(--ease-out)}
+}
+@keyframes homePop{
+  from{opacity:0;transform:perspective(900px) rotateX(3deg) translateY(14px) scale(.97)}
+  to  {opacity:1;transform:none}
+}
+
+/* --- Chân trang: nổi khối hơn thay vì phẳng trên nền ------------------ */
+.site-footer-inner{box-shadow:var(--sh-lg),0 28px 56px rgba(3,78,162,.10),inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--brand-06)}
+
+/* --- Màn cảm ứng: bỏ vệt sáng theo chuột, lớp nền mờ hơn ---------------- */
+@media (hover:none){
+  .hero::after{display:none}
+  .ambient-glow{opacity:.55}
+}
+@media (max-width:720px){
+  .ambient-grid{background-size:44px 44px}
+  .ambient-glow.ag1{width:420px;height:420px;right:-150px;top:-110px}
+  .ambient-glow.ag2{width:340px;height:340px;left:-140px}
+  .hero{transition:box-shadow .45s var(--ease-out)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ambient,.hero-inner{transform:none}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   NÂNG CẤP ĐỘ MƯỢT — trang chủ
+   ------------------------------------------------------------------
+   Phần dùng chung (cuộn mượt, bỏ blur nền toàn màn hình, giảm bán
+   kính backdrop-blur, thanh tiến trình bằng transform) đã nằm trong
+   assets/app.css và assets/timetable.css. Dưới đây chỉ còn phần
+   riêng của trang chủ: thẻ môn, reveal, parallax hero.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ~90 thẻ môn học: bỏ backdrop-filter (phải blur lại mỗi frame thẻ
+   nghiêng theo chuột) và tăng độ đục nền để bù, chữ vẫn rõ. */
+.subj{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.82)}
+:root[data-theme="dark"] .subj{background:rgba(24,31,46,.90)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .subj{background:rgba(24,31,46,.90)}
+}
+
+/* Nhóm môn/chân trang dưới màn hình: trình duyệt bỏ qua bước render
+   cho tới khi sắp vào vùng nhìn thấy → mở trang và cuộn lần đầu nhẹ hơn. */
+.cat{content-visibility:auto;contain-intrinsic-size:auto 320px}
+.site-footer{content-visibility:auto;contain-intrinsic-size:auto 320px}
+
+/* Thanh tiến trình đọc trang chạy bằng transform scaleX thay vì
+   width (%), không kích hoạt layout mỗi frame cuộn. JS đặt transform.
+   Thanh tiến độ của khối thời gian biểu đã chuyển vào timetable.css. */
+.scroll-progress i{width:100%;transform:scaleX(0);transform-origin:left center;transition:none;will-change:transform}
+
+/* Reveal: bỏ perspective/scale cho đỡ đắt, giữ trượt + mờ; chỉ phần tử
+   đang chờ hiện mới được giữ transform trên GPU. */
+.rv{transform:translate3d(0,18px,0);will-change:transform,opacity}
+.hero-fx .blob,.hero-gear{backface-visibility:hidden}
+
+/* Parallax/nghiêng hero do JS nội suy (lerp) từng frame nên bỏ
+   transition ở đây: transition cũ liên tục đuổi theo biến CSS bị JS
+   đổi mỗi frame, gây giật và vẽ lại ảnh lớn 1.14x liên tục. */
+.hero{transition:box-shadow .45s var(--ease-out);will-change:auto}
+.hero-bg,.hero-fx,.hero-art,.hero-inner{transition:none}
+.hero-bg{transform:translate3d(calc(var(--px,0) * -.4px),calc(var(--py,0) * -.35px + var(--sy,0px)),0) scale(var(--hs,1.14))}
+.hero:hover .hero-bg{transform:translate3d(calc(var(--px,0) * -.4px),calc(var(--py,0) * -.35px + var(--sy,0px)),0) scale(var(--hs,1.14))}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero:hover{will-change:transform}
+  .subj:hover{will-change:transform}
+}
+
+/* Tạm dừng animation trang trí khi hero đã cuộn khỏi màn hình (JS gắn
+   data-fx) hoặc tab ẩn — đỡ tốn GPU cho thứ không còn nhìn thấy. */
+.hero[data-fx="off"] .hero-fx .blob,
+.hero[data-fx="off"] .hero-gear,
+.hero[data-fx="off"] .hero-sheen,
+.hero[data-fx="off"] .hero-logo-wrap::before,
+.hero[data-fx="off"] .hero-logo-wrap::after,
+.hero[data-fx="off"] .hero-logo,
+body.page-hidden .hero-fx .blob,
+body.page-hidden .hero-gear,
+body.page-hidden .hero-sheen,
+body.page-hidden #tgb .progress i::after,
+body.page-hidden #tgb .row.cur::before{animation-play-state:paused}
 </style>
 </head>
 <body data-depth="0">
 
 <div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+
+<div class="ambient" aria-hidden="true">
+  <span class="ambient-grid"></span>
+  <span class="ambient-glow ag1"></span>
+  <span class="ambient-glow ag2"></span>
+</div>
 
 <div data-ck-nav="home"></div>
 
@@ -576,6 +813,7 @@
 
   <section class="hero glass g2">
     <img class="hero-bg" src="assets/hero-campus.webp" alt="" aria-hidden="true"
+         fetchpriority="high" decoding="async"
          onerror="this.style.display='none'">
 
     <span class="hero-fx" aria-hidden="true">
@@ -700,7 +938,7 @@
   </div>
 </div>
 
-<script src="assets/app.js?v=20261017d"></script>
+<script src="assets/app.js?v=20261221a"></script>
 <script src="assets/timetable.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/quiz-bank/core.js"></script>
@@ -743,6 +981,11 @@ function fmtDur(totalMin){
 }
 
 let state = { set: 0, sim: null };
+/* Cache danh sách DOM + chữ đã ghi: tick() chạy mỗi giây, không quét
+   lại DOM và không ghi textContent khi giá trị chưa đổi. */
+let _segs = null, _rows = null, _brks = null, _clockTxt = "";
+function setText(el, val){ if (el && el._txt !== val) { el._txt = val; el.textContent = val; } }
+function setFlag(el, cls, on){ if (el.classList.contains(cls) !== on) el.classList.toggle(cls, on); }
 try { const saved = localStorage.getItem("huit-set"); if (saved !== null) state.set = Math.min(2, +saved || 0); } catch(e){}
 
 function nowMinutes(){
@@ -799,6 +1042,7 @@ function renderGrid(){
     card.innerHTML = html;
     grid.appendChild(card);
   });
+  _rows = null; _brks = null;
 }
 
 const R0 = 6 * 60, R1 = 22 * 60;
@@ -819,6 +1063,7 @@ function renderRuler(){
   const needle = document.createElement("div");
   needle.className = "needle"; needle.id = "needle";
   ruler.appendChild(needle);
+  _segs = null;
   const ticks = $("ticks");
   ticks.innerHTML = "";
   for (let h = 6; h <= 22; h += 2){
@@ -831,14 +1076,16 @@ function renderRuler(){
 
 /* ---------- Cập nhật theo thời gian ---------- */
 function tick(){
+  if (document.hidden) return;
   const set = SETS[state.set];
   const t = nowMinutes();
   const hh = Math.floor(t / 60), mm = Math.floor(t % 60);
   /* Tuỳ chọn 24h (mặc định) hoặc 12h kèm SA/CH — xem TT.isH24() */
-  $("clock").firstChild.nodeValue = TT.isH24()
+  const clockTxt = TT.isH24()
     ? `${pad(hh)}:${pad(mm)}`
     : `${pad(hh % 12 === 0 ? 12 : hh % 12)}:${pad(mm)}${hh < 12 ? " SA" : " CH"}`;
-  $("clockSub").textContent = state.sim !== null ? "Giờ bạn chọn" : "Giờ Việt Nam";
+  if (clockTxt !== _clockTxt) { _clockTxt = clockTxt; $("clock").firstChild.nodeValue = clockTxt; }
+  setText($("clockSub"), state.sim !== null ? "Giờ bạn chọn" : "Giờ Việt Nam");
 
   const per = set.periods.map(p => ({ ...p, a: toMin(p.s), b: toMin(p.e) }));
   const cur = per.find(p => t >= p.a && t < p.b);
@@ -868,33 +1115,40 @@ function tick(){
     title = "Hôm nay đã kết thúc tiết cuối cùng";
     detail = `Ngày mai tiết 1 bắt đầu lúc ${show(per[0].s)}.`;
   }
-  const b = $("badge"); b.className = "badge " + cls;
-  $("badgeText").textContent = badge;
-  $("statusTitle").textContent = title;
-  $("statusDetail").textContent = detail;
-  $("bar").style.width = Math.min(100, Math.max(0, progress)) + "%";
+  const b = $("badge");
+  if (b._cls !== cls) { b._cls = cls; b.className = "badge " + cls; }
+  setText($("badgeText"), badge);
+  setText($("statusTitle"), title);
+  setText($("statusDetail"), detail);
+  /* transform thay vì width: không kích hoạt layout, transition .45s
+     trong CSS làm kim tiến trình trôi mượt giữa các nhịp 1 giây. */
+  $("bar").style.transform = "scaleX(" + (Math.min(100, Math.max(0, progress)) / 100) + ")";
 
   const needle = $("needle");
   const inRange = t >= R0 && t <= R1;
   needle.style.display = inRange ? "block" : "none";
   needle.style.left = pct(t) + "%";
 
-  document.querySelectorAll(".seg").forEach(s => {
-    s.classList.toggle("cur", !!cur && +s.dataset.n === cur.n);
-    s.classList.toggle("nxt", !cur && !!next && +s.dataset.n === next.n);
+  if (!_segs) _segs = document.querySelectorAll(".seg");
+  _segs.forEach(s => {
+    const n = +s.dataset.n;
+    setFlag(s, "cur", !!cur && cur.n === n);
+    setFlag(s, "nxt", !cur && !!next && next.n === n);
   });
-  document.querySelectorAll(".row").forEach(r => {
+  if (!_rows) _rows = document.querySelectorAll(".row");
+  _rows.forEach(r => {
     const n = +r.dataset.n;
     const isCur = !!cur && cur.n === n;
     const isNext = !isCur && !!next && next.n === n;
-    r.classList.toggle("cur", isCur);
-    r.classList.toggle("nxt", isNext);
+    setFlag(r, "cur", isCur);
+    setFlag(r, "nxt", isNext);
+    const want = isCur ? "Đang học" : isNext ? "Kế tiếp" : "";
     const tag = r.querySelector(".tag");
-    tag.hidden = !(isCur || isNext);
-    tag.textContent = isCur ? "Đang học" : "Kế tiếp";
+    if (tag && tag._txt !== want) { tag._txt = want; tag.hidden = !want; tag.textContent = want; }
   });
-  document.querySelectorAll(".brk").forEach(r => {
-    r.classList.toggle("cur", !!brkActive && +r.dataset.from === brkActive[0] && +r.dataset.to === brkActive[1]);
+  if (!_brks) _brks = document.querySelectorAll(".brk");
+  _brks.forEach(r => {
+    setFlag(r, "cur", !!brkActive && +r.dataset.from === brkActive[0] && +r.dataset.to === brkActive[1]);
   });
 }
 
@@ -932,7 +1186,12 @@ $("copyBtn").addEventListener("click", async () => {
 
   /* ---------- Kh?i d?ng ---------- */
   buildTabs(); renderGrid(); renderRuler(); tick();
-  setInterval(tick, 1000);
+  /* Canh nhịp theo mốc giây thay vì setInterval trôi dần; tab ẩn thì
+     tick() tự bỏ qua, hiện lại là cập nhật ngay. */
+  (function schedule(){
+    window.setTimeout(function () { tick(); schedule(); }, 1000 - (Date.now() % 1000) + 40);
+  })();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
 })();
 
   /* ───────── 3. LÒ ÔN LUYỆN ───────── */
@@ -953,7 +1212,15 @@ $("copyBtn").addEventListener("click", async () => {
     });
     renderCats();
   });
-  $("q").addEventListener("input", function () { query = CK.fold(this.value.trim()); renderCats(); });
+  /* Gõ nhanh thì chờ một nhịp ngắn rồi mới dựng lại danh sách:
+     mỗi lần dựng lại là xoá/đặt ~90 thẻ + quan sát reveal, dựng theo
+     từng phím sẽ giật. Debounce 70ms là đủ mượt mà không thấy trễ. */
+  var qTimer = 0;
+  $("q").addEventListener("input", function () {
+    var v = this.value;
+    if (qTimer) clearTimeout(qTimer);
+    qTimer = window.setTimeout(function () { query = CK.fold(v.trim()); renderCats(); }, 70);
+  });
 
   function renderCats() {
     var host = $("cats");
@@ -962,8 +1229,12 @@ $("copyBtn").addEventListener("click", async () => {
 
     CK.CATS.forEach(function (cat) {
       if (filterCat && cat.id !== filterCat) return;
+      /* Bỏ dấu được tính một lần rồi lưu vào _fold, tránh normalize
+         lại toàn bộ tên môn ở mỗi lần gõ. */
+      if (!cat._fold) cat._fold = CK.fold(cat.name);
       var list = cat.subjects.filter(function (s) {
-        return !query || CK.fold(s.name).indexOf(query) !== -1 || CK.fold(cat.name).indexOf(query) !== -1;
+        if (!s._fold) s._fold = CK.fold(s.name);
+        return !query || s._fold.indexOf(query) !== -1 || cat._fold.indexOf(query) !== -1;
       });
       if (!list.length) return;
       shown += list.length;
@@ -1543,14 +1814,35 @@ $("copyBtn").addEventListener("click", async () => {
        Mỗi video: { u: "link YouTube đầy đủ", t: "Tên video", ch: "Tên kênh" }
        Muốn chia nhóm thì thêm object { title, items: [...] } vào mảng groups. */
     var groups = [
-      { title: "Video hướng dẫn vẽ", items: [
+      { title: "Mối ghép bu lông", items: [
         { u: "https://youtu.be/_mIeFpNjAXI", t: "VẼ ĐẦU BU LÔNG - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
         { u: "https://youtu.be/klID14FhI3s", t: "VẼ MỐI GHÉP BU LÔNG - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/hrqA6AIRW5Y", t: "BÀI TẬP VẼ GHÉP NỐI CÁC CHI TIẾT VỚI NHAU BẰNG BU LÔNG - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" }
+      ]},
+      { title: "Mối ghép then", items: [
         { u: "https://youtu.be/wx4dxbM7O94", t: "VẼ MỐI GHÉP THEN BẰNG - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
         { u: "https://youtu.be/b8MgLw4xEBk", t: "VẼ MỐI GHÉP THEN BÁN NGUYỆT - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
         { u: "https://youtu.be/mH2i__3BevA", t: "VẼ MỐI GHÉP THEN VÁT - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
-        { u: "https://youtu.be/z5YYlfQjqgI", t: "VẼ MỐI GHÉP THEN HOA - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
-        { u: "https://youtu.be/hrqA6AIRW5Y", t: "BÀI TẬP VẼ GHÉP NỐI CÁC CHI TIẾT VỚI NHAU BẰNG BU LÔNG - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" }
+        { u: "https://youtu.be/z5YYlfQjqgI", t: "VẼ MỐI GHÉP THEN HOA - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" }
+      ]},
+      { title: "Mối ghép vít", items: [
+        { u: "https://youtu.be/XbidT51uzpU", t: "VẼ MỐI GHÉP VÍT CẤY VÀ BÀI TẬP - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/x4vYAQ-OTRM", t: "VẼ MỐI GHÉP VÍT - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" }
+      ]},
+      { title: "Bánh răng – bộ truyền", items: [
+        { u: "https://youtu.be/5D7aV7yYIVs", t: "VẼ BÁNH RĂNG TRỤ RĂNG THẲNG VÀ 2 BÁNH RĂNG ĂN KHỚP - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/Q0wPC_IsB7c", t: "VẼ BÁNH RĂNG THANH RĂNG - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/evfGViGLCQE", t: "VẼ BỘ TRUYỀN BÁNH VÍT - TRỤC VÍT - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/w98CBhiaWXM", t: "VẼ BÁNH RĂNG CÔN VÀ BỘ TRUYỀN - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" }
+      ]},
+      { title: "Giải đề thi – bài tập", items: [
+        { u: "https://youtu.be/nxweyqd6ESo", t: "Giải đề thi cuối học kỳ II - Vẽ mối ghép vít cấy M30 - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/q4vnGln1Xig", t: "Giải đề thi cuối kỳ (Bánh răng lắp trên trục) - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/nZExjliZkF8", t: "GIẢI BÀI TẬP CHƯƠNG 3 - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" }
+      ]},
+      { title: "Bản vẽ lắp – sơ đồ", items: [
+        { u: "https://youtu.be/zD7uWoX6hZc", t: "HƯỚNG DẪN VẼ LẮP ÊTÔ - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" },
+        { u: "https://youtu.be/TOtaENDIV4U", t: "HƯỚNG DẪN VẼ SƠ ĐỒ HỘP TỐC ĐỘ MÁY PHAY - VẼ CƠ KHÍ", ch: "CƠ KHÍ HUIT" }
       ]}
     ];
     function videoId(v) {
@@ -1741,6 +2033,21 @@ $("copyBtn").addEventListener("click", async () => {
       extraP2.appendChild(pmbtn);
       mbody.appendChild(extraP2);
     }
+    if (s.slug === "giai-tich") {
+      var extraGT = document.createElement("div");
+      extraGT.className = "exam-below";
+      extraGT.style.marginTop = "10px";
+      var gtBtn = document.createElement("button");
+      gtBtn.type = "button";
+      gtBtn.className = "ck-btn ghost";
+      gtBtn.style.width = "100%";
+      gtBtn.textContent = "Hướng dẫn giải trắc nghiệm bằng máy tính Casio fx-580VN-X";
+      gtBtn.addEventListener("click", function () {
+        showCasioGuideGiaiTich(s);
+      });
+      extraGT.appendChild(gtBtn);
+      mbody.appendChild(extraGT);
+    }
     showModal();
     focusFirst(".opt:not([disabled])");
   }
@@ -1772,6 +2079,42 @@ $("copyBtn").addEventListener("click", async () => {
           '<div class="seg" style="flex-direction:column;align-items:stretch;gap:6px;">' +
             casioFiles.map(function (f, idx) {
               return '<a class="opt" href="' + CK.url(f.u) + '" target="_blank" rel="noopener" style="width:100%;justify-content:flex-start;text-align:left;flex-direction:row;gap:10px;">' +
+                '<span style="flex:none;font:700 11px/1 var(--font-mono);opacity:.6;">' + (idx + 1) + '</span>' +
+                '<span style="flex:1;min-width:0;">' + f.t + '</span>' +
+                '<span style="flex:none;opacity:.6;">↗</span>' +
+              '</a>';
+            }).join("") +
+          '</div>' +
+      '</section>' +
+      '<div class="exam-below"><a class="ck-btn ghost" href="' + CK.url("lich-su-lam-bai.html") + '">Xem lịch sử làm bài</a></div>';
+
+    var x = mbody.querySelector("[data-exam-close]");
+    if (x) x.addEventListener("click", closeExam);
+    var bk = mbody.querySelector("[data-exam-back]");
+    if (bk) bk.addEventListener("click", function () { showPicker(s); });
+  }
+
+  /* Hướng dẫn Casio cho GIẢI TÍCH — video YouTube theo từng chương. */
+  function showCasioGuideGiaiTich(s) {
+    var closeSvg = CK.svg("M6 6l12 12M18 6 6 18");
+    var backSvg = CK.svg("M14.4 6 8.4 12l6 6");
+    var casioVideos = [
+      { u: "https://youtu.be/SWBfuuOfSm4?si=PbirdERbDJZF6kyg", t: "Chương 1 — Sử dụng máy tính fx-580 để tính Giới hạn và liên tục" },
+      { u: "https://youtu.be/NyeGm6b1Cxo?si=UVemRl0iT8vEgZL_", t: "Chương 2 — Dùng máy tính fx-580 tính Đạo hàm và vi phân" },
+      { u: "https://youtu.be/T1Zr29XTbcU?si=gWoO0DAzCz1eG8Q-", t: "Chương 3 — Sử dụng máy tính fx-580 tính Tích phân" }
+    ];
+    mbody.innerHTML =
+      '<section class="exam glass g2" data-exam-custom data-slug="' + s.slug + '">' +
+        '<button class="exam-back ck-icon-btn" type="button" data-exam-back aria-label="Quay lại">' + backSvg + '</button>' +
+        '<button class="exam-close ck-icon-btn" type="button" data-exam-close aria-label="Đóng">' + closeSvg + '</button>' +
+        '<h3 class="exam-title" id="examTitle">' + s.name + '</h3>' +
+        '<span class="ck-pill light exam-part">Hướng dẫn giải trắc nghiệm bằng máy tính Casio fx-580VN-X</span>' +
+        '<p class="exam-lead">Chọn video hướng dẫn theo chương.</p>' +
+        '<div class="exam-parts">' +
+          '<span class="pl">Video</span>' +
+          '<div class="seg" style="flex-direction:column;align-items:stretch;gap:6px;">' +
+            casioVideos.map(function (f, idx) {
+              return '<a class="opt" href="' + f.u + '" target="_blank" rel="noopener" style="width:100%;justify-content:flex-start;text-align:left;flex-direction:row;gap:10px;">' +
                 '<span style="flex:none;font:700 11px/1 var(--font-mono);opacity:.6;">' + (idx + 1) + '</span>' +
                 '<span style="flex:1;min-width:0;">' + f.t + '</span>' +
                 '<span style="flex:none;opacity:.6;">↗</span>' +
@@ -1862,15 +2205,40 @@ $("copyBtn").addEventListener("click", async () => {
   var finePointer = window.matchMedia &&
     window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 
-  /* ---------- 1. Thanh tiến trình đọc trang ---------- */
+  /* ---------- 1. Thanh tiến trình đọc trang + parallax theo cuộn ---------- */
   var progress = document.getElementById("scrollProgress");
+  var heroEl = document.querySelector(".hero");
+  var ambientEl = document.querySelector(".ambient");
   var progressTick = false;
+  var heroLimit = 0, lastSy = "", lastScr = "";
+  function updateHeroLimit() {
+    heroLimit = heroEl ? heroEl.offsetTop + heroEl.offsetHeight + 80 : 0;
+  }
+  updateHeroLimit();
+  window.addEventListener("resize", updateHeroLimit);
   function paintProgress() {
     progressTick = false;
     if (!progress) return;
     var doc = document.documentElement;
     var max = doc.scrollHeight - doc.clientHeight;
-    progress.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + "%";
+    /* scaleX thay vì width%: không kích hoạt layout mỗi frame cuộn. */
+    progress.style.transform = "scaleX(" + (max > 0 ? (doc.scrollTop / max) : 0) + ")";
+    /* Parallax khi cuộn: ảnh nền hero trượt xuống chậm (tối đa 18px,
+       khung đã phóng 1.14x nên không lộ mép), lớp môi trường cố định
+       trượt chậm hơn nữa. Chỉ còn cập nhật khi hero sắp ra khỏi màn
+       hình và giá trị thực sự đổi (làm tròn nửa px) để đỡ việc tính
+       lại style/transform của ảnh lớn mỗi frame. */
+    if (!reduceMotion) {
+      var st = doc.scrollTop || window.scrollY || 0;
+      if (heroEl && st < heroLimit) {
+        var sy = (Math.round(Math.min(st * 0.10, 18) * 2) / 2).toFixed(1) + "px";
+        if (sy !== lastSy) { lastSy = sy; heroEl.style.setProperty("--sy", sy); }
+      }
+      if (ambientEl) {
+        var scr = (Math.round(Math.min(st * 0.05, 36) * 2) / 2).toFixed(1) + "px";
+        if (scr !== lastScr) { lastScr = scr; ambientEl.style.setProperty("--scr", scr); }
+      }
+    }
   }
   function onScrollProgress() {
     if (progressTick) return;
@@ -1974,6 +2342,13 @@ $("copyBtn").addEventListener("click", async () => {
     el.classList.add("rv");
     revealIO.observe(el);
   }
+  /* Hiện thẳng, không chạy hiệu ứng — dùng cho các lần dựng lại danh
+     sách sau lần đầu (lọc nhóm/tìm kiếm) để gõ tới đâu hiện tới đó. */
+  function revealNow(el) {
+    if (!el || el.getAttribute("data-rv") === "1") return;
+    el.setAttribute("data-rv", "1");
+    el.classList.add("in");
+  }
 
   function bindCats() {
     Array.prototype.forEach.call(document.querySelectorAll(".cat"), function (cat) {
@@ -1993,14 +2368,16 @@ $("copyBtn").addEventListener("click", async () => {
     "#lb .filter"
   ].forEach(function (sel) { bindReveal(document.querySelector(sel)); });
 
+  var catsSeen = false;
   bindCats();
+  catsSeen = true;
 
   var catsHost = document.getElementById("cats");
   if (catsHost && "MutationObserver" in window) {
     var mo = new MutationObserver(function (records) {
-      /* Bỏ theo dõi các thẻ vừa bị xoá để bộ lọc không tích rác theo thời gian. */
-      if (revealIO) {
-        records.forEach(function (rec) {
+      records.forEach(function (rec) {
+        /* Bỏ theo dõi các thẻ vừa bị xoá để bộ lọc không tích rác theo thời gian. */
+        if (revealIO) {
           Array.prototype.forEach.call(rec.removedNodes, function (node) {
             if (!node || node.nodeType !== 1) return;
             if (node.matches(".cat,.subj")) revealIO.unobserve(node);
@@ -2008,44 +2385,148 @@ $("copyBtn").addEventListener("click", async () => {
               revealIO.unobserve(el);
             });
           });
+        }
+        /* Chỉ gắn reveal cho thẻ mới thêm thay vì quét lại toàn bộ danh
+           sách mỗi lần lọc. Sau lần dựng đầu, thẻ mới hiện thẳng. */
+        Array.prototype.forEach.call(rec.addedNodes, function (node) {
+          if (!node || node.nodeType !== 1 || !node.matches) return;
+          if (node.matches(".cat")) {
+            if (catsSeen) revealNow(node); else bindReveal(node);
+            Array.prototype.forEach.call(node.querySelectorAll(".subj"), function (card, i) {
+              if (catsSeen) revealNow(card); else bindReveal(card, Math.min(i, 8) * 45);
+            });
+          } else if (node.matches(".subj")) {
+            if (catsSeen) revealNow(node); else bindReveal(node);
+          }
         });
-      }
-      bindCats();
+      });
     });
     mo.observe(catsHost, { childList: true });
   }
 
-  /* ---------- 4. Đèn rọi theo con trỏ trên thẻ môn ---------- */
-  if (finePointer) {
+  /* ---------- 4. Đèn rọi + nghiêng 3D theo con trỏ trên thẻ môn ----------
+     Gộp nhiều sự kiện pointermove vào một lần cập nhật mỗi frame (rAF)
+     và đo kích thước thẻ một lần khi bắt đầu hover (đo lại khi cuộn):
+     bản cũ đo getBoundingClientRect + ghi 6 biến ở mỗi sự kiện chuột. */
+  if (finePointer && !reduceMotion) {
+    var tiltCard = null, tiltRect = null, tiltX = 0, tiltY = 0, tiltRaf = 0;
+    function resetTilt(card) {
+      if (!card) return;
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+      card.style.setProperty("--tnx", "0");
+      card.style.setProperty("--tny", "0");
+    }
+    function paintTilt() {
+      tiltRaf = 0;
+      if (!tiltCard) return;
+      if (!tiltRect) tiltRect = tiltCard.getBoundingClientRect();
+      var r = tiltRect;
+      if (!r.width || !r.height) { tiltRect = null; return; }
+      var fx = (tiltX - r.left) / r.width;
+      var fy = (tiltY - r.top) / r.height;
+      tiltCard.style.setProperty("--mx", (tiltX - r.left).toFixed(1) + "px");
+      tiltCard.style.setProperty("--my", (tiltY - r.top).toFixed(1) + "px");
+      /* Nghiêng tối đa ±3.5 độ; --tnx/--tny (-1..1) để bóng đổ lệch
+         ngược hướng con trỏ trong CSS của .subj:hover. */
+      tiltCard.style.setProperty("--rx", ((0.5 - fy) * 7).toFixed(2) + "deg");
+      tiltCard.style.setProperty("--ry", ((fx - 0.5) * 7).toFixed(2) + "deg");
+      tiltCard.style.setProperty("--tnx", ((fx - 0.5) * 2).toFixed(2));
+      tiltCard.style.setProperty("--tny", ((fy - 0.5) * 2).toFixed(2));
+    }
     document.addEventListener("pointermove", function (e) {
       var card = e.target && e.target.closest ? e.target.closest(".subj") : null;
+      if (card !== tiltCard) {
+        resetTilt(tiltCard);
+        tiltCard = card;
+        tiltRect = null;
+      }
       if (!card) return;
-      var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
-      card.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+      tiltX = e.clientX; tiltY = e.clientY;
+      if (!tiltRaf) tiltRaf = window.requestAnimationFrame(paintTilt);
     }, { passive: true });
+    document.addEventListener("pointerout", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".subj") : null;
+      if (!card) return;
+      if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+      resetTilt(card);
+      if (tiltCard === card) { tiltCard = null; tiltRect = null; }
+    });
+    /* Cuộn khi đang hover làm kích thước đã đo sai vị trí: đo lại ở frame sau. */
+    window.addEventListener("scroll", function () { tiltRect = null; }, { passive: true });
   }
 
-  /* ---------- 5. Parallax nhẹ cho lớp trang trí hero ---------- */
+  /* ---------- 5. Parallax + nghiêng 3D cho hero ----------
+     Mỗi lớp lệch một tốc độ theo --px/--py (CSS quy định): ảnh nền
+     ngược hướng và chậm nhất, chữ/logo cùng hướng và nhanh hơn.
+     Thêm vệt sáng theo chuột (--mx/--my) và độ nghiêng rất nhẹ
+     (--hrx/--hry tối đa khoảng 1.4 độ) cho cả khối hero.
+     Giá trị đích đi theo chuột, giá trị hiển thị nội suy dần (lerp)
+     trong một vòng rAF duy nhất và dừng khi đã đuổi kịp — thay cho
+     transition CSS liên tục đuổi theo biến bị đổi mỗi frame. */
   var hero = document.querySelector(".hero");
   if (hero && finePointer && !reduceMotion) {
-    var raf = 0, px = 0, py = 0;
+    var raf = 0, hovering = false;
+    var tPx = 0, tPy = 0, tMx = 50, tMy = 50, tRx = 0, tRy = 0, tSc = 1.14;
+    var cPx = 0, cPy = 0, cRx = 0, cRy = 0, cSc = 1.14;
+    function heroFrame() {
+      raf = 0;
+      var dPx = tPx - cPx, dPy = tPy - cPy, dRx = tRx - cRx, dRy = tRy - cRy, dSc = tSc - cSc;
+      cPx += dPx * 0.14; cPy += dPy * 0.14;
+      cRx += dRx * 0.14; cRy += dRy * 0.14; cSc += dSc * 0.14;
+      hero.style.setProperty("--px", cPx.toFixed(2));
+      hero.style.setProperty("--py", cPy.toFixed(2));
+      /* Vệt sáng đi thẳng theo chuột, không nội suy cho khỏi trễ. */
+      hero.style.setProperty("--mx", tMx.toFixed(1) + "%");
+      hero.style.setProperty("--my", tMy.toFixed(1) + "%");
+      hero.style.setProperty("--hrx", cRx.toFixed(2) + "deg");
+      hero.style.setProperty("--hry", cRy.toFixed(2) + "deg");
+      hero.style.setProperty("--hs", cSc.toFixed(3));
+      if (hovering || Math.abs(dPx) > 0.02 || Math.abs(dPy) > 0.02 ||
+          Math.abs(dRx) > 0.005 || Math.abs(dRy) > 0.005 || Math.abs(dSc) > 0.0005) {
+        raf = window.requestAnimationFrame(heroFrame);
+      }
+    }
+    function kickHero() { if (!raf) raf = window.requestAnimationFrame(heroFrame); }
     hero.addEventListener("pointermove", function (e) {
       var r = hero.getBoundingClientRect();
-      px = ((e.clientX - r.left) / r.width - 0.5) * 18;
-      py = ((e.clientY - r.top) / r.height - 0.5) * 14;
-      if (raf) return;
-      raf = window.requestAnimationFrame(function () {
-        raf = 0;
-        hero.style.setProperty("--px", px.toFixed(2));
-        hero.style.setProperty("--py", py.toFixed(2));
-      });
+      if (!r.width || !r.height) return;
+      var fx = (e.clientX - r.left) / r.width;
+      var fy = (e.clientY - r.top) / r.height;
+      tPx = (fx - 0.5) * 18;
+      tPy = (fy - 0.5) * 14;
+      tMx = fx * 100;
+      tMy = fy * 100;
+      tRx = (0.5 - fy) * 2.4;
+      tRy = (fx - 0.5) * 2.8;
+      tSc = 1.18;
+      hovering = true;
+      kickHero();
     }, { passive: true });
     hero.addEventListener("pointerleave", function () {
-      hero.style.setProperty("--px", "0");
-      hero.style.setProperty("--py", "0");
+      hovering = false;
+      tPx = 0; tPy = 0; tMx = 50; tMy = 50; tRx = 0; tRy = 0; tSc = 1.14;
+      kickHero();
     });
   }
+
+  /* ---------- 6. Dừng hiệu ứng trang trí ngoài màn hình / tab ẩn ----------
+     Hero cuộn khỏi vùng nhìn thì tạm dừng blob/bánh răng/vệt sáng;
+     tab ẩn thì dừng thêm vệt sáng của khối thời gian biểu. CSS ở mục
+     “NÂNG CẤP ĐỘ MƯỢT” trong <style> lo phần khai báo. */
+  if (heroEl && "IntersectionObserver" in window) {
+    var heroFxIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        heroEl.setAttribute("data-fx", entry.isIntersecting ? "on" : "off");
+      });
+    }, { rootMargin: "80px" });
+    heroFxIO.observe(heroEl);
+  }
+  function paintVisibility() {
+    document.body.classList.toggle("page-hidden", document.hidden);
+  }
+  document.addEventListener("visibilitychange", paintVisibility);
+  paintVisibility();
 })();
 </script>
 </body>

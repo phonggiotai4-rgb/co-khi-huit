@@ -22,8 +22,10 @@
   --b20:rgba(3,78,162,.20); --b25:rgba(3,78,162,.25);
   --danger:#B4453C; --danger-deep:#8E3329; --danger-solid:#B4453C;
 
-  /* thang điểm — đơn sắc brand (đúng chuẩn dataviz cho dữ liệu thứ tự) */
-  --gA:#034EA2; --gB:#2A63A8; --gC:#4174AE; --gD:#C3D2E3; --gF:#B4453C;
+  /* thang điểm — nâng cấp đồ họa: mỗi mức một màu dễ quét mắt (phá đơn sắc cũ) */
+  --gA:#059669; --gB:#0284C7; --gC:#D97706; --gD:#EA580C; --gF:#DC2626;
+  --violet:#7C3AED; --cyan:#0891B2; --teal:#0D9488; --pink:#DB2777; --amber:#D97706;
+  --k1:#7C3AED; --k2:#0891B2; --k3:#059669; --k4:#B45309; --k5:#DB2777;
 
   --white:#fff; --off:#F7F8FA; --g100:#E8EAEF; --bg:#E8EAEF;
   --g300:#C9CED8; --g400:#8B94A3; --g600:#4B5563;
@@ -59,7 +61,7 @@
     --faint:rgba(255,255,255,.34); --bg:#0B1220;
     --b06:rgba(111,168,232,.08); --b10:rgba(111,168,232,.14);
     --b20:rgba(111,168,232,.26); --b25:rgba(111,168,232,.30);
-    --gA:#6FA8E8; --gB:#5C92CE; --gC:#8FB6DE; --gD:#2A3A55; --gF:#D9705F;
+    --gA:#34D399; --gB:#38BDF8; --gC:#FBBF24; --gD:#FB923C; --gF:#F87171;
     --danger:#D9705F; --danger-deep:#B4453C;
     --sh-xs:0 1px 2px rgba(0,0,0,.30);
     --sh-sm:0 1px 2px rgba(0,0,0,.30),0 4px 12px rgba(0,0,0,.28);
@@ -281,18 +283,18 @@ td.brand{font-family:var(--mono);font-weight:700;color:var(--strong)}
 .gr-A{background:var(--gA);color:#fff}
 .gr-B{background:var(--gB);color:#fff}
 .gr-C{background:var(--gC);color:#fff}
-.gr-D{background:var(--gD);color:var(--brand-deep)}
+.gr-D{background:var(--gD);color:#fff}
 .gr-F{background:var(--gF);color:#fff}
-:root[data-theme="dark"] .gr-D{color:#DCE8F6}
 :root[data-theme="dark"] .gr-A,
 :root[data-theme="dark"] .gr-B,
 :root[data-theme="dark"] .gr-C,
+:root[data-theme="dark"] .gr-D,
 :root[data-theme="dark"] .gr-F{color:#0B1220}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .gr-D{color:#DCE8F6}
   :root:not([data-theme="light"]) .gr-A,
   :root:not([data-theme="light"]) .gr-B,
   :root:not([data-theme="light"]) .gr-C,
+  :root:not([data-theme="light"]) .gr-D,
   :root:not([data-theme="light"]) .gr-F{color:#0B1220}
 }
 
@@ -313,8 +315,8 @@ td.brand{font-family:var(--mono);font-weight:700;color:var(--strong)}
 .scale-card .rg{font-family:var(--mono);font-size:11px;color:var(--muted)}
 .scale-card .v{font-size:11.5px;font-weight:700;color:var(--text);margin-top:5px}
 .ltr-A{color:var(--gA)} .ltr-B{color:var(--gB)} .ltr-C{color:var(--gC)}
-.ltr-D{color:var(--g600)} .ltr-F{color:var(--gF)}
-:root[data-theme="dark"] .ltr-D{color:var(--muted)}
+.ltr-D{color:var(--gD)} .ltr-F{color:var(--gF)}
+:root[data-theme="dark"] .ltr-D{color:var(--gD)}
 
 /* toast §4.10 */
 .toasts{position:fixed;top:calc(var(--ck-nav-h,86px) + var(--ck-bar-h,0px) + 12px);right:22px;z-index:60;display:flex;flex-direction:column;gap:10px;
@@ -352,13 +354,488 @@ footer p + p{margin-top:4px}
   .r-3{grid-template-columns:1fr}
   .toasts{left:14px;right:14px;top:calc(var(--ck-nav-h,86px) + var(--ck-bar-h,0px) + 10px);width:auto}
 }
+/* ============================================================
+   NÂNG CẤP ĐỒ HỌA RIÊNG TRANG NÀY — aurora đa màu + trực quan hoá
+   Chủ đích phá chuẩn "1 màu nhấn" của design.md theo yêu cầu,
+   nhưng chỉ áp ở file này (selector mạnh hơn app.css nên không
+   ảnh hưởng các trang khác).
+   ============================================================ */
+:root[data-theme="dark"]{--gA:#34D399;--gB:#38BDF8;--gC:#FBBF24;--gD:#FB923C;--gF:#F87171;--k1:#A78BFA;--k2:#22D3EE;--k3:#34D399;--k4:#FBBF24;--k5:#F472B6}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--k1:#A78BFA;--k2:#22D3EE;--k3:#34D399;--k4:#FBBF24;--k5:#F472B6}
+}
+::selection{background:var(--violet)}
+
+/* nền aurora nhiều màu, trôi chậm */
+body[data-depth="1"]::before{
+  inset:-6%;
+  filter:blur(70px);
+  background:
+    radial-gradient(50% 42% at 10% 6%, rgba(var(--pal-a),.38), transparent 70%),
+    radial-gradient(46% 42% at 92% 12%, rgba(var(--pal-b),.34), transparent 70%),
+    radial-gradient(48% 44% at 86% 86%, rgba(var(--pal-c),.24), transparent 70%),
+    radial-gradient(44% 40% at 8% 90%, rgba(var(--pal-d),.22), transparent 70%),
+    radial-gradient(42% 36% at 50% 46%, rgba(var(--pal-e),.16), transparent 70%),
+    linear-gradient(155deg,#F7F8FA,#E4E7ED);
+  animation:auroraDrift 26s ease-in-out infinite alternate;
+}
+@keyframes auroraDrift{from{transform:translate3d(-2%,-1%,0) scale(1.02)}to{transform:translate3d(2%,2%,0) scale(1.09)}}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) body[data-depth="1"]::before{
+    background:
+      radial-gradient(50% 42% at 10% 6%, rgba(var(--pal-a),.42), transparent 70%),
+      radial-gradient(46% 42% at 92% 12%, rgba(var(--pal-b),.36), transparent 70%),
+      radial-gradient(48% 44% at 86% 86%, rgba(var(--pal-c),.28), transparent 70%),
+      radial-gradient(44% 40% at 8% 90%, rgba(var(--pal-d),.20), transparent 70%),
+      linear-gradient(155deg,#0B1220,#060A14);
+  }
+}
+:root[data-theme="dark"] body[data-depth="1"]::before{
+  background:
+    radial-gradient(50% 42% at 10% 6%, rgba(var(--pal-a),.42), transparent 70%),
+    radial-gradient(46% 42% at 92% 12%, rgba(var(--pal-b),.36), transparent 70%),
+    radial-gradient(48% 44% at 86% 86%, rgba(var(--pal-c),.28), transparent 70%),
+    radial-gradient(44% 40% at 8% 90%, rgba(var(--pal-d),.20), transparent 70%),
+    linear-gradient(155deg,#0B1220,#060A14);
+}
+@media (max-width:768px){body[data-depth="1"]::before{animation:none;filter:blur(48px)}}
+
+/* kính bão hoà màu mạnh hơn để bắt màu nền */
+.wrap .glass,.topbar.glass{
+  backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);
+  box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 rgba(124,58,237,.05),
+    0 2px 4px rgba(3,78,162,.05),0 12px 32px rgba(124,58,237,.12),0 8px 24px rgba(8,145,178,.10);
+}
+@media (max-width:768px){.wrap .glass,.topbar.glass{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* dải trên của card: mỗi vùng một gradient riêng */
+.wrap section.card{overflow:hidden}
+.wrap section.card::before{content:"";position:absolute;top:0;left:22px;right:22px;height:4px;border-radius:0 0 999px 999px;
+  background:linear-gradient(90deg,var(--violet),var(--cyan),var(--pink),var(--amber))}
+main.cols>section:first-child::before,main.cols>section:last-child::before{background:linear-gradient(90deg,var(--brand),var(--brand-deep))}
+.logo{background:linear-gradient(135deg,var(--violet),var(--brand-solid) 55%,var(--cyan));background-size:170% 170%;background-position:0% 50%;transition:background-position .45s var(--ease)}
+.logo:hover{background-position:95% 50%}
+.wrap>section.card:last-of-type .ico-tile{background:linear-gradient(135deg,var(--pink),var(--amber));color:#fff;box-shadow:0 6px 16px rgba(219,39,119,.30),inset 0 1px 0 rgba(255,255,255,.35)}
+
+/* nút + ô nhập */
+.btn-primary{background-image:linear-gradient(120deg,var(--violet),var(--brand-solid) 45%,var(--cyan));background-size:180% 180%;background-position:0% 50%}
+.btn-primary:hover{background-image:linear-gradient(120deg,var(--violet),var(--brand-solid) 45%,var(--cyan));background-position:95% 50%}
+.btn-glass{border-color:rgba(124,58,237,.35)}
+.btn-glass:hover{background:rgba(124,58,237,.10)}
+.input:focus,.select:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,.20),0 0 0 6px rgba(8,145,178,.10)}
+.gpa-badge strong{background:linear-gradient(90deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* KPI: thanh màu bên trái + số mỗi ô một màu */
+.kpis .kpi{position:relative;overflow:hidden}
+.kpis .kpi::before{content:"";position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--k1)}
+.kpis .kpi:nth-child(2)::before{background:var(--k2)}
+.kpis .kpi:nth-child(3)::before{background:var(--k3)}
+.kpis .kpi:nth-child(4)::before{background:var(--k4)}
+.kpis .kpi:nth-child(5)::before{background:var(--k5)}
+.kpis .kpi:nth-child(1) .v{color:var(--k1)}
+.kpis .kpi:nth-child(2) .v{color:var(--k2)}
+.kpis .kpi:nth-child(3) .v{color:var(--k3)}
+.kpis .kpi:nth-child(4) .v{color:var(--k4)}
+.kpis .kpi:nth-child(5) .v{color:var(--k5)}
+
+/* vòng GPA */
+.gpa-ring{position:relative;width:92px;height:92px;margin:8px auto 4px}
+.gpa-ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.gpa-ring-track{fill:none;stroke:var(--brand);opacity:.14;stroke-width:9}
+.gpa-ring-fg{fill:none;stroke:url(#gpaGrad);stroke-width:9;stroke-linecap:round;stroke-dasharray:251.33;stroke-dashoffset:251.33;transition:stroke-dashoffset .7s var(--ease)}
+.gpa-ring-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gpa-ring-center .v{margin:0;font-size:22px}
+.gpa-next{font-size:11px;font-weight:600;color:var(--muted);min-height:1.3em;margin-top:2px}
+
+/* thanh tỉ lệ quá trình / thi */
+.weightbar{display:flex;height:24px;border-radius:999px;overflow:hidden;margin:14px 0 6px;box-shadow:inset 0 1px 3px rgba(3,78,162,.18)}
+.weightbar>span{display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;transition:width .45s var(--ease)}
+.wb-q{background:linear-gradient(90deg,var(--violet),var(--brand));width:50%}
+.wb-t{background:linear-gradient(90deg,var(--cyan),var(--teal));width:50%}
+.weightbar-lbl{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--muted)}
+
+/* thanh thang điểm 0–10 với mốc F/D/C/B/A */
+.scorebar{margin-top:16px}
+.scorebar-bar{position:relative}
+.scorebar-track{display:flex;height:22px;border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(3,78,162,.18)}
+.seg{display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:700;color:#fff}
+.seg-f{background:var(--gF)} .seg-d{background:var(--gD)} .seg-c{background:var(--gC)} .seg-b{background:var(--gB)} .seg-a{background:var(--gA)}
+:root[data-theme="dark"] .seg{color:#0B1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg{color:#0B1220}}
+.scorebar-marker{position:absolute;top:-4px;bottom:-4px;left:0;width:3px;margin-left:-1.5px;border-radius:999px;background:var(--strong);
+  box-shadow:0 0 0 2px rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.28);transition:left .65s var(--ease)}
+.scorebar-marker::after{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;
+  background:var(--strong);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.scorebar-scale{position:relative;height:14px;margin-top:6px;font-family:var(--mono);font-size:10px;font-weight:500;color:var(--muted)}
+.scorebar-scale span{position:absolute;transform:translateX(-50%)}
+.scorebar-scale span:first-child{transform:none}
+.scorebar-scale span:last-child{transform:translateX(-100%)}
+.res-sure .scorebar-scale,.res-no .scorebar-scale{color:inherit;opacity:.9}
+
+/* hộp kết quả + trạng thái */
+#p1-result{background:linear-gradient(135deg,rgba(124,58,237,.10),rgba(8,145,178,.10));border-color:rgba(124,58,237,.28)}
+.result.res-sure{background:linear-gradient(120deg,var(--violet),var(--brand-solid))}
+.result.res-no{background:linear-gradient(120deg,#DC2626,var(--pink))}
+.toast-success{background:linear-gradient(120deg,var(--violet),var(--brand-solid))}
+
+/* bảng + thẻ thang điểm */
+thead th{background:linear-gradient(90deg,rgba(124,58,237,.14),rgba(8,145,178,.14))}
+tbody tr.row-new{animation:rowFlash 1.8s var(--ease)}
+@keyframes rowFlash{0%{background:rgba(124,58,237,.30)}60%{background:rgba(8,145,178,.16)}100%{background:transparent}}
+.scale-card{border-top:3px solid var(--gB)}
+.scale .scale-card:nth-child(1){border-top-color:var(--gA)}
+.scale .scale-card:nth-child(4),.scale .scale-card:nth-child(5){border-top-color:var(--gC)}
+.scale .scale-card:nth-child(6),.scale .scale-card:nth-child(7){border-top-color:var(--gD)}
+.scale .scale-card:nth-child(8){border-top-color:var(--gF)}
+.scale-card:hover{box-shadow:var(--sh-md)}
+
+/* ============================================================
+   ĐỢT 2 — slider/stepper, sửa inline, phân bố, kế hoạch GPA,
+   đổi tông màu + confetti (chỉ trang này)
+   ============================================================ */
+/* tông màu: chỉ thay biến, nền aurora ở trên đọc theo --pal-* */
+:root{--pal-a:124,58,237;--pal-b:8,145,178;--pal-c:219,39,119;--pal-d:217,119,6;--pal-e:3,78,162}
+body[data-palette="ocean"]{--pal-a:2,132,199;--pal-b:13,148,136;--pal-c:37,99,235;--pal-d:5,150,105;--pal-e:3,78,162;--violet:#0284C7;--cyan:#0D9488;--pink:#2563EB;--teal:#059669;--amber:#0284C7}
+body[data-palette="sunset"]{--pal-a:234,88,12;--pal-b:219,39,119;--pal-c:220,38,38;--pal-d:217,119,6;--pal-e:234,88,12;--violet:#EA580C;--cyan:#DB2777;--pink:#DC2626;--teal:#F59E0B;--amber:#D97706}
+body[data-palette="neon"]{--pal-a:132,204,22;--pal-b:217,70,239;--pal-c:8,145,178;--pal-d:124,58,237;--pal-e:217,70,239;--violet:#65A30D;--cyan:#C026D3;--pink:#0891B2;--teal:#7C3AED;--amber:#65A30D}
+.pal-switch{display:flex;align-items:center;gap:6px;flex:none}
+.pal-btn{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.85);cursor:pointer;padding:0;box-shadow:var(--sh-xs);transition:transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease)}
+.pal-btn:hover{transform:scale(1.18)}
+.pal-btn.active{box-shadow:0 0 0 2px var(--strong),var(--sh-sm);transform:scale(1.1)}
+.pal-aurora{background:linear-gradient(135deg,#7C3AED,#0891B2)}
+.pal-ocean{background:linear-gradient(135deg,#0284C7,#0D9488)}
+.pal-sunset{background:linear-gradient(135deg,#EA580C,#DB2777)}
+.pal-neon{background:linear-gradient(135deg,#84CC16,#D946EF)}
+@media (max-width:640px){.pal-btn{width:22px;height:22px}.pal-switch{gap:4px}.gpa-badge svg{display:none}.gpa-badge{padding:6px 9px}}
+
+/* slider trọng số + slider kế hoạch */
+.weight-slider{margin:0 0 16px}
+.weight-slider>span,.plan-field-lbl{display:block;font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:7px}
+.range-input{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer;margin:0}
+.range-input::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:inset 0 1px 3px rgba(3,78,162,.25)}
+.range-input::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+.range-input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;border:3px solid var(--violet);box-shadow:0 3px 10px rgba(124,58,237,.40);transition:transform var(--fast) var(--ease)}
+.range-input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--violet);box-shadow:0 3px 10px rgba(124,58,237,.40)}
+.range-input:active::-webkit-slider-thumb{transform:scale(1.2)}
+.range-lbl{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px}
+
+/* nút tăng/giảm */
+.stepper-wrap{display:flex;gap:8px;align-items:stretch}
+.stepper-wrap .input{flex:1;min-width:0}
+.step-btn{width:44px;flex:none;border-radius:var(--r-sm);border:1px solid var(--b25);background:var(--fill-weak);color:var(--strong);cursor:pointer;display:grid;place-items:center;box-shadow:var(--sh-xs);transition:all var(--fast) var(--ease)}
+.step-btn svg{width:16px;height:16px}
+.step-btn:hover{background:linear-gradient(135deg,var(--violet),var(--cyan));color:#fff;border-color:transparent}
+.step-btn:active{transform:scale(.94)}
+
+/* sửa inline trong bảng */
+.edit-input{min-height:36px!important;padding:7px 9px!important;font-size:13px;border-radius:9px}
+td .edit-input.name{min-width:130px}
+tr.editing{background:rgba(124,58,237,.08)}
+.row-actions{display:flex;gap:8px;justify-content:flex-end}
+.icon-btn.ok{background:linear-gradient(135deg,var(--violet),var(--cyan));color:#fff;border-color:transparent}
+.icon-btn.ok:hover{color:#fff;background:linear-gradient(135deg,var(--cyan),var(--teal))}
+
+/* phân bố điểm chữ */
+.dist{margin-top:20px;padding:16px 18px;border-radius:var(--r-md);background:var(--b06);border:1px solid var(--line)}
+.dist-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.dist-head h3{margin:0;font-size:13px;font-weight:800;color:var(--strong);letter-spacing:.02em}
+.dist-head span{font-size:11.5px;color:var(--muted);font-weight:600}
+.dist-bar{display:flex;height:26px;border-radius:999px;overflow:hidden;background:var(--fill-weak);box-shadow:inset 0 1px 3px rgba(3,78,162,.15)}
+.dist-seg{display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;min-width:0;overflow:hidden;transition:width .6s var(--ease)}
+:root[data-theme="dark"] .dist-seg{color:#0B1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dist-seg{color:#0B1220}}
+.dist-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12px;font-weight:600;color:var(--text)}
+.dist-legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.dist-insight{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.dist-insight strong{color:var(--strong)}
+
+/* kế hoạch GPA mục tiêu */
+.plan-card .ico-tile{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#fff;box-shadow:0 6px 16px rgba(8,145,178,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.plan-grid{display:grid;gap:16px}
+@media (min-width:760px){.plan-grid{grid-template-columns:1fr 1fr}}
+.plan-target-out{font-family:var(--mono);font-weight:700;color:var(--strong)}
+.plan-bar{height:14px;border-radius:999px;background:var(--fill-weak);overflow:hidden;box-shadow:inset 0 1px 3px rgba(3,78,162,.18);margin-top:14px}
+.plan-bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--cyan),var(--pink));transition:width .6s var(--ease)}
+.plan-bar-lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:5px}
+#plan-msg{margin:12px 0 0;font-size:13.5px;line-height:1.6}
+#plan-msg strong{font-family:var(--mono)}
+.res-sure .big,.res-no .big{color:#fff}
+.res-sure #plan-msg strong,.res-no #plan-msg strong{color:#fff}
+
+/* toast hoàn tác + confetti */
+.toast-undo{background:linear-gradient(120deg,var(--violet),var(--brand-solid));color:#fff}
+.toast-undo button{margin-left:auto;flex:none;background:#fff;color:var(--violet);border:0;border-radius:999px;padding:6px 13px;font:700 12px var(--font);cursor:pointer;transition:transform var(--fast) var(--ease)}
+.toast-undo button:hover{transform:scale(1.06)}
+canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+
+/* bố cục đợt 3b: một cột gọn — form → tổng quan → kế hoạch → bảng môn → thang điểm */
+.wrap{gap:20px;padding-top:16px}
+.card{padding:22px}
+.card-head{margin-bottom:16px}
+.summary-card .kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.summary-card .kpi{padding:12px 10px}
+.summary-card .gpa-ring{width:64px;height:64px;margin:4px auto 2px}
+.summary-card .gpa-ring-center .v{font-size:17px}
+.summary-card .gpa-next{font-size:10.5px;margin-top:2px}
+.summary-card .dist{margin-top:14px;padding:12px 14px}
+.summary-card .dist-bar{height:20px}
+.summary-card .dist-legend{margin-top:8px}
+.plan-card .result{margin-top:16px;padding:14px 16px}
+.plan-card .plan-grid{gap:14px}
+.courses-card .tablewrap{margin-top:0}
+.scale-card{padding:12px 8px}
+.scale-block{padding-top:0;padding-bottom:0}
+.scale-summary{display:flex;align-items:center;gap:13px;padding:16px 0;margin:0;cursor:pointer;list-style:none;border-radius:var(--r-md)}
+.scale-summary::-webkit-details-marker{display:none}
+.scale-summary-title{display:flex;flex-direction:column;gap:3px;margin:0;font-size:17px}
+.scale-summary-sub{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+.scale-summary:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.scale-chevron{width:20px;height:20px;flex:none;margin-left:auto;color:var(--muted);transition:transform .25s var(--ease)}
+.scale-block[open] .scale-chevron{transform:rotate(180deg)}
+.scale-block .scale{padding-bottom:20px}
+@media (max-width:900px){
+  .summary-card .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .summary-card .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{padding:18px}
+}
+@media (max-width:720px){
+  .courses-card table{min-width:0}
+  .courses-card thead{display:none}
+  .courses-card tbody tr{display:block;margin:12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--fill-weak)}
+  .courses-card td{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:0;padding:5px 0;text-align:left}
+  .courses-card td::before{content:attr(data-label);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);flex:none}
+  .courses-card td:first-child{font-size:15px}
+  .courses-card td:first-child::before,.courses-card td:last-child::before{display:none}
+  .courses-card td:last-child{justify-content:flex-end;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+  .courses-card td.empty-cell{display:block;text-align:center}
+  .courses-card tr.editing td{display:block}
+  .courses-card tr.editing td::before{display:none}
+  .courses-card tr.editing .edit-input{width:100%}
+  .courses-card tr.editing td:last-child{border-top:0}
+}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-  <link rel="stylesheet" href="../assets/app.css?v=20261017g">
+  <link rel="stylesheet" href="../assets/app.css?v=20261214b">
+<style>
+/* ============================================================
+   BỐ CỤC "MÔN LẺ" THEO MẪU — cột trái cấu hình + mẹo,
+   cột phải mục tiêu điểm thi từng mức. Chỉ trang này.
+   ============================================================ */
+body[data-depth="1"]{
+  --m-card:#fff; --m-br:#E3E9F2; --m-ink:#13263F; --m-sub:#5B6B82; --m-label:#8492A6;
+  --m-track:#EDF1F6; --m-range:#DCE6F2; --m-blue:#0B5ED7;
+  --m-blue-bg:#EEF4FF; --m-blue-br:#D7E6FF; --m-green:#0E9F6E;
+  --m-green-bg:#EAFBF1; --m-green-br:#CDEEDB; --m-nav-active:#EAF1FE;
+  background:#FAFCFE;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) body[data-depth="1"]{
+    --m-card:rgba(255,255,255,.06); --m-br:rgba(255,255,255,.14); --m-ink:#E8F0FA;
+    --m-sub:rgba(255,255,255,.68); --m-label:rgba(255,255,255,.45);
+    --m-track:rgba(255,255,255,.10); --m-range:rgba(255,255,255,.16); --m-blue:#6FA8E8;
+    --m-blue-bg:rgba(111,168,232,.12); --m-blue-br:rgba(111,168,232,.28);
+    --m-green:#34D399; --m-green-bg:rgba(52,211,153,.10); --m-green-br:rgba(52,211,153,.28);
+    --m-nav-active:rgba(111,168,232,.16); background:#0B1220;
+  }
+}
+:root[data-theme="dark"] body[data-depth="1"]{
+  --m-card:rgba(255,255,255,.06); --m-br:rgba(255,255,255,.14); --m-ink:#E8F0FA;
+  --m-sub:rgba(255,255,255,.68); --m-label:rgba(255,255,255,.45);
+  --m-track:rgba(255,255,255,.10); --m-range:rgba(255,255,255,.16); --m-blue:#6FA8E8;
+  --m-blue-bg:rgba(111,168,232,.12); --m-blue-br:rgba(111,168,232,.28);
+  --m-green:#34D399; --m-green-bg:rgba(52,211,153,.10); --m-green-br:rgba(52,211,153,.28);
+  --m-nav-active:rgba(111,168,232,.16); background:#0B1220;
+}
+/* nền gần trắng, chấm mờ rất nhẹ — thay aurora đa màu */
+body[data-depth="1"]::before{
+  inset:0;filter:none;animation:none;
+  background-image:
+    radial-gradient(rgba(3,78,162,.055) 1px,transparent 1.4px),
+    radial-gradient(55% 42% at 50% 0%,rgba(59,130,246,.07),transparent 70%),
+    linear-gradient(180deg,#FCFDFE,#F3F7FB);
+  background-size:26px 26px,100% 100%,100% 100%;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) body[data-depth="1"]::before{
+    background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.4px),linear-gradient(180deg,#0B1220,#0A101D);
+  }
+}
+:root[data-theme="dark"] body[data-depth="1"]::before{
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.4px),linear-gradient(180deg,#0B1220,#0A101D);
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section[id],details[id]{scroll-margin-top:140px}
+
+/* thẻ trắng viền mảnh như mẫu */
+.wrap section.card,.wrap details.card{
+  background:var(--m-card);border:1px solid var(--m-br);border-radius:18px;
+  box-shadow:0 1px 2px rgba(16,42,78,.04),0 10px 30px rgba(16,42,78,.05);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.wrap section.card::before,.wrap details.card::before{display:none}
+.wrap .card-head{gap:9px;align-items:flex-start}
+.wrap .card-head .ico-tile{width:24px;height:24px;background:transparent;box-shadow:none;border-radius:0;color:var(--m-blue)}
+.wrap .card-head .ico-tile svg{width:20px;height:20px}
+.wrap .card-head h2{font-size:16px;font-weight:700;color:var(--m-ink)}
+.wrap .card-head p{font-size:12px;color:var(--m-label)}
+.wrap .btn-primary{background:#0B5ED7;background-image:none;box-shadow:0 6px 18px rgba(11,94,215,.25)}
+.wrap .btn-primary:hover{background:#0A4FB4;background-image:none}
+.wrap .btn-glass{border-color:var(--m-br);color:var(--m-blue);background:var(--m-card)}
+.wrap .input:focus,.wrap .select:focus{border-color:var(--m-blue);box-shadow:0 0 0 3px rgba(11,94,215,.15)}
+.wrap .logo{background:#0B5ED7;border-radius:50%;box-shadow:none}
+.wrap .logo:hover{background:#0B5ED7}
+.wrap .range-input::-webkit-slider-runnable-track{background:var(--m-range)}
+.wrap .range-input::-moz-range-track{background:var(--m-range)}
+.wrap .range-input::-webkit-slider-thumb{border-color:var(--m-blue);box-shadow:0 3px 10px rgba(11,94,215,.35)}
+.wrap .range-input::-moz-range-thumb{border-color:var(--m-blue);box-shadow:0 3px 10px rgba(11,94,215,.35)}
+.wrap .wb-q{background:#0B5ED7}
+.wrap .wb-t{background:#2BB3A3}
+.wrap .courses-card thead th{background:var(--m-track)}
+.wrap .courses-card .card-head{justify-content:space-between;flex-wrap:wrap}
+/* KPI + vòng GPA về tông xanh/trung tính */
+.wrap .summary-card .kpi{background:var(--m-card);border:1px solid var(--m-br);box-shadow:none}
+.wrap .summary-card .kpi::before{display:none}
+.wrap .summary-card .kpis .kpi .v{color:var(--m-ink)}
+.wrap .summary-card .kpi .l{color:var(--m-label)}
+
+/* thanh trên cùng dạng pill: logo | mục trang | GPA */
+.wrap .topbar{
+  border-radius:999px;background:var(--m-card);border:1px solid var(--m-br);
+  box-shadow:0 1px 2px rgba(16,42,78,.04),0 10px 30px rgba(16,42,78,.07);
+  backdrop-filter:none;-webkit-backdrop-filter:none;padding:8px 12px 8px 16px;
+}
+.wrap .brand h1{font-size:15px;color:var(--m-ink)}
+.wrap .brand-crumb{display:none}
+.subnav{display:flex;align-items:center;gap:2px}
+.subnav a{
+  padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;
+  color:var(--m-sub);text-decoration:none;white-space:nowrap;transition:all var(--fast) var(--ease);
+}
+.subnav a:hover{color:var(--m-blue)}
+.subnav a.active{background:var(--m-nav-active);color:var(--m-blue);font-weight:700;box-shadow:inset 0 -2px 0 var(--m-blue)}
+.wrap .pal-switch{display:none}
+@media (max-width:980px){
+  .wrap .topbar{flex-wrap:wrap;border-radius:20px}
+  .subnav{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .subnav::-webkit-scrollbar{display:none}
+}
+
+/* lưới chính: cấu hình | mục tiêu / mẹo | mục tiêu / tính tổng kết full hàng */
+.wrap main.cols.hero{
+  grid-template-columns:minmax(320px,5fr) 7fr;align-items:start;gap:20px;
+  grid-template-areas:"config goals" "tips goals" "p1 p1";
+}
+.config-area{grid-area:config}
+.goals-area{grid-area:goals}
+.tips-area{grid-area:tips}
+.p1-area{grid-area:p1}
+@media (max-width:900px){
+  .wrap main.cols.hero{grid-template-columns:1fr;grid-template-areas:"config" "goals" "tips" "p1"}
+}
+
+/* — cột trái: cấu hình — */
+.config-area .cfg-hide{display:none!important}
+.config-area .cfg-main-row{grid-template-columns:1fr}
+.config-area .cfg-main-row>div:last-child{display:none}
+.config-area .field label,.config-area .cfg-main-row label{
+  font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--m-label);
+}
+.wrap .gpa-badge strong{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--m-blue)}
+.cfg-label{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--m-label);margin:4px 0 8px}
+.ratio-seg{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:4px;margin-bottom:20px;
+  background:var(--m-track);border-radius:999px;
+}
+.ratio-seg-btn{
+  border:0;background:transparent;padding:8px 2px;border-radius:999px;cursor:pointer;
+  font-family:var(--mono);font-size:12px;font-weight:600;color:var(--m-sub);
+  transition:all var(--fast) var(--ease);
+}
+.ratio-seg-btn:hover{color:var(--m-blue)}
+.ratio-seg-btn.active{background:var(--m-card);color:var(--m-blue);font-weight:700;box-shadow:var(--sh-sm)}
+.score-range{-webkit-appearance:none;appearance:none;width:100%;height:24px;margin:0 0 8px;background:transparent;cursor:pointer}
+.score-range::-webkit-slider-runnable-track{height:5px;border-radius:999px;background:var(--m-range)}
+.score-range::-moz-range-track{height:5px;border-radius:999px;background:var(--m-range)}
+.score-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;background:var(--m-blue);border:3px solid #fff;box-shadow:0 2px 8px rgba(11,94,215,.4)}
+.score-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--m-blue);border:3px solid #fff;box-shadow:0 2px 8px rgba(11,94,215,.4)}
+.config-area .stepper-wrap{position:relative}
+.config-area .stepper-wrap .step-btn{display:none}
+.config-area #p2-class-score{
+  text-align:center;font-size:20px;font-weight:700;color:var(--m-blue);height:52px;border-radius:12px;
+  background:var(--m-card);border:1px solid var(--m-br);padding-right:56px;
+}
+.score-unit{
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;
+  font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--m-label);
+}
+.cfg-box{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 16px;border-radius:14px;border:1px solid;margin-top:12px;
+}
+.cfg-box-blue{background:var(--m-blue-bg);border-color:var(--m-blue-br)}
+.cfg-box-blue .cfg-box-lbl{color:var(--m-blue)}
+.cfg-box-blue .cfg-box-val{color:var(--m-blue)}
+.cfg-box-green{background:var(--m-green-bg);border-color:var(--m-green-br)}
+.cfg-box-green .cfg-box-lbl{color:var(--m-green)}
+.cfg-box-green .cfg-box-val{color:var(--m-green)}
+.cfg-box-lbl{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.cfg-box-sub{font-size:11px;color:var(--m-sub);margin-top:2px}
+.cfg-box-val{font-size:21px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+
+/* — cột trái: mẹo — */
+.tips-list{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.tips-list li{position:relative;padding-left:16px;font-size:13px;line-height:1.55;color:var(--m-sub)}
+.tips-list li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--m-blue)}
+.tip-formula-box{margin-top:18px;padding-top:16px;border-top:1px solid var(--m-br)}
+.tip-formula-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--m-label)}
+.tip-formula-top strong{color:var(--m-green);letter-spacing:0;text-transform:none;font-size:12px}
+#tip-formula{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--m-ink)}
+
+/* — cột phải: mục tiêu điểm thi — */
+.goals-list{display:flex;flex-direction:column;gap:12px}
+.goal-row{border:1px solid var(--m-br);border-radius:14px;padding:13px 16px 12px;background:var(--m-card)}
+.goal-top{display:flex;align-items:center;gap:12px}
+.goal-badge{
+  width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--m-br);background:var(--m-track);
+  font-family:var(--mono);font-size:12px;font-weight:700;color:var(--m-sub);
+}
+.goal-row.is-no .goal-badge{color:var(--m-label)}
+.goal-gpa{font-size:13px;font-weight:600;color:var(--m-sub)}
+.goal-right{margin-left:auto;text-align:right;display:flex;flex-direction:column;line-height:1.25}
+.goal-right strong{font-size:19px;font-weight:800;color:var(--m-ink);letter-spacing:-.01em}
+.goal-right small{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--m-label)}
+.goal-dash{font-size:15px;color:var(--m-label);line-height:1.1}
+.goal-no{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--m-label)}
+.goal-bar{height:6px;border-radius:999px;background:var(--m-track);margin-top:11px;overflow:hidden}
+.goal-bar>span{display:block;height:100%;border-radius:999px;transition:width .45s var(--ease)}
+.goals-hint{margin:14px 0 0;font-size:12.5px;color:var(--m-label);text-align:center}
+.goal-empty{font-size:13px;color:var(--m-label);text-align:center;padding:10px 0}
+
+/* — tính tổng kết: 2 cột trong thẻ full hàng — */
+.p1-side-title{margin:0;font-size:16px;font-weight:700;color:var(--m-ink)}
+.p1-side-sub{margin:6px 0 18px;font-size:12.5px;line-height:1.55;color:var(--m-label)}
+@media (min-width:900px){
+  .wrap section.p1-card{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+  .wrap section.p1-card .actions{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="../assets/depth.css?v=1">
 </head>
 <body data-depth="1">
 
 <div data-ck-nav="features"></div>
+
+<div class="depth-scene" aria-hidden="true">
+  <span class="orb orb-1"><i></i></span>
+  <span class="orb orb-2"><i></i></span>
+  <span class="orb orb-3"><i></i></span>
+  <span class="orb orb-4"><i></i></span>
+  <span class="depth-floor"></span>
+</div>
 
 <div class="toasts" id="toast-container" aria-live="polite"></div>
 
@@ -368,25 +845,39 @@ footer p + p{margin-top:4px}
     <div class="brand">
       <div class="logo">
         <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          <path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/>
         </svg>
       </div>
       <div class="brand-txt">
-        <p class="brand-crumb">CƠ KHÍ HUIT · Tính năng</p>
-        <h1>Tính điểm học phần &amp; GPA</h1>
+        <p class="brand-crumb">Tính điểm &amp; GPA</p>
+        <h1>CƠ KHÍ HUIT<span class="sr-only"> — Tính điểm học phần &amp; GPA</span></h1>
       </div>
     </div>
+    <nav class="subnav" aria-label="Mục trên trang này">
+      <a href="#mon-le" class="active" onclick="setSubnav(this)">Môn lẻ</a>
+      <a href="#tinh-tong-ket" onclick="setSubnav(this)">Tính tổng kết</a>
+      <a href="#tong-quan" onclick="setSubnav(this)">GPA tích lũy</a>
+      <a href="#ke-hoach" onclick="setSubnav(this)">Kế hoạch</a>
+      <a href="#danh-sach" onclick="setSubnav(this)">Danh sách môn</a>
+      <a href="#thang-diem" onclick="setSubnav(this)">Thang điểm</a>
+    </nav>
     <div class="top-actions">
       <div class="gpa-badge" id="gpa-quick-badge" title="GPA tích lũy theo thang 4.0 của bạn">
         <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
         <span>GPA 4.0: <strong id="header-gpa4">0.00</strong></span>
       </div>
+      <div class="pal-switch" role="group" aria-label="Đổi tông màu nền">
+        <button type="button" class="pal-btn pal-aurora active" data-palette="aurora" title="Tông Aurora" aria-label="Tông màu Aurora" aria-pressed="true"></button>
+        <button type="button" class="pal-btn pal-ocean" data-palette="ocean" title="Tông Ocean" aria-label="Tông màu Ocean" aria-pressed="false"></button>
+        <button type="button" class="pal-btn pal-sunset" data-palette="sunset" title="Tông Sunset" aria-label="Tông màu Sunset" aria-pressed="false"></button>
+        <button type="button" class="pal-btn pal-neon" data-palette="neon" title="Tông Neon" aria-label="Tông màu Neon" aria-pressed="false"></button>
+      </div>
     </div>
   </header>
 
-  <main class="cols">
+  <main class="cols hero">
 
-    <section class="glass card fade-in-up" style="animation-delay:.06s">
+    <section class="glass card fade-in-up p1-area p1-card" id="tinh-tong-ket" style="animation-delay:.06s">
       <div>
         <div class="card-head">
           <div class="ico-tile">
@@ -406,7 +897,11 @@ footer p + p{margin-top:4px}
             </div>
             <div>
               <label for="p1-credits">Số Tín chỉ</label>
-              <input type="number" id="p1-credits" min="1" max="10" value="3" class="input center">
+              <div class="stepper-wrap">
+                <button type="button" class="step-btn" data-target="p1-credits" data-step="-1" data-min="1" data-max="10" onclick="stepInput(this)" aria-label="Giảm số tín chỉ"><svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <input type="number" id="p1-credits" min="1" max="10" value="3" class="input center">
+                <button type="button" class="step-btn" data-target="p1-credits" data-step="1" data-min="1" data-max="10" onclick="stepInput(this)" aria-label="Tăng số tín chỉ"><svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
             </div>
           </div>
         </div>
@@ -414,7 +909,11 @@ footer p + p{margin-top:4px}
         <div class="row r-2">
           <div>
             <label for="p1-class-score">Điểm quá trình (Hệ 10)</label>
-            <input type="number" id="p1-class-score" min="0" max="10" step="0.1" placeholder="Ví dụ: 8.5" oninput="calculateFinalGrade(true)" class="input">
+            <div class="stepper-wrap">
+              <button type="button" class="step-btn" data-target="p1-class-score" data-step="-0.1" data-min="0" data-max="10" onclick="stepInput(this)" aria-label="Giảm điểm quá trình"><svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <input type="number" id="p1-class-score" min="0" max="10" step="0.1" placeholder="Ví dụ: 8.5" oninput="calculateFinalGrade(true)" class="input">
+              <button type="button" class="step-btn" data-target="p1-class-score" data-step="0.1" data-min="0" data-max="10" onclick="stepInput(this)" aria-label="Tăng điểm quá trình"><svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
           </div>
           <div>
             <label for="p1-class-percent">Trọng số quá trình</label>
@@ -430,19 +929,34 @@ footer p + p{margin-top:4px}
           </div>
         </div>
 
+        <div class="weight-slider">
+          <span id="p1-range-lbl">Kéo để chỉnh trọng số quá trình</span>
+          <input type="range" class="range-input" id="p1-class-range" min="20" max="80" step="10" value="50" aria-labelledby="p1-range-lbl" oninput="syncWeightFromRange('p1', this.value)">
+          <div class="range-lbl" aria-hidden="true"><span>Thi nhiều · 20%</span><span>50%</span><span>80% · Quá trình nhiều</span></div>
+        </div>
+
         <div class="row r-2">
           <div>
             <label for="p1-exam-score">Điểm thi cuối kỳ (Hệ 10)</label>
-            <input type="number" id="p1-exam-score" min="0" max="10" step="0.1" placeholder="Ví dụ: 7.0" oninput="calculateFinalGrade(true)" class="input">
+            <div class="stepper-wrap">
+              <button type="button" class="step-btn" data-target="p1-exam-score" data-step="-0.1" data-min="0" data-max="10" onclick="stepInput(this)" aria-label="Giảm điểm thi"><svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <input type="number" id="p1-exam-score" min="0" max="10" step="0.1" placeholder="Ví dụ: 7.0" oninput="calculateFinalGrade(true)" class="input">
+              <button type="button" class="step-btn" data-target="p1-exam-score" data-step="0.1" data-min="0" data-max="10" onclick="stepInput(this)" aria-label="Tăng điểm thi"><svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
           </div>
           <div>
             <label for="p1-exam-percent">Trọng số thi</label>
             <input type="text" id="p1-exam-percent" value="50%" readonly class="input ro center">
           </div>
         </div>
+
+        <div class="weightbar" aria-hidden="true"><span class="wb-q" id="p1-wb-q">50%</span><span class="wb-t" id="p1-wb-t">50%</span></div>
+        <div class="weightbar-lbl" aria-hidden="true"><span>Quá trình</span><span>Thi cuối kỳ</span></div>
       </div>
 
       <div>
+        <h3 class="p1-side-title">Kết quả &amp; lưu môn</h3>
+        <p class="p1-side-sub">Đã có điểm thi cuối kỳ? Tính điểm tổng kết rồi lưu môn để cộng vào GPA tích lũy phía dưới.</p>
         <div class="actions">
           <button onclick="calculateFinalGrade(false)" class="btn btn-primary">Tính Điểm</button>
           <button onclick="saveCourseFromP1()" class="btn btn-glass">
@@ -460,33 +974,57 @@ footer p + p{margin-top:4px}
             <div class="pillgrp"><span class="lbl">Điểm chữ</span><span id="p1-letter-grade" class="gr gr-A">A</span></div>
             <div class="pillgrp"><span class="lbl">Thang 4</span><span id="p1-gpa4-score" class="pill">4.0</span></div>
           </div>
+          <div class="scorebar" id="p1-scorebar" role="img" aria-label="Thang điểm từ 0 đến 10">
+            <div class="scorebar-bar">
+              <div class="scorebar-track"><span class="seg seg-f" style="width:40%">F</span><span class="seg seg-d" style="width:15%">D</span><span class="seg seg-c" style="width:15%">C</span><span class="seg seg-b" style="width:15%">B</span><span class="seg seg-a" style="width:15%">A</span></div>
+              <span class="scorebar-marker" id="p1-score-marker"></span>
+            </div>
+            <div class="scorebar-scale" aria-hidden="true"><span style="left:0%">0</span><span style="left:40%">4.0</span><span style="left:55%">5.5</span><span style="left:70%">7.0</span><span style="left:85%">8.5</span><span style="left:100%">10</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="glass card fade-in-up" style="animation-delay:.12s">
+    <section class="glass card fade-in-up config-area" id="mon-le" style="animation-delay:.12s">
       <div>
         <div class="card-head">
           <div class="ico-tile">
-            <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg>
           </div>
           <div>
-            <h2>Mục Tiêu Điểm Thi</h2>
-            <p>Dự tính điểm thi cuối kỳ tối thiểu cần đạt</p>
+            <h2>Cấu hình môn học</h2>
+            <p>Thiết lập tỷ lệ và điểm quá trình.</p>
           </div>
         </div>
 
-        <div class="row r-2">
+        <span class="cfg-label" id="p2-ratio-lbl">Tỷ lệ (Quá trình / Cuối kỳ)</span>
+        <div class="ratio-seg" role="group" aria-labelledby="p2-ratio-lbl">
+          <button type="button" class="ratio-seg-btn" data-value="20" onclick="setRatioP2(20)" aria-pressed="false">20/80</button>
+          <button type="button" class="ratio-seg-btn" data-value="30" onclick="setRatioP2(30)" aria-pressed="false">30/70</button>
+          <button type="button" class="ratio-seg-btn active" data-value="40" onclick="setRatioP2(40)" aria-pressed="true">40/60</button>
+          <button type="button" class="ratio-seg-btn" data-value="50" onclick="setRatioP2(50)" aria-pressed="false">50/50</button>
+          <button type="button" class="ratio-seg-btn" data-value="60" onclick="setRatioP2(60)" aria-pressed="false">60/40</button>
+          <button type="button" class="ratio-seg-btn" data-value="70" onclick="setRatioP2(70)" aria-pressed="false">70/30</button>
+          <button type="button" class="ratio-seg-btn" data-value="80" onclick="setRatioP2(80)" aria-pressed="false">80/20</button>
+        </div>
+
+        <div class="row r-2 cfg-main-row">
           <div>
             <label for="p2-class-score">Điểm quá trình (Hệ 10)</label>
-            <input type="number" id="p2-class-score" min="0" max="10" step="0.1" placeholder="Ví dụ: 8.5" oninput="calculateRequiredExamGrade(true)" class="input">
+            <input type="range" class="score-range" id="p2-score-range" min="0" max="10" step="0.1" value="5" aria-label="Điểm quá trình hệ 10" oninput="syncScoreFromRange(this.value)">
+            <div class="stepper-wrap">
+              <button type="button" class="step-btn" data-target="p2-class-score" data-step="-0.1" data-min="0" data-max="10" onclick="stepInput(this)" aria-label="Giảm điểm quá trình"><svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <input type="number" id="p2-class-score" min="0" max="10" step="0.1" value="5" placeholder="Ví dụ: 8.5" oninput="calculateRequiredExamGrade(true)" class="input">
+              <span class="score-unit" aria-hidden="true">Điểm</span>
+              <button type="button" class="step-btn" data-target="p2-class-score" data-step="0.1" data-min="0" data-max="10" onclick="stepInput(this)" aria-label="Tăng điểm quá trình"><svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
           </div>
           <div>
             <label for="p2-class-percent">Trọng số quá trình</label>
             <div class="sel-wrap">
               <select id="p2-class-percent" onchange="updateExamPercent('p2'); calculateRequiredExamGrade(true);" class="select">
                 <option value="20">20%</option><option value="30">30%</option>
-                <option value="40">40%</option><option value="50" selected>50%</option>
+                <option value="40" selected>40%</option><option value="50">50%</option>
                 <option value="60">60%</option><option value="70">70%</option>
                 <option value="80">80%</option>
               </select>
@@ -495,7 +1033,13 @@ footer p + p{margin-top:4px}
           </div>
         </div>
 
-        <div class="row r-2">
+        <div class="weight-slider cfg-hide">
+          <span id="p2-range-lbl">Kéo để chỉnh trọng số quá trình</span>
+          <input type="range" class="range-input" id="p2-class-range" min="20" max="80" step="10" value="50" aria-labelledby="p2-range-lbl" oninput="syncWeightFromRange('p2', this.value)">
+          <div class="range-lbl" aria-hidden="true"><span>Thi nhiều · 20%</span><span>50%</span><span>80% · Quá trình nhiều</span></div>
+        </div>
+
+        <div class="row r-2 cfg-hide">
           <div>
             <label for="p2-target-grade">Mục tiêu Điểm chữ</label>
             <div class="sel-wrap">
@@ -516,25 +1060,158 @@ footer p + p{margin-top:4px}
             <input type="text" id="p2-exam-percent" value="50%" readonly class="input ro center">
           </div>
         </div>
+
+        <div class="weightbar cfg-hide" aria-hidden="true"><span class="wb-q" id="p2-wb-q">40%</span><span class="wb-t" id="p2-wb-t">60%</span></div>
+        <div class="weightbar-lbl cfg-hide" aria-hidden="true"><span>Quá trình</span><span>Thi cuối kỳ</span></div>
+
+        <div class="cfg-box cfg-box-blue">
+          <div>
+            <div class="cfg-box-lbl">Điểm đã có</div>
+            <div class="cfg-box-sub">(Quá trình × Tỷ lệ)</div>
+          </div>
+          <span class="cfg-box-val" id="cfg-have">—</span>
+        </div>
+        <div class="cfg-box cfg-box-green">
+          <div>
+            <div class="cfg-box-lbl">Điểm cần qua môn</div>
+            <div class="cfg-box-sub">(Thi cuối kỳ tối thiểu)</div>
+          </div>
+          <span class="cfg-box-val" id="cfg-need">—</span>
+        </div>
       </div>
 
       <div>
-        <div class="actions one">
+        <div class="actions one cfg-hide">
           <button onclick="calculateRequiredExamGrade(false)" class="btn btn-primary">Tính Điểm Cần Đạt</button>
         </div>
         <div id="p2-result" class="hidden result" role="status" aria-live="polite" aria-atomic="true"></div>
       </div>
     </section>
 
+    <section class="glass card fade-in-up tips-area" aria-labelledby="tips-title" style="animation-delay:.16s">
+      <div class="card-head">
+        <div class="ico-tile">
+          <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><path d="M12 17.2h.01"/></svg>
+        </div>
+        <div>
+          <h2 id="tips-title">Mẹo sử dụng</h2>
+        </div>
+      </div>
+      <ul class="tips-list">
+        <li>Chọn tỷ lệ phần trăm tương ứng với môn học.</li>
+        <li>Nhập điểm quá trình để xem số điểm cần qua môn tối thiểu.</li>
+        <li>Bảng mục tiêu giúp bạn biết điểm cuối kỳ cần thi để đạt được GPA mong muốn.</li>
+      </ul>
+      <div class="tip-formula-box">
+        <div class="tip-formula-top"><span>Công thức áp dụng</span><strong>Qua môn ≥ 4.0</strong></div>
+        <p id="tip-formula">Tổng = QT × 40% + CK × 60%</p>
+      </div>
+    </section>
+
+    <section class="glass card fade-in-up goals-area" aria-labelledby="goals-title" style="animation-delay:.14s">
+      <div class="card-head">
+        <div class="ico-tile">
+          <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4h3v3a5 5 0 0 1-5 5M6 4H3v3a5 5 0 0 0 5 5"/><path d="M18 4H6v5a6 6 0 0 0 12 0V4z"/><path d="M12 15v3M8.5 21h7M10 18h4v3h-4z"/></svg>
+        </div>
+        <div>
+          <h2 id="goals-title">Mục tiêu Điểm thi</h2>
+          <p>Điểm thi cần đạt để đạt từng mức GPA mục tiêu.</p>
+        </div>
+      </div>
+      <div class="goals-list" id="goals-list" aria-live="polite">
+        <div class="goal-row"><div class="goal-empty">Nhập điểm quá trình ở cột trái để xem điểm thi cần đạt.</div></div>
+      </div>
+      <p class="goals-hint" id="goals-hint" hidden>Nhập điểm quá trình từ 0 đến 10 ở cột trái để xem mục tiêu từng mức.</p>
+    </section>
+
   </main>
 
-  <section class="glass card fade-in-up" style="animation-delay:.18s">
-    <div class="card-head" style="margin-bottom:22px">
-      <div>
-        <h2>Danh Sách Môn Học &amp; GPA Tích Lũy</h2>
-        <p>Tự động tính GPA hệ 4.0 và 10.0 dựa trên số tín chỉ đã lưu</p>
+  <section class="glass card summary-card fade-in-up" id="tong-quan" style="animation-delay:.15s">
+    <div class="card-head" style="margin-bottom:18px">
+      <div class="ico-tile">
+        <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
       </div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div>
+        <h2>Tổng Quan GPA</h2>
+        <p>Tích lũy theo tín chỉ của các môn đã lưu</p>
+      </div>
+    </div>
+
+<div class="kpis">
+  <div class="glass g1 kpi"><div class="l">Tổng Số Môn</div><div class="v" id="total-courses-count">0</div></div>
+  <div class="glass g1 kpi"><div class="l">Tổng Số Tín Chỉ</div><div class="v" id="total-credits-count">0</div></div>
+  <div class="glass g1 kpi"><div class="l">GPA Hệ 4.0</div>
+    <div class="gpa-ring">
+      <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="gpaGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B5ED7"/><stop offset="55%" stop-color="#034EA2"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs>
+        <circle class="gpa-ring-track" cx="48" cy="48" r="40"/>
+        <circle class="gpa-ring-fg" id="gpa-ring-fg" cx="48" cy="48" r="40"/>
+      </svg>
+      <div class="gpa-ring-center"><div class="v" id="summary-gpa4">0.00</div></div>
+    </div>
+    <div class="gpa-next" id="gpa-next-milestone">Chưa có dữ liệu</div>
+  </div>
+  <div class="glass g1 kpi"><div class="l">GPA Hệ 10</div><div class="v" id="summary-gpa10">0.00</div></div>
+  <div class="glass g1 kpi"><div class="l">Xếp Loại Học Tập</div><div class="v sm" id="summary-classification">Chưa có</div></div>
+</div>
+
+<div class="dist" aria-label="Phân bố điểm chữ">
+  <div class="dist-head"><h3>Phân bố điểm chữ</h3><span id="dist-summary"></span></div>
+  <div class="dist-bar" id="dist-bar" role="img" aria-label="Chưa có dữ liệu"></div>
+  <div class="dist-legend" id="dist-legend"><span>Chưa có môn nào được lưu</span></div>
+  <p class="dist-insight" id="dist-insight"></p>
+</div>
+
+  </section>
+
+  <section class="glass card fade-in-up plan-card" id="ke-hoach" style="animation-delay:.21s">
+    <div class="card-head" style="margin-bottom:20px">
+      <div class="ico-tile">
+        <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+      </div>
+      <div>
+        <h2>Lập Kế Hoạch GPA Mục Tiêu</h2>
+        <p>Tính điểm trung bình hệ 4 cần đạt ở các môn còn lại</p>
+      </div>
+    </div>
+
+    <div class="plan-grid">
+      <div>
+        <span class="plan-field-lbl" id="plan-target-lbl">GPA mục tiêu: <span class="plan-target-out" id="plan-target-out">3.20 · Giỏi</span></span>
+        <input type="range" class="range-input" id="plan-target-range" min="1" max="4" step="0.1" value="3.2" aria-labelledby="plan-target-lbl" oninput="updatePlan()">
+        <div class="range-lbl" aria-hidden="true"><span>1.0</span><span>2.5 Khá</span><span>3.2 Giỏi</span><span>3.6 Xuất sắc</span><span>4.0</span></div>
+      </div>
+      <div>
+        <label for="plan-remaining-credits">Số tín chỉ còn lại dự kiến</label>
+        <div class="stepper-wrap">
+          <button type="button" class="step-btn" data-target="plan-remaining-credits" data-step="-1" data-min="1" data-max="200" onclick="stepInput(this)" aria-label="Giảm số tín chỉ còn lại"><svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <input type="number" id="plan-remaining-credits" min="1" max="200" step="1" value="15" class="input center" oninput="updatePlan()">
+          <button type="button" class="step-btn" data-target="plan-remaining-credits" data-step="1" data-min="1" data-max="200" onclick="stepInput(this)" aria-label="Tăng số tín chỉ còn lại"><svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="plan-result" class="result" role="status" aria-live="polite">
+      <div class="line">
+        <span class="lbl">GPA hiện tại</span>
+        <span class="pillgrp"><span id="plan-current-gpa" class="pill">0.00</span><span id="plan-current-meta" class="lbl">(chưa có môn nào)</span></span>
+      </div>
+      <div class="line">
+        <span class="lbl">Cần đạt trung bình ở phần còn lại (Hệ 4)</span>
+        <span id="plan-required" class="big">—</span>
+      </div>
+      <p id="plan-msg">Hãy tính và lưu ít nhất một môn ở form trên, kế hoạch sẽ hiện ngay tại đây.</p>
+      <div class="plan-bar" aria-hidden="true"><div class="plan-bar-fill" id="plan-bar-fill"></div></div>
+      <div class="plan-bar-lbl" aria-hidden="true"><span>0.0</span><span>4.0</span></div>
+    </div>
+  </section>
+  <section class="glass card courses-card fade-in-up" id="danh-sach" style="animation-delay:.18s">
+      <div class="card-head" style="margin-bottom:20px">
+        <div>
+          <h2>Danh Sách Môn Học &amp; GPA Tích Lũy</h2>
+          <p>Sửa trực tiếp trên hàng khi cần · Tổng quan GPA ở khối phía trên</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <div class="search">
           <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           <input type="text" id="search-subject" oninput="renderCourses()" placeholder="Tìm môn học..." aria-label="Tìm môn học" class="input">
@@ -546,17 +1223,9 @@ footer p + p{margin-top:4px}
           <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
         </button>
       </div>
-    </div>
+      </div>
 
-    <div class="kpis">
-      <div class="glass g1 kpi"><div class="l">Tổng Số Môn</div><div class="v" id="total-courses-count">0</div></div>
-      <div class="glass g1 kpi"><div class="l">Tổng Số Tín Chỉ</div><div class="v" id="total-credits-count">0</div></div>
-      <div class="glass g1 kpi"><div class="l">GPA Hệ 4.0</div><div class="v" id="summary-gpa4">0.00</div></div>
-      <div class="glass g1 kpi"><div class="l">GPA Hệ 10</div><div class="v" id="summary-gpa10">0.00</div></div>
-      <div class="glass g1 kpi"><div class="l">Xếp Loại Học Tập</div><div class="v sm" id="summary-classification">Chưa có</div></div>
-    </div>
-
-    <div style="margin-top:20px" class="tablewrap">
+<div class="tablewrap">
       <table>
         <thead>
           <tr>
@@ -570,16 +1239,14 @@ footer p + p{margin-top:4px}
     </div>
   </section>
 
-  <section class="glass g1 card fade-in-up" style="animation-delay:.24s">
-    <div class="card-head" style="margin-bottom:18px">
-      <div class="ico-tile">
+  <details class="glass g1 card scale-block fade-in-up" id="thang-diem" style="animation-delay:.24s">
+    <summary class="scale-summary">
+      <span class="ico-tile">
         <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      </div>
-      <div>
-        <h2>Thang Điểm Quy Đổi Chuẩn Đại Học</h2>
-        <p>Hệ tín chỉ · Trường Đại học Công Thương TP.HCM</p>
-      </div>
-    </div>
+      </span>
+      <h2 class="scale-summary-title">Thang Điểm Quy Đổi Chuẩn Đại Học<span class="scale-summary-sub">Hệ tín chỉ · Trường Đại học Công Thương TP.HCM · bấm để mở</span></h2>
+      <svg class="scale-chevron" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
     <div class="scale">
       <div class="scale-card"><div class="ltr ltr-A">A</div><div class="rg">8.5 - 10.0</div><div class="v">4.0 · Giỏi</div></div>
       <div class="scale-card"><div class="ltr ltr-B">B+</div><div class="rg">8.0 - 8.4</div><div class="v">3.5 · Khá giỏi</div></div>
@@ -590,7 +1257,7 @@ footer p + p{margin-top:4px}
       <div class="scale-card"><div class="ltr ltr-D">D</div><div class="rg">4.0 - 4.9</div><div class="v">1.0 · TB Yếu</div></div>
       <div class="scale-card"><div class="ltr ltr-F">F</div><div class="rg">&lt; 4.0</div><div class="v">0.0 · Trượt</div></div>
     </div>
-  </section>
+  </details>
 
   <footer>
     <p>© 2026 TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG TP.HCM. Thiết kế &amp; Nâng cấp bởi Phongcudientu.</p>
@@ -604,11 +1271,21 @@ footer p + p{margin-top:4px}
    Logic giữ nguyên 100% — chỉ đổi lớp trình bày
    ================================================================== */
 const STORAGE_KEY_COURSES = 'clevo_saved_courses_v2';
+const PALETTE_KEY = 'clevo_tinhdiem_palette_v1';
+const PALETTES = ['aurora', 'ocean', 'sunset', 'neon'];
 
 let coursesList = [];
+let lastClassification = null;
+let confettiRaf = null;
+let confettiCanvas = null;
 
 document.addEventListener('DOMContentLoaded', () => {
     loadSavedCourses();
+    updateExamPercent('p1');
+    updateExamPercent('p2');
+    calculateRequiredExamGrade(true);
+    initPalette();
+    updatePlan();
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && document.activeElement) document.activeElement.blur();
     });
@@ -649,8 +1326,237 @@ function getBadgeClass(letter) {
 }
 
 function updateExamPercent(section) {
-    const classPercent = parseInt(document.getElementById(`${section}-class-percent`).value);
-    document.getElementById(`${section}-exam-percent`).value = (100 - classPercent) + "%";
+    const selEl = document.getElementById(`${section}-class-percent`);
+    if (!selEl) return;
+    const classPercent = parseInt(selEl.value);
+    const examEl = document.getElementById(`${section}-exam-percent`);
+    if (examEl) examEl.value = (100 - classPercent) + "%";
+    const wbQ = document.getElementById(`${section}-wb-q`);
+    const wbT = document.getElementById(`${section}-wb-t`);
+    if (wbQ && wbT) {
+        wbQ.style.width = classPercent + '%';
+        wbT.style.width = (100 - classPercent) + '%';
+        wbQ.textContent = classPercent + '%';
+        wbT.textContent = (100 - classPercent) + '%';
+    }
+    const range = document.getElementById(`${section}-class-range`);
+    if (range) range.value = classPercent;
+    if (section === 'p2') {
+        document.querySelectorAll('.ratio-seg-btn').forEach(btn => {
+            const on = parseInt(btn.dataset.value, 10) === classPercent;
+            btn.classList.toggle('active', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        const tip = document.getElementById('tip-formula');
+        if (tip) tip.textContent = `Tổng = QT × ${classPercent}% + CK × ${100 - classPercent}%`;
+    }
+}
+
+/* segmented tỷ lệ + slider điểm quá trình ở thẻ cấu hình (cột trái) */
+function setRatioP2(v) {
+    const sel = document.getElementById('p2-class-percent');
+    if (sel) sel.value = String(v);
+    updateExamPercent('p2');
+    calculateRequiredExamGrade(true);
+}
+function syncScoreFromRange(v) {
+    const inp = document.getElementById('p2-class-score');
+    const num = parseFloat(v);
+    if (inp && Number.isFinite(num)) inp.value = (Math.round(num * 10) / 10).toFixed(1);
+    calculateRequiredExamGrade(true);
+}
+function setSubnav(a) {
+    document.querySelectorAll('.subnav a').forEach(x => x.classList.toggle('active', x === a));
+    if (a.getAttribute('href') === '#thang-diem') {
+        const d = document.getElementById('thang-diem');
+        if (d) d.open = true;
+    }
+}
+
+/* kéo slider -> đồng bộ dropdown rồi tính lại như cũ */
+function syncWeightFromRange(section, value) {
+    document.getElementById(`${section}-class-percent`).value = String(value);
+    updateExamPercent(section);
+    if (section === 'p1') calculateFinalGrade(true);
+    else calculateRequiredExamGrade(true);
+}
+
+/* nút +/− cho ô số: đổi value rồi phát sự kiện input để logic cũ tự chạy */
+function stepInput(btn) {
+    const input = document.getElementById(btn.dataset.target);
+    if (!input) return;
+    const step = parseFloat(btn.dataset.step) || 1;
+    const min = btn.dataset.min !== undefined ? parseFloat(btn.dataset.min) : undefined;
+    const max = btn.dataset.max !== undefined ? parseFloat(btn.dataset.max) : undefined;
+    let current = parseFloat(input.value);
+    if (isNaN(current)) current = 0;
+    let val = current + step;
+    if (min !== undefined) val = Math.max(min, val);
+    if (max !== undefined) val = Math.min(max, val);
+    const decimals = String(btn.dataset.step).includes('.') ? 1 : 0;
+    const factor = Math.pow(10, decimals);
+    val = Math.round(val * factor) / factor;
+    input.value = decimals ? val.toFixed(decimals) : String(Math.round(val));
+    if (typeof input.dispatchEvent === 'function' && typeof Event === 'function') {
+        try { input.dispatchEvent(new Event('input', { bubbles: true })); return; } catch (e) { /* rơi xuống xử lý tay */ }
+    }
+    if (input.id === 'plan-remaining-credits') updatePlan();
+    else if (input.id.indexOf('p2-') === 0) calculateRequiredExamGrade(true);
+    else if (input.id === 'p1-class-score' || input.id === 'p1-exam-score') calculateFinalGrade(true);
+}
+
+/* trọng số của môn đã lưu trước đây (chưa lưu classPercent): suy từ điểm, làm tròn bậc 10 */
+function deriveClassPercent(course) {
+    const snap = v => Math.min(80, Math.max(20, Math.round(v / 10) * 10));
+    if (Number.isFinite(course.classPercent)) return snap(course.classPercent);
+    if (course.classScore !== course.examScore) {
+        const w = ((course.finalScore - course.examScore) / (course.classScore - course.examScore)) * 100;
+        if (Number.isFinite(w)) return snap(w);
+    }
+    return 50;
+}
+
+/* vòng GPA + mốc xếp loại tiếp theo */
+const GPA_RING_C = 2 * Math.PI * 40;
+function updateGpaRing(gpa4) {
+    const fg = document.getElementById('gpa-ring-fg');
+    if (fg) {
+        const ratio = Math.min(Math.max(gpa4 / 4, 0), 1);
+        fg.style.strokeDashoffset = (GPA_RING_C * (1 - ratio)).toFixed(2);
+    }
+    const next = document.getElementById('gpa-next-milestone');
+    if (!next) return;
+    if (coursesList.length === 0) { next.textContent = 'Chưa có dữ liệu'; return; }
+    const tiers = [[3.6, 'Xuất sắc'], [3.2, 'Giỏi'], [2.5, 'Khá'], [2.0, 'Trung bình'], [1.0, 'Yếu']];
+    const tier = tiers.find(([v]) => gpa4 < v);
+    next.textContent = tier ? `Còn ${(tier[0] - gpa4).toFixed(2)} tới ${tier[1]}` : 'Đã đạt Xuất sắc';
+}
+
+/* số điểm chạy từ giá trị cũ sang giá trị mới (chỉ khi bấm nút, không chạy lúc gõ) */
+function animateScore(el, to) {
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = to.toFixed(2);
+        return;
+    }
+    const from = parseFloat(el.textContent) || 0;
+    const start = performance.now();
+    const dur = 450;
+    function step(now) {
+        const p = Math.min((now - start) / dur, 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = (from + (to - from) * e).toFixed(2);
+        if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+}
+
+/* thanh thang điểm mini cho điểm thi cần đạt */
+function requiredScoreBar(requiredExamScore) {
+    const pct = Math.min(100, Math.max(0, requiredExamScore * 10));
+    return `<div class="scorebar mini"><div class="scorebar-bar"><div class="scorebar-track"><span class="seg seg-f" style="width:40%">F</span><span class="seg seg-d" style="width:15%">D</span><span class="seg seg-c" style="width:15%">C</span><span class="seg seg-b" style="width:15%">B</span><span class="seg seg-a" style="width:15%">A</span></div><span class="scorebar-marker" style="left:${pct.toFixed(1)}%"></span></div></div>`;
+}
+
+/* đổi tông màu nền: lưu lựa chọn riêng, không đụng dữ liệu môn học */
+function loadPalette() {
+    try {
+        const p = localStorage.getItem(PALETTE_KEY);
+        return PALETTES.includes(p) ? p : 'aurora';
+    } catch (e) { return 'aurora'; }
+}
+function setPalette(p) {
+    if (!PALETTES.includes(p)) p = 'aurora';
+    if (document.body) document.body.dataset.palette = p;
+    try { localStorage.setItem(PALETTE_KEY, p); } catch (e) { /* file:// có thể chặn lưu */ }
+    document.querySelectorAll('.pal-btn').forEach(btn => {
+        const active = btn.dataset.palette === p;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    updateRingGradientStops();
+}
+function initPalette() {
+    setPalette(loadPalette());
+    document.querySelectorAll('.pal-btn').forEach(btn => {
+        btn.addEventListener('click', () => setPalette(btn.dataset.palette));
+    });
+}
+function updateRingGradientStops() {
+    try {
+        const cs = getComputedStyle(document.body);
+        const v1 = cs.getPropertyValue('--violet').trim();
+        const v2 = cs.getPropertyValue('--cyan').trim();
+        const s1 = document.getElementById('gpa-stop-1');
+        const s3 = document.getElementById('gpa-stop-3');
+        if (s1 && v1) s1.setAttribute('stop-color', v1);
+        if (s3 && v2) s3.setAttribute('stop-color', v2);
+    } catch (e) { /* môi trường không có getComputedStyle */ }
+}
+
+/* pháo giấy khi lưu môn điểm A hoặc lần đầu chạm mốc Xuất sắc */
+function launchConfetti() {
+    try {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (document.hidden) return;
+        if (confettiCanvas) { cancelAnimationFrame(confettiRaf); confettiCanvas.remove(); confettiCanvas = null; }
+        const canvas = document.createElement('canvas');
+        canvas.className = 'confetti';
+        document.body.appendChild(canvas);
+        confettiCanvas = canvas;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth || document.documentElement.clientWidth || 800;
+        const h = window.innerHeight || document.documentElement.clientHeight || 600;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { canvas.remove(); confettiCanvas = null; return; }
+        ctx.scale(dpr, dpr);
+        let colors = ['#7C3AED', '#034EA2', '#0891B2', '#DB2777', '#F59E0B', '#059669'];
+        try {
+            const cs = getComputedStyle(document.body);
+            const fromVars = ['--violet', '--cyan', '--pink', '--amber', '--teal']
+                .map(v => cs.getPropertyValue(v).trim()).filter(Boolean);
+            if (fromVars.length) colors = fromVars;
+        } catch (e) { /* giữ màu mặc định */ }
+        const pieces = Array.from({ length: 110 }, () => ({
+            x: w / 2 + (Math.random() - 0.5) * w * 0.5,
+            y: h * 0.35,
+            vx: (Math.random() - 0.5) * 11,
+            vy: -Math.random() * 9 - 3,
+            size: Math.random() * 7 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI,
+            vr: (Math.random() - 0.5) * 0.3,
+            circle: Math.random() < 0.35,
+            life: 1,
+            decay: 0.008 + Math.random() * 0.006
+        }));
+        let frames = 0;
+        function tick() {
+            ctx.clearRect(0, 0, w, h);
+            pieces.forEach(p => {
+                p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.vx *= 0.99; p.rot += p.vr; p.life -= p.decay;
+                ctx.save();
+                ctx.globalAlpha = Math.max(p.life, 0);
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = p.color;
+                if (p.circle) { ctx.beginPath(); ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2); ctx.fill(); }
+                else ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.62);
+                ctx.restore();
+            });
+            frames++;
+            if (frames < 160 && pieces.some(p => p.life > 0)) {
+                confettiRaf = requestAnimationFrame(tick);
+            } else {
+                canvas.remove();
+                if (confettiCanvas === canvas) confettiCanvas = null;
+            }
+        }
+        tick();
+    } catch (e) { /* pháo giấy là trang trí, lỗi thì bỏ qua */ }
 }
 
 /* 3. ĐIỂM TỔNG KẾT */
@@ -675,16 +1581,25 @@ function calculateFinalGrade(isSilent = false) {
     const letterGrade = getLetterGrade(finalScore);
     const gpa4 = getGpa4(finalScore);
 
-    document.getElementById('p1-final-score').textContent = finalScore.toFixed(2);
+    if (isSilent) {
+        document.getElementById('p1-final-score').textContent = finalScore.toFixed(2);
+    } else {
+        animateScore(document.getElementById('p1-final-score'), finalScore);
+    }
     const lgBox = document.getElementById('p1-letter-grade');
     lgBox.textContent = letterGrade;
     lgBox.className = getBadgeClass(letterGrade);
     document.getElementById('p1-gpa4-score').textContent = gpa4.toFixed(1);
 
     resultBox.classList.remove('hidden');
+    void resultBox.offsetWidth;
+    const marker = document.getElementById('p1-score-marker');
+    if (marker) marker.style.left = Math.min(100, Math.max(0, finalScore * 10)) + '%';
+    const scorebar = document.getElementById('p1-scorebar');
+    if (scorebar) scorebar.setAttribute('aria-label', `Thang điểm: ${finalScore.toFixed(2)} trên 10, mức ${letterGrade}`);
     if (!isSilent) showToast(`Đã tính xong! Điểm tổng kết: ${finalScore.toFixed(2)} (${letterGrade})`, 'success');
 
-    return { finalScore, letterGrade, gpa4, classScore, examScore };
+    return { finalScore, letterGrade, gpa4, classScore, examScore, classPercent: Math.round(classPercent * 100) };
 }
 
 /* 4. ĐIỂM THI MỤC TIÊU — 3 nhánh */
@@ -692,61 +1607,76 @@ const ICON_INFO = `<svg fill="none" stroke="currentColor" stroke-width="2" strok
 const ICON_CHECK = `<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
 const ICON_X = `<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
 
+/* các mức điểm chữ theo thang HUIT: ngưỡng dưới của từng mức + GPA 4.0 */
+const GOAL_LEVELS = [
+    { letter: 'A',  gpa: 4.0, threshold: 8.5, color: '#EA580C' },
+    { letter: 'B+', gpa: 3.5, threshold: 8.0, color: '#F97316' },
+    { letter: 'B',  gpa: 3.0, threshold: 7.0, color: '#F59E0B' },
+    { letter: 'C+', gpa: 2.5, threshold: 6.5, color: '#EAB308' },
+    { letter: 'C',  gpa: 2.0, threshold: 5.5, color: '#2563EB' },
+    { letter: 'D+', gpa: 1.5, threshold: 5.0, color: '#3B82F6' },
+    { letter: 'D',  gpa: 1.0, threshold: 4.0, color: '#10B981' }
+];
+function goalRowHtml(level, required) {
+    let right, barW;
+    if (required === null) {
+        right = '<span class="goal-right"><strong>—</strong><small>Cần đạt / 10</small></span>';
+        barW = 0;
+    } else if (required > 10) {
+        right = '<span class="goal-right"><span class="goal-dash">—</span><span class="goal-no">Không khả thi</span></span>';
+        barW = 0;
+    } else if (required <= 0) {
+        right = '<span class="goal-right"><strong>0.00</strong><small>Chắc chắn đạt / 10</small></span>';
+        barW = 0;
+    } else {
+        right = '<span class="goal-right"><strong>' + required.toFixed(2) + '</strong><small>Cần đạt / 10</small></span>';
+        barW = required * 10;
+    }
+    const noCls = (required !== null && required > 10) ? ' is-no' : '';
+    return '<div class="goal-row' + noCls + '">'
+        + '<div class="goal-top">'
+        + '<span class="goal-badge">' + level.letter + '</span>'
+        + '<span class="goal-gpa">GPA ' + level.gpa.toFixed(1) + '</span>'
+        + right
+        + '</div>'
+        + '<div class="goal-bar" aria-hidden="true"><span style="width:' + barW.toFixed(1) + '%;background:' + level.color + '"></span></div>'
+        + '</div>';
+}
 function calculateRequiredExamGrade(isSilent = false) {
-    const classScore = parseFloat(document.getElementById('p2-class-score').value);
-    const classPercent = parseInt(document.getElementById('p2-class-percent').value) / 100;
-    const targetScore = parseFloat(document.getElementById('p2-target-grade').value);
-    const examPercent = 1 - classPercent;
-    const resultDiv = document.getElementById('p2-result');
-
-    if (isNaN(classScore) || classScore < 0 || classScore > 10) {
+    const scoreEl = document.getElementById('p2-class-score');
+    const pctEl = document.getElementById('p2-class-percent');
+    const list = document.getElementById('goals-list');
+    if (!scoreEl || !pctEl || !list) return;
+    const haveEl = document.getElementById('cfg-have');
+    const needEl = document.getElementById('cfg-need');
+    const hint = document.getElementById('goals-hint');
+    const slider = document.getElementById('p2-score-range');
+    const classScore = parseFloat(scoreEl.value);
+    const classPercent = parseInt(pctEl.value, 10) / 100;
+    const valid = Number.isFinite(classScore) && classScore >= 0 && classScore <= 10 && Number.isFinite(classPercent);
+    if (slider && valid) slider.value = classScore;
+    if (!valid) {
+        if (haveEl) haveEl.textContent = '—';
+        if (needEl) needEl.textContent = '—';
+        if (hint) hint.hidden = false;
+        list.innerHTML = GOAL_LEVELS.map(l => goalRowHtml(l, null)).join('');
         if (!isSilent) {
             showToast('Vui lòng nhập điểm quá trình từ 0 đến 10', 'error');
             highlightInputError('p2-class-score');
         }
-        resultDiv.classList.add('hidden');
         return;
     }
-
-    if (isNaN(targetScore)) { resultDiv.classList.add('hidden'); return; }
-
-    const requiredExamScore = Math.round(((targetScore - (classScore * classPercent)) / examPercent) * 100) / 100;
-
-    resultDiv.classList.remove('hidden', 'res-ok', 'res-sure', 'res-no');
-
-    if (requiredExamScore > 10) {
-        resultDiv.classList.add('res-no');
-        resultDiv.innerHTML = `
-            <div class="res-msg">
-              ${ICON_X}
-              <div>
-                <h3 class="hd">Mục tiêu bất khả thi</h3>
-                <p>Bạn cần đạt <strong>${requiredExamScore.toFixed(2)}</strong> điểm thi. Do điểm tối đa là 10.0 nên không thể đạt mức này.</p>
-              </div>
-            </div>`;
-    } else if (requiredExamScore <= 0) {
-        resultDiv.classList.add('res-sure');
-        resultDiv.innerHTML = `
-            <div class="res-msg">
-              ${ICON_CHECK}
-              <div>
-                <h3 class="hd">Chắc chắn đạt mục tiêu</h3>
-                <p>Chỉ cần thi đạt <strong>0.0</strong> điểm bạn vẫn chắc chắn giữ được mức điểm này.</p>
-              </div>
-            </div>`;
-    } else {
-        resultDiv.classList.add('res-ok');
-        resultDiv.innerHTML = `
-            <div class="res-msg">
-              ${ICON_INFO}
-              <div>
-                <h3 class="hd">Mục tiêu khả thi</h3>
-                <p>Bạn cần đạt ít nhất <strong>${requiredExamScore.toFixed(2)}</strong> điểm trong bài thi sắp tới.</p>
-              </div>
-            </div>`;
-    }
-
-    if (!isSilent) showToast('Đã cập nhật dự tính điểm thi cần đạt!', 'info');
+    if (hint) hint.hidden = true;
+    const examPercent = 1 - classPercent;
+    const have = classScore * classPercent;
+    if (haveEl) haveEl.textContent = have.toFixed(2);
+    const needPass = (4.0 - have) / examPercent;
+    if (needEl) needEl.textContent = needPass <= 0 ? '0.0' : needPass.toFixed(2);
+    list.innerHTML = GOAL_LEVELS.map(l => {
+        const req = Math.round(((l.threshold - have) / examPercent) * 100) / 100;
+        return goalRowHtml(l, req);
+    }).join('');
+    if (!isSilent) showToast('Đã cập nhật điểm thi cần đạt cho từng mức GPA!', 'info');
 }
 
 /* 5. GPA ENGINE */
@@ -771,34 +1701,124 @@ function saveCourseFromP1() {
         return;
     }
 
+    const newCourseId = Date.now() + Math.random();
     coursesList.push({
-        id: Date.now() + Math.random(), name: subjectName, credits: credits,
-        classScore: res.classScore, examScore: res.examScore,
+        id: newCourseId, name: subjectName, credits: credits,
+        classScore: res.classScore, examScore: res.examScore, classPercent: res.classPercent,
         finalScore: res.finalScore, letterGrade: res.letterGrade, gpa4: res.gpa4
     });
 
     saveCoursesToStorage();
     renderCourses();
+    const newRow = document.querySelector(`tr[data-course-id="${newCourseId}"]`);
+    if (newRow) newRow.classList.add('row-new');
     nameInput.value = '';
     document.getElementById('p1-class-score').value = '';
     document.getElementById('p1-exam-score').value = '';
     document.getElementById('p1-result').classList.add('hidden');
     showToast(`Đã thêm môn "${subjectName}" (${credits} tín chỉ) vào danh sách!`, 'success');
+    if (res.letterGrade === 'A') launchConfetti();
+}
+/* toast có nút Hoàn tác, tự đóng sau 5 giây */
+function showUndoToast(message, onUndo) {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'toast toast-undo';
+    const label = document.createElement('span');
+    label.textContent = message;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'Hoàn tác';
+    let done = false;
+    const dismiss = () => { toast.classList.add('out'); setTimeout(() => toast.remove(), 300); };
+    btn.onclick = () => {
+        if (done) return;
+        done = true;
+        onUndo();
+        dismiss();
+        showToast('Đã khôi phục dữ liệu!', 'success');
+    };
+    toast.appendChild(label);
+    toast.appendChild(btn);
+    container.appendChild(toast);
+    setTimeout(() => { if (!done) dismiss(); }, 5000);
 }
 function deleteCourse(id) {
-    coursesList = coursesList.filter(c => c.id !== id);
+    const idx = coursesList.findIndex(c => c.id === id);
+    if (idx < 0) return;
+    const removed = coursesList[idx];
+    coursesList.splice(idx, 1);
     saveCoursesToStorage();
     renderCourses();
-    showToast('Đã xóa môn học khỏi danh sách', 'info');
+    showUndoToast(`Đã xoá môn "${removed.name}"`, () => {
+        coursesList.splice(Math.min(idx, coursesList.length), 0, removed);
+        saveCoursesToStorage();
+        renderCourses();
+    });
 }
 function clearAllCourses() {
     if (coursesList.length === 0) return;
     if (confirm('Bạn có chắc chắn muốn xóa toàn bộ danh sách môn học đã lưu?')) {
+        const snapshot = coursesList.slice();
         coursesList = [];
         saveCoursesToStorage();
         renderCourses();
-        showToast('Đã xóa toàn bộ môn học!', 'info');
+        showUndoToast('Đã xoá toàn bộ môn học', () => {
+            coursesList = snapshot;
+            saveCoursesToStorage();
+            renderCourses();
+        });
     }
+}
+
+/* sửa môn ngay trong bảng: biến hàng thành ô nhập, lưu thì tính lại từ đầu */
+function editCourse(id) {
+    const course = coursesList.find(c => c.id === id);
+    if (!course) return;
+    const row = document.querySelector(`tr[data-course-id="${id}"]`);
+    if (!row || !row.children || row.children.length < 8) return;
+    row.classList.add('editing');
+    const pct = deriveClassPercent(course);
+    const weightOptions = [20, 30, 40, 50, 60, 70, 80]
+        .map(v => `<option value="${v}"${v === pct ? ' selected' : ''}>QT ${v}%</option>`).join('');
+    row.children[0].innerHTML = `<input type="text" id="edit-name-${id}" class="input edit-input name" value="${escapeHtml(course.name)}" aria-label="Tên môn học">`;
+    row.children[1].innerHTML = `<input type="number" id="edit-credits-${id}" class="input edit-input center" min="1" max="10" step="1" value="${course.credits}" aria-label="Số tín chỉ">`;
+    row.children[2].innerHTML = `<input type="number" id="edit-class-${id}" class="input edit-input center" min="0" max="10" step="0.1" value="${course.classScore.toFixed(1)}" aria-label="Điểm quá trình">`;
+    row.children[3].innerHTML = `<input type="number" id="edit-exam-${id}" class="input edit-input center" min="0" max="10" step="0.1" value="${course.examScore.toFixed(1)}" aria-label="Điểm thi">`;
+    row.children[4].innerHTML = `<select id="edit-percent-${id}" class="select edit-input" aria-label="Trọng số quá trình" title="Trọng số quá trình">${weightOptions}</select>`;
+    row.children[7].innerHTML = `<div class="row-actions">
+        <button type="button" onclick="saveCourseEdit(${id})" class="icon-btn sm ok" style="width:34px;height:34px" title="Lưu sửa" aria-label="Lưu thay đổi">${ICON_CHECK}</button>
+        <button type="button" onclick="cancelEdit()" class="icon-btn sm danger" style="width:34px;height:34px" title="Huỷ sửa" aria-label="Huỷ sửa">${ICON_X}</button>
+      </div>`;
+    const nameInput = document.getElementById(`edit-name-${id}`);
+    if (nameInput) { nameInput.focus(); if (nameInput.select) nameInput.select(); }
+}
+function cancelEdit() { renderCourses(); }
+function saveCourseEdit(id) {
+    const course = coursesList.find(c => c.id === id);
+    if (!course) return;
+    const nameVal = document.getElementById(`edit-name-${id}`).value.trim();
+    const credits = Number(document.getElementById(`edit-credits-${id}`).value);
+    const classScore = parseFloat(document.getElementById(`edit-class-${id}`).value);
+    const examScore = parseFloat(document.getElementById(`edit-exam-${id}`).value);
+    const classPercent = parseInt(document.getElementById(`edit-percent-${id}`).value);
+    if (!nameVal) { showToast('Tên môn học không được để trống', 'error'); highlightInputError(`edit-name-${id}`); return; }
+    if (!Number.isInteger(credits) || credits < 1 || credits > 10) { showToast('Số tín chỉ phải là số nguyên từ 1 đến 10', 'error'); highlightInputError(`edit-credits-${id}`); return; }
+    if (isNaN(classScore) || classScore < 0 || classScore > 10) { showToast('Điểm quá trình phải từ 0 đến 10', 'error'); highlightInputError(`edit-class-${id}`); return; }
+    if (isNaN(examScore) || examScore < 0 || examScore > 10) { showToast('Điểm thi phải từ 0 đến 10', 'error'); highlightInputError(`edit-exam-${id}`); return; }
+    if (isNaN(classPercent)) { showToast('Trọng số chưa hợp lệ', 'error'); return; }
+    const w = classPercent / 100;
+    const finalScore = Math.round(((classScore * w) + (examScore * (1 - w))) * 100) / 100;
+    Object.assign(course, {
+        name: nameVal, credits: credits, classScore: classScore, examScore: examScore,
+        classPercent: classPercent, finalScore: finalScore,
+        letterGrade: getLetterGrade(finalScore), gpa4: getGpa4(finalScore)
+    });
+    saveCoursesToStorage();
+    renderCourses();
+    const updatedRow = document.querySelector(`tr[data-course-id="${id}"]`);
+    if (updatedRow) updatedRow.classList.add('row-new');
+    showToast(`Đã cập nhật môn "${nameVal}"!`, 'success');
 }
 function saveCoursesToStorage() {
     try {
@@ -830,11 +1850,112 @@ function loadSavedCourses() {
             classScore: c.classScore,
             examScore: c.examScore,
             finalScore: finalScore,
+            classPercent: deriveClassPercent(c),
             letterGrade: getLetterGrade(finalScore),
             gpa4: getGpa4(finalScore)
         };
     }) : [];
     renderCourses();
+}
+
+/* phân bố điểm chữ + môn đang kéo GPA xuống nhất (bỏ môn đó ra thì GPA tăng bao nhiêu) */
+function updateDistribution(currentGpa4, totalCredits, weightedGpa4Sum) {
+    const bar = document.getElementById('dist-bar');
+    const legend = document.getElementById('dist-legend');
+    const insight = document.getElementById('dist-insight');
+    const summary = document.getElementById('dist-summary');
+    if (!bar || !legend || !insight) return;
+    const groups = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+    const bgVar = { A: 'var(--gA)', B: 'var(--gB)', C: 'var(--gC)', D: 'var(--gD)', F: 'var(--gF)' };
+    coursesList.forEach(c => {
+        const k = c.letterGrade.charAt(0);
+        if (groups[k] !== undefined) groups[k]++;
+    });
+    const total = coursesList.length;
+    if (summary) summary.textContent = total ? `${total} môn · ${totalCredits} tín chỉ` : '';
+    if (total === 0) {
+        bar.innerHTML = '';
+        bar.setAttribute('aria-label', 'Chưa có dữ liệu');
+        legend.innerHTML = '<span>Chưa có môn nào được lưu</span>';
+        insight.textContent = '';
+        return;
+    }
+    const order = ['A', 'B', 'C', 'D', 'F'];
+    bar.innerHTML = order.filter(k => groups[k] > 0).map(k => {
+        const pct = groups[k] / total * 100;
+        return `<span class="dist-seg seg-${k.toLowerCase()}" style="width:${pct.toFixed(1)}%">${pct >= 8 ? k : ''}</span>`;
+    }).join('');
+    bar.setAttribute('aria-label', 'Phân bố điểm chữ: ' + order.map(k => `${k} ${groups[k]} môn`).join(', '));
+    legend.innerHTML = order.filter(k => groups[k] > 0).map(k => {
+        const pct = Math.round(groups[k] / total * 100);
+        return `<span><span class="dot" style="background:${bgVar[k]}"></span>${k} · ${groups[k]} môn · ${pct}%</span>`;
+    }).join('');
+    if (total === 1) {
+        insight.textContent = 'Lưu thêm môn nữa để xem môn nào đang kéo GPA.';
+        return;
+    }
+    let worst = null, worstPull = 0;
+    coursesList.forEach(c => {
+        const restCredits = totalCredits - c.credits;
+        if (restCredits <= 0) return;
+        const gpaWithout = (weightedGpa4Sum - c.gpa4 * c.credits) / restCredits;
+        const pull = gpaWithout - currentGpa4;
+        if (pull > worstPull) { worstPull = pull; worst = c; }
+    });
+    insight.innerHTML = (worst && worstPull > 0.005)
+        ? `Môn <strong>${escapeHtml(worst.name)}</strong> đang kéo GPA xuống nhiều nhất (khoảng −${worstPull.toFixed(2)} so với khi bỏ môn này).`
+        : 'Không môn nào kéo GPA rõ rệt — cứ giữ phong độ này.';
+}
+
+/* kế hoạch GPA: cần trung bình hệ 4 bao nhiêu ở phần tín chỉ còn lại */
+function updatePlan() {
+    const targetRange = document.getElementById('plan-target-range');
+    const creditsInput = document.getElementById('plan-remaining-credits');
+    const reqEl = document.getElementById('plan-required');
+    const msgEl = document.getElementById('plan-msg');
+    if (!targetRange || !creditsInput || !reqEl || !msgEl) return;
+    const target = parseFloat(targetRange.value);
+    const remaining = parseInt(creditsInput.value, 10);
+    const targetOut = document.getElementById('plan-target-out');
+    if (targetOut && Number.isFinite(target)) targetOut.textContent = `${target.toFixed(2)} · ${getClassification(target)}`;
+
+    let totalCredits = 0, weightedSum = 0;
+    coursesList.forEach(c => { totalCredits += c.credits; weightedSum += c.gpa4 * c.credits; });
+    const currentGpa = totalCredits > 0 ? weightedSum / totalCredits : 0;
+
+    const curEl = document.getElementById('plan-current-gpa');
+    const metaEl = document.getElementById('plan-current-meta');
+    const barFill = document.getElementById('plan-bar-fill');
+    const result = document.getElementById('plan-result');
+    if (curEl) curEl.textContent = currentGpa.toFixed(2);
+    if (metaEl) metaEl.textContent = totalCredits > 0 ? `(${totalCredits} tín chỉ đã lưu)` : '(chưa có môn nào)';
+    if (result) result.classList.remove('res-ok', 'res-sure', 'res-no');
+    if (barFill) barFill.style.width = '0%';
+
+    if (!Number.isFinite(remaining) || remaining <= 0) {
+        reqEl.textContent = '—';
+        msgEl.textContent = 'Nhập số tín chỉ còn lại lớn hơn 0 để tính.';
+        return;
+    }
+    if (totalCredits === 0) {
+        reqEl.textContent = '—';
+        msgEl.textContent = 'Hãy tính và lưu ít nhất một môn ở form trên, kế hoạch sẽ hiện ngay tại đây.';
+        return;
+    }
+    const required = (target * (totalCredits + remaining) - weightedSum) / remaining;
+    const rounded = Math.round(required * 100) / 100;
+    reqEl.textContent = rounded.toFixed(2);
+    if (barFill) barFill.style.width = Math.min(100, Math.max(0, rounded / 4 * 100)) + '%';
+    if (rounded > 4) {
+        if (result) result.classList.add('res-no');
+        msgEl.innerHTML = `Mục tiêu <strong>${target.toFixed(2)}</strong> khó đạt: phần còn lại cần trung bình <strong>${rounded.toFixed(2)}</strong>/4.0, vượt thang tối đa.`;
+    } else if (rounded <= 0) {
+        if (result) result.classList.add('res-sure');
+        msgEl.innerHTML = `Đã chắc chắn đạt <strong>${target.toFixed(2)}</strong> — kể cả khi các môn còn lại đạt 0.0, GPA cuối vẫn không dưới mục tiêu.`;
+    } else {
+        if (result) result.classList.add('res-ok');
+        msgEl.innerHTML = `Cần đạt trung bình ít nhất <strong>${rounded.toFixed(2)}</strong>/4.0 ở <strong>${remaining} tín chỉ</strong> còn lại để chạm mốc <strong>${target.toFixed(2)}</strong> (${getClassification(target)}).`;
+    }
 }
 
 function renderCourses() {
@@ -857,7 +1978,13 @@ function renderCourses() {
     document.getElementById('summary-gpa4').textContent = cumulativeGpa4.toFixed(2);
     document.getElementById('summary-gpa10').textContent = cumulativeGpa10.toFixed(2);
     document.getElementById('header-gpa4').textContent = cumulativeGpa4.toFixed(2);
-    document.getElementById('summary-classification').textContent = totalCredits > 0 ? getClassification(cumulativeGpa4) : 'Chưa có';
+    const classificationText = totalCredits > 0 ? getClassification(cumulativeGpa4) : 'Chưa có';
+    document.getElementById('summary-classification').textContent = classificationText;
+    if (lastClassification && lastClassification !== 'Xuất sắc' && classificationText === 'Xuất sắc') launchConfetti();
+    lastClassification = classificationText;
+    updateGpaRing(cumulativeGpa4);
+    updateDistribution(cumulativeGpa4, totalCredits, weightedGpa4Sum);
+    updatePlan();
 
     if (filteredCourses.length === 0) {
         const emptyMessage = rawQuery
@@ -872,15 +1999,18 @@ function renderCourses() {
     }
 
     tbody.innerHTML = filteredCourses.map(c => `
-        <tr>
-            <td class="strong">${escapeHtml(c.name)}</td>
-            <td class="ctr mono">${c.credits}</td>
-            <td class="ctr mono">${c.classScore.toFixed(1)}</td>
-            <td class="ctr mono">${c.examScore.toFixed(1)}</td>
-            <td class="ctr brand">${c.finalScore.toFixed(2)}</td>
-            <td class="ctr"><span class="${getBadgeClass(c.letterGrade)}">${c.letterGrade}</span></td>
-            <td class="ctr mono">${c.gpa4.toFixed(1)}</td>
+        <tr data-course-id="${c.id}">
+            <td class="strong" data-label="Môn học">${escapeHtml(c.name)}</td>
+            <td class="ctr mono" data-label="Tín chỉ">${c.credits}</td>
+            <td class="ctr mono" data-label="Điểm quá trình">${c.classScore.toFixed(1)}</td>
+            <td class="ctr mono" data-label="Điểm thi">${c.examScore.toFixed(1)}</td>
+            <td class="ctr brand" data-label="Tổng kết (10)">${c.finalScore.toFixed(2)}</td>
+            <td class="ctr" data-label="Điểm chữ"><span class="${getBadgeClass(c.letterGrade)}">${c.letterGrade}</span></td>
+            <td class="ctr mono" data-label="Thang 4">${c.gpa4.toFixed(1)}</td>
             <td class="end">
+                <button onclick="editCourse(${c.id})" class="icon-btn sm" style="width:34px;height:34px;margin-right:6px" title="Sửa môn" aria-label="Sửa môn ${escapeHtml(c.name)}">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
                 <button onclick="deleteCourse(${c.id})" class="icon-btn sm danger" style="width:34px;height:34px" title="Xóa môn" aria-label="Xóa môn ${escapeHtml(c.name)}">
                     <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>
@@ -949,8 +2079,9 @@ function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
 }
 </script>
+<script src="../assets/depth.js"></script>
 <div data-ck-footer></div>
-<script src="../assets/app.js?v=20261017d"></script>
+<script src="../assets/app.js?v=20261221a"></script>
 <script src="../assets/data.js"></script>
 </body>
 </html>
