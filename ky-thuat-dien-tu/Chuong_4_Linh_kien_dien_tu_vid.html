@@ -33,7 +33,17 @@ small{color:var(--mut);display:block;margin-top:8px}
 #fig svg.rl{max-height:none}#fig svg.rl text{font-size:9px}.fl{animation:flo 4s ease-in-out infinite}@keyframes flo{50%{transform:translateY(-2px)}}.gl{animation:gl 1.6s ease-in-out infinite}@keyframes gl{0%,100%{opacity:.05}50%{opacity:.5}}.spin,.stp,.sw,.arm,.vib{transform-box:fill-box;transform-origin:50% 50%}.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.stp{animation:sp 3s steps(8) infinite}.sw{animation:swp 2.4s ease-in-out infinite alternate}@keyframes swp{from{transform:rotate(-35deg)}to{transform:rotate(35deg)}}.arm{transform-origin:50% 100%;animation:arm 2.4s ease-in-out infinite alternate}@keyframes arm{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(-28deg)}}.vib{animation:vb .16s linear infinite alternate}@keyframes vb{to{transform:scale(1.05)}}.bm{animation:bm .8s linear infinite}@keyframes bm{to{stroke-dashoffset:-6}}.fw{animation:fw 1.4s linear infinite}@keyframes fw{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(84px);opacity:0}}.sg{transition:opacity .2s}
 .xv{animation:xv .1s linear infinite alternate}@keyframes xv{to{transform:translateX(1px)}}.wv{animation:wv 1s linear infinite}@keyframes wv{to{transform:translateX(var(--d,-20px))}}
 .rt{font-size:.8rem;font-weight:600;color:var(--mut);margin-top:12px}
-</style></head><body><main>
+</style><!-- PWA: cài trang như app + học offline -->
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#034EA2">
+<meta name="application-name" content="CƠ KHÍ HUIT">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CƠ KHÍ HUIT">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<script src="../assets/pwa.js" defer></script>
+</head><body><main>
 <h1>Chương 4 · Linh kiện điện tử</h1>
 <nav id="nv"></nav>
 <div id="tools"><label for="jp" style="font-size:.85rem">Chuyển đến bài: </label><select id="jp" hidden></select></div>

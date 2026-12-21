@@ -1,0 +1,57 @@
+{
+  "name": "CƠ KHÍ HUIT",
+  "short_name": "Cơ khí HUIT",
+  "description": "Cổng học tập và ôn luyện dành cho sinh viên Khoa Công nghệ Cơ khí, Trường Đại học Công Thương TP. Hồ Chí Minh.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F8FA",
+  "theme_color": "#034EA2",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Luyện tập",
+      "short_name": "Luyện tập",
+      "description": "Mở trang chủ và vào lò ôn luyện",
+      "url": "./index.html#lb",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Lịch sử làm bài",
+      "short_name": "Lịch sử",
+      "description": "Xem lại các bài đã làm",
+      "url": "./lich-su-lam-bai.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Thi thử",
+      "short_name": "Thi thử",
+      "description": "Làm đề thi thử",
+      "url": "./thi-thu.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

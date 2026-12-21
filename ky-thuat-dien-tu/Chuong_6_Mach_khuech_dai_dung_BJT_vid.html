@@ -76,7 +76,17 @@ main{padding-bottom:150px}
 .spin{transform-box:fill-box;transform-origin:50% 50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .wv{animation:wv 1s linear infinite}@keyframes wv{to{transform:translateX(var(--d,-20px))}}
 .up{animation:up 1.8s linear infinite}@keyframes up{0%{transform:translateY(0);opacity:0}10%,85%{opacity:1}100%{transform:translateY(-58px);opacity:0}}
-</style></head><body><main>
+</style><!-- PWA: cài trang như app + học offline -->
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#034EA2">
+<meta name="application-name" content="CƠ KHÍ HUIT">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CƠ KHÍ HUIT">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<script src="../assets/pwa.js" defer></script>
+</head><body><main>
 <h1>Chương 6 · Các mạch khuếch đại tín hiệu nhỏ tần số thấp dùng BJT</h1>
 <nav id="nv"></nav>
 <div id="tools"><select id="jp" aria-label="Chuyển đến bài hoặc mục"></select></div>

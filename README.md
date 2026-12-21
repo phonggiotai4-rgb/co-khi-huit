@@ -17,6 +17,8 @@ de-cuong-trac-nghiem.html  Đề cương trắc nghiệm   ← chưa được li
 
 assets/               Tài nguyên dùng chung cho MỌI trang
   app.css, app.js       giao diện + điều hướng (menu, lọc trang)
+  pwa.js                đăng ký service worker (PWA / học offline)
+  icons/                icon 192/512/maskable/apple-touch dùng cho manifest
   data.js               dữ liệu môn học / lộ trình / thời khoá biểu
   quiz-bank/            ngân hàng câu hỏi tách theo môn (web dùng thư mục này)
     core.js             khởi tạo CK.QUIZ / CK.PART_QUIZ + hàm đếm câu
@@ -85,6 +87,28 @@ quan-tri-chat-luong/  Quản trị chất lượng — luyen-tap.html, quiz.html
 quan-tri-chuoi-cung-ung/  Quản trị chuỗi cung ứng — luyen-tap.html, quiz.html,
                       thi-quan-tri-chuoi-cung-ung-ngau-nhien.html
 pmt-ems/              trang mô phỏng OMR (chọn môn, vào thi thử)
+```
+
+## PWA / học offline
+
+Site "cài" được như app và mở được hoàn toàn khi không có mạng:
+
+- `manifest.json` (gốc) — tên, icon, màu chủ đề, lối tắt.
+- `sw.js` (gốc) — service worker precache toàn bộ site; danh sách file và
+  phiên bản cache nằm giữa hai marker `BEGIN/END GENERATED`.
+- `assets/pwa.js` — đăng ký service worker; mọi trang HTML đều nhúng script này.
+- `assets/icons/` — icon PWA (192, 512, maskable, apple-touch).
+
+Service worker chỉ chạy khi trang được phục vụ qua http(s) (https hoặc
+localhost) — mở thẳng `file://` vẫn xem được nhưng không cài/offline qua SW.
+Sau lần mở đầu tiên (online), toàn bộ trang nằm trong cache: học offline được.
+Font Google dùng bản dự phòng nếu chưa từng tải; video YouTube cần mạng.
+
+Sau khi thêm/sửa/xoá trang hoặc tài nguyên, chạy lại:
+
+```powershell
+node tools/scripts/add-pwa-tags.js     # gắn thẻ PWA cho trang HTML mới (an toàn chạy lại)
+node tools/scripts/gen-sw-precache.js  # sinh lại danh sách precache + phiên bản cache
 ```
 
 ## Quy ước đường dẫn

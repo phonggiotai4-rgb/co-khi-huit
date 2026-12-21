@@ -38,7 +38,17 @@ footer{position:sticky;bottom:0;background:var(--card);border-top:1.5px solid va
 #ctl button{font:600 .95rem inherit;font-family:inherit;padding:9px 16px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
 #ctl #play{background:var(--ink);color:var(--card);min-width:110px}
 button:focus-visible{outline:3px solid var(--f1);outline-offset:2px}
-</style></head><body>
+</style><!-- PWA: cài trang như app + học offline -->
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#034EA2">
+<meta name="application-name" content="CƠ KHÍ HUIT">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CƠ KHÍ HUIT">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<script src="../../assets/pwa.js" defer></script>
+</head><body>
 <nav id="tabs"></nav>
 <section id="stage"><div class="tw"><table id="tt"></table></div><div id="board"><h2 id="ttl"></h2><div id="lines"></div></div></section>
 <footer><p id="sub"></p><div id="bar"><i></i></div><div id="ctl"><button id="prev">Trước</button><button id="play">Phát</button><button id="next">Tiếp</button></div></footer>

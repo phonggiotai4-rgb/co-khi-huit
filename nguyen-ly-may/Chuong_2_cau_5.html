@@ -38,7 +38,17 @@ button.on{border-color:var(--ac);color:var(--ac)}
 .sc label{display:flex;align-items:center;gap:6px;flex:1;min-width:140px}
 .sc input[type=range]{flex:1;min-width:0;accent-color:var(--ac)}
 @media (min-width:820px){main{max-width:1080px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:0 20px;align-items:start}main>h1{grid-column:1/-1}.sim{position:sticky;top:12px;margin-top:0}}
-</style></head><body><main>
+</style><!-- PWA: cài trang như app + học offline -->
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#034EA2">
+<meta name="application-name" content="CƠ KHÍ HUIT">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CƠ KHÍ HUIT">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<script src="../assets/pwa.js" defer></script>
+</head><body><main>
 <h1>Tìm v₂₁, aʳ₂₁, v₃ và a₃</h1>
 <div class="lec">
 <div class="card"><svg viewBox="0 0 380 340" role="img" aria-label="Minh hoạ từng bước giải bài toán">

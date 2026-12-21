@@ -97,7 +97,17 @@ small{color:var(--mut);display:block;margin-top:8px}
 #ps{align-self:center;font-size:.85rem;color:var(--mut)}#ph{align-items:center;flex-wrap:wrap}
 #sheet{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--bg);color:var(--ink);padding:14px 14px 40px;line-height:1.5}#sheet[hidden]{display:none}#sheet h2{margin:0 0 4px;font-size:1.15rem}#sheet .tb{display:flex;gap:8px;margin:8px 0 12px}#sheet .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}#sheet .cd{border:1px solid var(--ln);border-radius:10px;padding:8px 11px;background:var(--card);break-inside:avoid;font-size:.9rem}#sheet .cd b{display:block;margin-bottom:3px}#sheet ol{margin:2px 0 4px;padding-left:20px}#sheet .w{color:#b45309;font-size:.85rem}
 @media print{body>*:not(#sheet){display:none!important}#sheet{position:static;overflow:visible;background:#fff;color:#000;padding:0}#sheet .tb{display:none}#sheet .gr{grid-template-columns:1fr 1fr;gap:6px}#sheet .cd{background:#fff;font-size:10.5px;padding:5px 8px;border-color:#999}#sheet .w{color:#000}}
-</style></head><body><main>
+</style><!-- PWA: cài trang như app + học offline -->
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#034EA2">
+<meta name="application-name" content="CƠ KHÍ HUIT">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CƠ KHÍ HUIT">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<script src="../assets/pwa.js" defer></script>
+</head><body><main>
 <h1>Chương 7. Các mạch ứng dụng bộ khuếch đại thuật toán</h1>
 <nav id="nv"></nav>
 <div id="tools"><label for="jp" style="font-size:.85rem">Chuyển đến bài: </label><select id="jp"></select></div>

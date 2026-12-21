@@ -31,7 +31,17 @@ button.on{border-color:var(--ac);color:var(--ac)}
 .dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
 .dots button{padding:0;width:26px;min-height:8px;height:8px;border-radius:4px}
 .dots button.cur{background:var(--ac);border-color:var(--ac)}
-</style></head><body><main>
+</style><!-- PWA: cài trang như app + học offline -->
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#034EA2">
+<meta name="application-name" content="CƠ KHÍ HUIT">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CƠ KHÍ HUIT">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<script src="../assets/pwa.js" defer></script>
+</head><body><main>
 <h1>Vận tốc và gia tốc điểm B₂</h1>
 <div class="card"><svg viewBox="0 0 380 340" role="img" aria-label="Minh hoạ từng bước giải bài toán">
 <defs>

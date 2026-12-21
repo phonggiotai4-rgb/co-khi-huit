@@ -89,7 +89,17 @@ small{color:var(--mut);display:block;margin-top:8px}
 .ac{animation:ac .5s ease-in-out infinite alternate}@keyframes ac{to{opacity:.2}}
 .chg{transform-box:fill-box;transform-origin:50% 100%;animation:chg 1s ease-out infinite}@keyframes chg{0%{transform:scaleY(.62)}20%{transform:scaleY(.9)}100%{transform:scaleY(.62)}}
 @media(prefers-reduced-motion:reduce){.bd{opacity:1}}
-</style></head><body><main>
+</style><!-- PWA: cài trang như app + học offline -->
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#034EA2">
+<meta name="application-name" content="CƠ KHÍ HUIT">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CƠ KHÍ HUIT">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<script src="../assets/pwa.js" defer></script>
+</head><body><main>
 <h1>Chương 5 · Mạch nguồn ổn áp</h1>
 <nav id="nv"></nav>
 <div id="tools"><select id="jp" aria-label="Chuyển đến bài"></select><button id="pib" type="button"></button></div>
