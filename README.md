@@ -6,6 +6,7 @@ Trang ôn tập + tra cứu nội bộ (mở `index.html` trực tiếp bằng t
 
 ```
 index.html            Trang chủ (nav chính, dẫn tới các trang con)
+huong-dan-app.html    Hướng dẫn cài PWA, dùng như app và học offline
 tinh-nang.html        Trang giới thiệu tính năng
 lich-su-lam-bai.html  Lịch sử làm bài (lưu localStorage)
 ca-nhan.html          Hồ sơ cá nhân
@@ -18,6 +19,7 @@ de-cuong-trac-nghiem.html  Đề cương trắc nghiệm   ← chưa được li
 assets/               Tài nguyên dùng chung cho MỌI trang
   app.css, app.js       giao diện + điều hướng (menu, lọc trang)
   pwa.js                đăng ký service worker (PWA / học offline)
+  progress.js           chuỗi ngày học + sao lưu/khôi phục/đặt lại tiến độ (CK.progress)
   icons/                icon 192/512/maskable/apple-touch dùng cho manifest
   data.js               dữ liệu môn học / lộ trình / thời khoá biểu
   quiz-bank/            ngân hàng câu hỏi tách theo môn (web dùng thư mục này)

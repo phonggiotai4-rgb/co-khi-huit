@@ -383,6 +383,7 @@
 <meta name="apple-mobile-web-app-title" content="CƠ KHÍ HUIT">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <script src="assets/pwa.js" defer></script>
+<script src="assets/progress.js"></script>
 </head>
 <body data-depth="0">
 
@@ -403,6 +404,10 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>
         Xuất Ảnh
       </button>
+      <a class="ck-btn ghost" href="ca-nhan.html#tien-do">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+        Sao lưu dữ liệu
+      </a>
       <a class="ck-btn" href="index.html#lb">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v15H5zM8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>
         Ôn tập ngay
@@ -475,7 +480,7 @@
 
 <div data-ck-footer></div>
 
-<script src="assets/app.js?v=20261221a"></script>
+<script src="assets/app.js?v=20261221c"></script>
 <script src="assets/data.js"></script>
 <script>
 (function () {
@@ -506,7 +511,7 @@
       { l: "Tổng câu đã làm", v: totalQ, u: "câu" },
       { l: "Độ đúng trung bình", v: totalQ ? Math.round(totalC / totalQ * 100) : 0, u: "%" },
       { l: "Môn đã làm", v: CK.history.bySubject().length, u: "môn" },
-      { l: "Chuỗi ngày ôn", v: CK.history.streak(), u: "ngày" }
+      { l: "Chuỗi ngày ôn", v: (CK.progress ? CK.progress.summary().streak : CK.history.streak()), u: "ngày" }
     ].map(function (k) {
       return '<div class="kpi glass g1"><p class="l">' + k.l + '</p><p class="v">' + k.v +
              ' <small>' + k.u + '</small></p></div>';

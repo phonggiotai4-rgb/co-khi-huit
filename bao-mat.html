@@ -25,6 +25,7 @@
 <meta name="apple-mobile-web-app-title" content="CƠ KHÍ HUIT">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <script src="assets/pwa.js" defer></script>
+<script src="assets/progress.js"></script>
 </head>
 <body data-depth="0">
 
@@ -96,6 +97,11 @@
             <td>Trang <a href="lich-su-lam-bai.html">Lịch sử làm bài</a></td>
           </tr>
           <tr>
+            <td><code>ck-activity-v1</code></td>
+            <td>Chuỗi ngày học: ngày nào có mở trang học, số lượt mở mỗi ngày, lần hoạt động gần nhất</td>
+            <td>Tự động ghi khi mở trang học; hiển thị ở trang <a href="ca-nhan.html">Cá nhân</a></td>
+          </tr>
+          <tr>
             <td><code>gradeMaster_subjects</code></td>
             <td>Môn đã quy đổi: điểm 10, điểm thang 4, số tín chỉ</td>
             <td>Trang Quy đổi điểm số</td>
@@ -135,6 +141,13 @@
       Hồ sơ lưu ở trang <a href="ca-nhan.html">Cá nhân</a> được dùng để điền sẵn màn
       <strong>Thông tin sinh viên</strong> của trang PMT-EMS; chiều đồng bộ chỉ đi
       <strong>từ Cá nhân sang PMT-EMS</strong> — PMT-EMS không ghi thay đổi nào vào hồ sơ.
+    </p>
+
+    <p>
+      <strong>Sao lưu và khôi phục:</strong> trang <a href="ca-nhan.html#tien-do">Cá nhân</a>
+      có thể xuất các khoá trên ra một file JSON để mang sang máy khác, và nhập lại khi cần.
+      File sao lưu chứa hồ sơ cá nhân và lịch sử học tập dưới dạng văn bản thường —
+      hãy giữ file cẩn thận. Khôi phục sẽ <em>thay thế</em> dữ liệu hiện có trên máy.
     </p>
 
     <h2 id="muc-2">2. Chúng tôi KHÔNG làm gì</h2>
@@ -251,6 +264,6 @@
 
 <div data-ck-footer></div>
 
-<script src="assets/app.js?v=20261221a"></script>
+<script src="assets/app.js?v=20261221c"></script>
 </body>
 </html>

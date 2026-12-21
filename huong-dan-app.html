@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dùng như app — CƠ KHÍ HUIT</title>
+<meta name="description" content="Cách cài CƠ KHÍ HUIT như app trên Android, iPhone/iPad và máy tính; học offline sau lần mở đầu tiên, cập nhật và sao lưu tiến độ.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=20261214b">
+<style>
+.page-head{margin-bottom:var(--gutter)}
+.page-head .ck-page-sub{max-width:78ch}
+
+/* ── Khối mời cài đặt ─────────────────────────────────────────────── */
+.install-hero{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;
+  padding:28px 30px;border-radius:var(--r-xl);margin-bottom:22px;
+  box-shadow:var(--sh-md),inset 0 1px 0 var(--hi);
+}
+.install-hero::before{
+  content:"";position:absolute;z-index:-1;right:-90px;bottom:-140px;width:360px;height:360px;
+  border-radius:50%;background:radial-gradient(circle,var(--brand-10),transparent 68%);
+  pointer-events:none;
+}
+.ih-title{margin:0 0 8px;font:800 clamp(22px,3vw,30px)/1.15 var(--font-display);
+  letter-spacing:-.02em;color:var(--text-strong)}
+.ih-sub{margin:0;max-width:62ch;font-size:14.5px;line-height:1.7;color:var(--text)}
+.install-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+#installNote{font-size:12.5px;color:var(--text-muted)}
+/* .ck-btn đặt display:inline-flex nên phải tự tắt khi có [hidden] */
+#btnInstall[hidden]{display:none}
+.install-art{
+  position:relative;z-index:1;width:clamp(116px,16vw,164px);aspect-ratio:1;flex:none;
+  border-radius:30px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-deep));
+  box-shadow:0 20px 44px rgba(3,78,162,.34),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.install-art img{width:66%;height:66%;object-fit:contain;background:#fff;border-radius:50%;padding:7px}
+
+/* ── Hướng dẫn theo thiết bị ───────────────────────────────────────── */
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(286px,1fr));gap:18px;margin-bottom:22px}
+.guide-card{padding:22px 24px;border-radius:var(--r-xl);box-shadow:var(--sh-sm),inset 0 1px 0 var(--hi)}
+.guide-card .g-ico{
+  width:46px;height:46px;border-radius:var(--r-md);display:grid;place-items:center;margin-bottom:14px;
+  background:linear-gradient(135deg,var(--brand-10),var(--brand-06));
+  border:1px solid var(--brand-25);color:var(--brand);
+}
+.guide-card .g-ico svg{width:22px;height:22px}
+.guide-card h2{margin:0 0 4px;font:700 17px/1.3 var(--font-display);color:var(--text-strong);letter-spacing:-.01em}
+.guide-card .g-sub{margin:0 0 16px;font-size:12.5px;color:var(--text-muted)}
+.guide-card ol{list-style:none;margin:0;padding:0;counter-reset:step;display:grid;gap:11px}
+.guide-card li{
+  counter-increment:step;position:relative;padding-left:34px;
+  font-size:13.5px;line-height:1.6;color:var(--text);
+}
+.guide-card li::before{
+  content:counter(step);position:absolute;left:0;top:1px;
+  width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font:700 11px/1 var(--font-mono);
+  background:var(--grad-brand);color:#fff;box-shadow:0 3px 8px rgba(3,78,162,.25);
+}
+.guide-card li b{color:var(--text-strong)}
+.guide-card .tip{
+  margin:16px 0 0;padding-top:12px;border-top:1px solid var(--brand-06);
+  font-size:12.5px;line-height:1.6;color:var(--text-muted);
+}
+
+/* ── Ghi chú ──────────────────────────────────────────────────────── */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.note-card{padding:22px 24px;border-radius:var(--r-xl);box-shadow:var(--sh-sm),inset 0 1px 0 var(--hi)}
+.note-card h2{margin:0 0 10px;font:700 17px/1.3 var(--font-display);color:var(--text-strong);letter-spacing:-.01em}
+.note-card p{margin:0 0 10px;font-size:13.5px;line-height:1.7;color:var(--text)}
+.note-card p:last-child{margin-bottom:0}
+.note-card ul{margin:0 0 12px;padding-left:1.15em;font-size:13.5px;line-height:1.75}
+.note-card li{margin-bottom:5px}
+.note-card b{color:var(--text-strong)}
+.note-card .ck-btn{margin-top:4px}
+
+/* Câu hỏi thường gặp */
+.faq details{border-bottom:1px solid var(--brand-06);padding:11px 0}
+.faq details:last-of-type{border-bottom:0;padding-bottom:0}
+.faq summary{
+  cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:9px;
+  font:600 13.5px/1.5 var(--font-display);color:var(--text-strong);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{
+  content:"+";width:18px;height:18px;flex:none;margin-top:2px;display:grid;place-items:center;
+  border:1px solid var(--brand-25);border-radius:50%;
+  font:700 14px/1 var(--font-mono);color:var(--brand);
+}
+.faq details[open] summary::before{content:"–"}
+.faq details p{margin:8px 0 2px 27px;font-size:13px;line-height:1.7;color:var(--text-muted)}
+
+/* ── Nền tối ─────────────────────────────────────────────────────── */
+:root[data-theme="dark"] .guide-card .g-ico{color:#A6CDF8}
+:root[data-theme="dark"] .install-actions .ck-btn.ghost{
+  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border-color:rgba(255,255,255,.16);
+}
+
+@media (max-width:720px){
+  .install-hero{grid-template-columns:1fr;padding:24px 20px}
+  .install-art{display:none}
+  .guide-card,.note-card{padding:20px}
+}
+</style>
+<!-- PWA: cài trang như app + học offline -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#034EA2">
+<meta name="application-name" content="CƠ KHÍ HUIT">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CƠ KHÍ HUIT">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script src="assets/pwa.js" defer></script>
+<script src="assets/progress.js"></script>
+</head>
+<body data-depth="0">
+
+<div data-ck-nav=""></div>
+
+<main class="ck-wrap">
+
+  <header class="page-head fx-head">
+    <p class="fx-eyebrow"><i class="dot" aria-hidden="true"></i>Cài đặt · Học offline · Miễn phí</p>
+    <h1 class="ck-page-title">Dùng như app</h1>
+    <p class="ck-page-sub">
+      CƠ KHÍ HUIT là ứng dụng web (PWA): cài lên màn hình chính, mở trong một cửa sổ riêng
+      như app thật, và sau lần đầu online thì học được cả khi mất mạng.
+    </p>
+  </header>
+
+  <section class="install-hero glass g2" aria-labelledby="ihTitle">
+    <div>
+      <h2 class="ih-title" id="ihTitle">Cài một lần, học mọi lúc</h2>
+      <p class="ih-sub">
+        Không cần App Store, không cần tài khoản. Toàn bộ bài học, đề cương và đề luyện
+        được lưu trên thiết bị sau lần mở đầu tiên khi có mạng.
+      </p>
+      <div class="install-actions">
+        <button class="ck-btn" id="btnInstall" type="button" hidden>Cài đặt app</button>
+        <a class="ck-btn ghost" href="#android">Xem hướng dẫn theo thiết bị</a>
+        <span id="installNote" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="install-art" aria-hidden="true"><img src="assets/logo.png" alt=""></div>
+  </section>
+
+  <section class="guide-grid" aria-label="Hướng dẫn cài theo thiết bị">
+
+    <article class="guide-card glass g1" id="android">
+      <span class="g-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+      </span>
+      <h2>Android</h2>
+      <p class="g-sub">Chrome · Edge · Samsung Internet</p>
+      <ol>
+        <li>Mở trang này bằng <b>Chrome</b> khi đang có mạng.</li>
+        <li>Bấm nút <b>⋮</b> ở góc trên phải → chọn <b>“Cài đặt ứng dụng”</b> (một số bản ghi là “Thêm vào màn hình chính”).</li>
+        <li>Đặt tên nếu muốn → bấm <b>Cài đặt</b> / <b>Thêm</b>.</li>
+        <li>Biểu tượng CƠ KHÍ HUIT xuất hiện trên màn hình chính.</li>
+      </ol>
+      <p class="tip">Nếu trình duyệt hỗ trợ, nút “Cài đặt app” ở trên sẽ hiện ra và cài trực tiếp.</p>
+    </article>
+
+    <article class="guide-card glass g1" id="ios">
+      <span class="g-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5V3m0 0L8 7m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+      </span>
+      <h2>iPhone / iPad</h2>
+      <p class="g-sub">Bắt buộc dùng Safari</p>
+      <ol>
+        <li>Mở trang này bằng <b>Safari</b> (Chrome trên iOS không thêm được vào màn hình chính).</li>
+        <li>Bấm nút <b>Chia sẻ</b> — ô vuông có mũi tên chỉ lên.</li>
+        <li>Chọn <b>“Thêm vào Màn hình chính”</b>.</li>
+        <li>Bấm <b>Thêm</b> ở góc trên phải.</li>
+      </ol>
+      <p class="tip">iOS không có hộp thoại cài tự động, nên luôn phải làm qua nút Chia sẻ.</p>
+    </article>
+
+    <article class="guide-card glass g1" id="desktop">
+      <span class="g-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg>
+      </span>
+      <h2>Máy tính</h2>
+      <p class="g-sub">Chrome · Edge trên Windows, macOS, Linux</p>
+      <ol>
+        <li>Mở trang này bằng <b>Chrome</b> hoặc <b>Edge</b>.</li>
+        <li>Bấm biểu tượng <b>cài đặt</b> trên thanh địa chỉ (màn hình có mũi tên), hoặc menu <b>⋮ → “Cài đặt CƠ KHÍ HUIT”</b>.</li>
+        <li>Bấm <b>Cài đặt</b> — app mở trong cửa sổ riêng, có lối tắt trên desktop.</li>
+      </ol>
+      <p class="tip">Trên Edge: menu <b>… → Ứng dụng → Cài đặt trang web này dưới dạng ứng dụng</b>.</p>
+    </article>
+
+  </section>
+
+  <section class="notes" aria-label="Lưu ý khi dùng như app">
+
+    <article class="note-card glass g1" id="offline">
+      <h2>Học offline</h2>
+      <ul>
+        <li>Mở app <b>một lần khi có mạng</b> → toàn bộ trang học được lưu vào trình duyệt.</li>
+        <li>Lần sau mở <b>không cần mạng</b>: bài học, đề cương, luyện tập, lịch sử vẫn chạy.</li>
+        <li>Vẫn cần mạng cho: <b>video YouTube</b>, font Google (tự dùng font dự phòng), và vài trang mô phỏng dùng thư viện CDN.</li>
+        <li>Đừng xoá dữ liệu trình duyệt của trang, nếu không bản offline và tiến độ sẽ mất.</li>
+      </ul>
+    </article>
+
+    <article class="note-card glass g1" id="update">
+      <h2>Cập nhật app</h2>
+      <p>Không cần vào store. Mỗi lần mở app khi có mạng, bản mới được tải về ngầm; lần mở sau (hoặc tải lại trang) sẽ dùng bản mới.</p>
+      <p>Nếu thấy nội dung cũ: đóng app rồi mở lại khi có mạng. Gỡ app khỏi màn hình chính sẽ xoá cả bản offline đã lưu.</p>
+    </article>
+
+    <article class="note-card glass g1" id="data">
+      <h2>Dữ liệu &amp; sao lưu</h2>
+      <p>Hồ sơ, lịch sử làm bài, GPA và chuỗi ngày học lưu ngay trong trình duyệt của máy này — không có máy chủ nào giữ hộ.</p>
+      <p>Đổi máy hoặc xoá dữ liệu trình duyệt là mất tiến độ. Hãy <b>Xuất JSON</b> ở trang Cá nhân để sao lưu, và <b>Nhập JSON</b> khi cần khôi phục.</p>
+      <a class="ck-btn ghost" href="ca-nhan.html#tien-do">Sao lưu tiến độ</a>
+    </article>
+
+    <article class="note-card glass g1 faq" id="faq">
+      <h2>Câu hỏi thường gặp</h2>
+      <details>
+        <summary>Không thấy nút “Cài đặt app”?</summary>
+        <p>Nút chỉ hiện khi trình duyệt hỗ trợ cài trực tiếp. Cứ làm theo hướng dẫn ở trên: trên iPhone phải dùng Safari, trên Android/máy tính dùng menu trình duyệt.</p>
+      </details>
+      <details>
+        <summary>Cài app có tốn dung lượng không?</summary>
+        <p>Khoảng 22 MB cho toàn bộ học liệu, lưu trong bộ nhớ trình duyệt. Gỡ app khỏi màn hình chính (hoặc xoá dữ liệu trang) để giải phóng dung lượng.</p>
+      </details>
+      <details>
+        <summary>Có cần tài khoản hay đăng nhập không?</summary>
+        <p>Không. Không có tài khoản, không có máy chủ lưu dữ liệu. Mọi thứ nằm trên thiết bị của bạn.</p>
+      </details>
+      <details>
+        <summary>Dùng trên nhiều máy được không?</summary>
+        <p>Được, nhưng phải tự chuyển dữ liệu: Xuất JSON ở máy này rồi Nhập JSON ở máy kia (trang Cá nhân).</p>
+      </details>
+    </article>
+
+  </section>
+
+</main>
+
+<div data-ck-footer></div>
+
+<script src="assets/app.js?v=20261221c"></script>
+<script>
+(function () {
+  "use strict";
+  var btn = document.getElementById("btnInstall");
+  var note = document.getElementById("installNote");
+
+  /* pwa.js nạp defer nên có thể chưa chạy lúc script này chạy — luôn đọc lại */
+  function pwa() { return window.HUIT_PWA; }
+
+  function standalone() {
+    var p = pwa();
+    return p && p.isStandalone ? p.isStandalone()
+      : (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true;
+  }
+
+  function paint() {
+    if (standalone()) {
+      btn.hidden = true;
+      note.textContent = "Bạn đang dùng CƠ KHÍ HUIT như app.";
+      return;
+    }
+    var can = !!(pwa() && pwa().canInstall && pwa().canInstall());
+    btn.hidden = !can;
+    note.textContent = can
+      ? "Trình duyệt này cài được ngay."
+      : "Trình duyệt này chưa hỗ trợ cài trực tiếp — làm theo hướng dẫn bên dưới.";
+  }
+
+  btn.addEventListener("click", function () {
+    var p = pwa();
+    if (!p || !p.promptInstall) return;
+    p.promptInstall().then(function (outcome) {
+      if (outcome === "accepted") note.textContent = "Đang cài đặt…";
+      paint();
+    });
+  });
+
+  document.addEventListener("huit:installable", paint);
+  document.addEventListener("huit:installed", function () {
+    note.textContent = "Đã cài xong! Mở CƠ KHÍ HUIT từ màn hình chính.";
+    btn.hidden = true;
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>

@@ -319,6 +319,12 @@
       d: "Gửi góp ý cho quản trị viên",
       h: CK.url("bao-loi.html"), i: "M6 3.5v17M6 4.5h10.6l-1.9 3.6 1.9 3.6H6"
     });
+    items.push({
+      g: "page", t: "Dùng như app",
+      d: "Cài vào màn hình chính, học offline, sao lưu",
+      h: CK.url("huong-dan-app.html"),
+      i: "M7 2.5h10a2.5 2.5 0 0 1 2.5 2.5v14a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 19V5A2.5 2.5 0 0 1 7 2.5zM10.5 18.5h3"
+    });
     (CK.TOOLS || []).forEach(function (t) {
       items.push({ g: "tool", t: t.label, d: t.desc, h: CK.url(t.href), i: t.icon });
     });
@@ -555,6 +561,7 @@
     var year  = 2027;
 
     var resources = [
+      { href: "huong-dan-app.html",              label: "Dùng như app (cài & học offline)" },
       { href: "tinh-nang.html#tools",            label: "Kho đề cương & tài liệu" },
       { href: "lich-su-lam-bai.html",            label: "Lịch sử làm bài của tôi" },
       { href: "tools/danh-sach-giang-vien.html", label: "Tra cứu giảng viên" }
@@ -923,5 +930,12 @@
     CK.initShell();
   }
 
+  /* progress.js nạp sớm ở <head> và có thể đã gắn API vào CK trước khi file
+     này chạy (CK.progress) — giữ lại các khoá đó thay vì ghi đè mất. */
+  if (global.CK) {
+    Object.keys(global.CK).forEach(function (k) {
+      if (!(k in CK)) CK[k] = global.CK[k];
+    });
+  }
   global.CK = CK;
 })(window);

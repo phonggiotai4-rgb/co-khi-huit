@@ -16,7 +16,7 @@
    Không sửa tay khối giữa hai marker: gen-sw-precache.js sẽ ghi đè.
    ─────────────────────────────────────────────────────────────────────────── */
 // BEGIN GENERATED
-const CACHE_VERSION = "huit-0bad19e6c6";
+const CACHE_VERSION = "huit-0a62c58002";
 const PRECACHE = [
   "anh-van-2/Luyentap-Extra-Activities-Unit_07.html",
   "anh-van-2/Luyentap-Extra-Activities-Unit_08.html",
@@ -52,6 +52,7 @@ const PRECACHE = [
   "assets/icons/icon-512.png",
   "assets/icons/icon-maskable-512.png",
   "assets/logo.png",
+  "assets/progress.js",
   "assets/pwa.js",
   "assets/qpan1-explanations.js",
   "assets/qpan2-explanations.js",
@@ -125,6 +126,7 @@ const PRECACHE = [
   "he-dieu-hanh/luyen-tap.html",
   "he-dieu-hanh/quiz.html",
   "he-dieu-hanh/thi-he-dieu-hanh-ngau-nhien.html",
+  "huong-dan-app.html",
   "index.html",
   "kinh-te-chinh-tri-mac-lenin/luyen-tap.html",
   "kinh-te-chinh-tri-mac-lenin/quiz.html",

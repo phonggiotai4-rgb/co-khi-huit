@@ -1,5 +1,5 @@
 /* ============================================================================
-   GẮN THẺ PWA VÀO MỌI TRANG HTML
+   GẮN THẺ PWA + SCRIPT DÙNG CHUNG VÀO MỌI TRANG HTML
    ----------------------------------------------------------------------------
    Chạy:  node tools/scripts/add-pwa-tags.js
    (an toàn để chạy nhiều lần — trang đã có thẻ sẽ được bỏ qua)
@@ -7,6 +7,8 @@
    Với mỗi file .html (trừ thư mục template / test / .git):
      • thêm <link rel="manifest">, theme-color, apple-touch-icon…
      • thêm <script src="<prefix>assets/pwa.js" defer>
+     • thêm <script src="<prefix>assets/progress.js"> (CỐ Ý chặn: phải chạy
+       trước script trong thân trang để trang dùng được CK.progress ngay)
    <prefix> = "../" theo đúng độ sâu thư mục của trang.
    ========================================================================= */
 "use strict";
@@ -45,6 +47,7 @@ function block(prefix, eol) {
     '<meta name="apple-mobile-web-app-title" content="CƠ KHÍ HUIT">',
     '<link rel="apple-touch-icon" href="' + prefix + 'assets/icons/apple-touch-icon.png">',
     '<script src="' + prefix + 'assets/pwa.js" defer></script>',
+    '<script src="' + prefix + 'assets/progress.js"></script>',
   ];
   return lines.join(eol) + eol;
 }
@@ -56,23 +59,38 @@ for (const file of pages) {
   const rel = toPosix(path.relative(ROOT, file));
   const depth = rel.split("/").length - 1;
   const prefix = "../".repeat(depth);
+  const eol = fs.readFileSync(file, "utf8").includes("\r\n") ? "\r\n" : "\n";
 
-  const source = fs.readFileSync(file, "utf8");
-  if (source.includes("assets/pwa.js")) {
+  let source = fs.readFileSync(file, "utf8");
+  if (source.includes("assets/progress.js")) {
     skipped++;
     continue;
   }
+
+  /* Trang đã gắn PWA từ trước: chỉ bổ sung progress.js ngay sau pwa.js */
+  if (source.includes("assets/pwa.js")) {
+    const tag = /<script src="[^"]*assets\/pwa\.js"[^>]*><\/script>/i;
+    if (!tag.test(source)) {
+      console.warn("Bỏ qua (không tìm thấy thẻ pwa.js): " + rel);
+      skipped++;
+      continue;
+    }
+    source = source.replace(tag, (m) => m + eol + '<script src="' + prefix + 'assets/progress.js"></script>');
+    fs.writeFileSync(file, source, "utf8");
+    changed++;
+    continue;
+  }
+
   if (!/<\/head\s*>/i.test(source)) {
     console.warn("Bỏ qua (không có </head>): " + rel);
     skipped++;
     continue;
   }
 
-  const eol = source.includes("\r\n") ? "\r\n" : "\n";
   const updated = source.replace(/<\/head\s*>/i, (m) => block(prefix, eol) + m);
   fs.writeFileSync(file, updated, "utf8");
   changed++;
 }
 
-console.log("Đã gắn thẻ PWA: " + changed + " trang");
-console.log("Bỏ qua        : " + skipped + " trang");
+console.log("Đã gắn thẻ dùng chung: " + changed + " trang");
+console.log("Bỏ qua              : " + skipped + " trang");
